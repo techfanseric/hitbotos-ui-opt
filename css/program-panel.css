@@ -12,10 +12,6 @@
     min-height: 0;
 }
 
-.program-section-workspace > .panel-header {
-    padding-inline: var(--ds-space-2);
-}
-
 /* 工作区内容：函数手风琴列表 + 新建函数按钮，垂直滚动
    （提高优先级，覆盖 panel-tabs.css 中 .panel-section:not(.collapsed) .panel-content 的 display:block） */
 .panel-section:not(.collapsed) > .panel-content.program-workspace {
@@ -24,7 +20,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--ds-space-2);
-    padding: var(--ds-space-2);
     overflow-y: auto;
 }
 
@@ -181,7 +176,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 0 4px 4px;
+    padding: var(--ds-row-gap);
 }
 
 .program-function-body[hidden] {
@@ -307,7 +302,7 @@
     display: grid;
     grid-template-columns: 20px 24px minmax(0, 1fr) auto auto 14px;
     align-items: center;
-    gap: 5px;
+    gap: var(--ds-row-gap);
     position: relative;
     padding: 3px 6px;
     color: var(--ds-text);
@@ -339,7 +334,7 @@
 }
 
 .program-instruction-row.is-complete {
-    opacity: 0.66;
+    color: var(--ds-text-muted);
 }
 
 .program-instruction-row.is-dragging {
@@ -429,7 +424,6 @@
 }
 
 .program-instruction-state {
-    min-width: 30px;
     color: var(--ds-text-muted);
     font-size: var(--ds-font-xs);
     text-align: right;
@@ -479,11 +473,10 @@
 
 .program-panel-footer > span {
     min-width: 0;
-    overflow: hidden;
     color: var(--ds-text-muted);
     font-size: var(--ds-font-xs);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .program-panel-footer > div {

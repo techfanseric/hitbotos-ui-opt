@@ -3,7 +3,6 @@
 // 本模块只负责展示与交互，通过 'hitbot:scene-variables-changed' 事件保持同步。
 (function () {
     const VARIABLE_TYPES = ['Bool', 'Int', 'Double', 'String'];
-    const PANEL_WIDTH = 320;
     const PANEL_TIP = '传感器与设备状态会自动生成只读变量；用户变量可被「设置变量」指令写入，用于设备间协同。仿真期间可手动改值验证程序逻辑。';
 
     function escapeHtml(value) {
@@ -34,7 +33,7 @@
 
     function createPanel() {
         const panelHTML = `
-            <div class="variables-panel initial-position hidden" id="variablesPanel" aria-label="全局变量面板">
+            <div class="variables-panel hidden" id="variablesPanel" aria-label="全局变量面板">
                 <div class="panel-header">
                     <div class="panel-title">
                         <i class="bi bi-braces"></i>
@@ -95,43 +94,9 @@
 
         let visible = false;
         let isDragging = false;
-        let userDragged = false;
         const dragOffset = { x: 0, y: 0 };
 
-        // 锚定到 3D 仿真窗口内的左侧工具栏右侧，并约束在仿真窗口范围内
-        function anchorToToolbar() {
-            const leftToolbar = document.querySelector('.left-toolbar');
-            if (!leftToolbar) return;
-            const toolbarRect = leftToolbar.getBoundingClientRect();
-            const simWindow = document.querySelector('.simulation-window');
-            const simRect = simWindow ? simWindow.getBoundingClientRect() : null;
-            const gap = 12;
-            const panelWidth = panel.offsetWidth || PANEL_WIDTH;
-
-            let left = toolbarRect.right + gap;
-            let top = toolbarRect.top;
-            let bottomLimit = window.innerHeight;
-            const statusBar = document.querySelector('.status-bar');
-            if (statusBar) bottomLimit = statusBar.getBoundingClientRect().top;
-
-            if (simRect) {
-                left = Math.max(simRect.left + 8, Math.min(left, simRect.right - panelWidth - 8));
-                top = Math.max(simRect.top + 8, top);
-                bottomLimit = Math.min(bottomLimit, simRect.bottom - 8);
-            }
-
-            panel.style.maxHeight = `${Math.max(160, bottomLimit - top)}px`;
-            panel.style.left = `${left}px`;
-            panel.style.top = `${top}px`;
-            panel.style.transform = 'none';
-        }
-
-        function setInitialPosition() {
-            window.setTimeout(() => {
-                panel.classList.remove('initial-position');
-                anchorToToolbar();
-            }, 100);
-        }
+        const position = anchorScenePanel(panel);
 
         function defaultValueForType(type) {
             if (type === 'Int' || type === 'Double') return 0;
@@ -304,7 +269,17 @@
                 const menu = row.querySelector('.variable-menu');
                 const willOpen = menu?.hidden;
                 closeMenus();
-                if (menu && willOpen) menu.hidden = false;
+                if (menu && willOpen) {
+                    menu.classList.remove('opens-up');
+                    menu.hidden = false;
+                    const body = menu.closest('.variables-panel-body').getBoundingClientRect();
+                    const trigger = menuToggle.getBoundingClientRect();
+                    if (menu.getBoundingClientRect().bottom > body.bottom &&
+                        trigger.top - body.top > body.bottom - trigger.bottom) {
+                        menu.classList.add('opens-up');
+                    }
+                    menu.scrollIntoView({ block: 'nearest' });
+                }
                 return;
             }
 
@@ -374,7 +349,7 @@
         elements.header.addEventListener('mousedown', (event) => {
             if (event.target.closest('.panel-close-btn')) return;
             isDragging = true;
-            userDragged = true;
+            panel.dataset.moved = 'true';
             panel.classList.add('dragging');
             const rect = panel.getBoundingClientRect();
             dragOffset.x = event.clientX - rect.left;
@@ -402,8 +377,7 @@
                 panel.classList.remove('hidden');
                 visible = true;
                 renderList();
-                // 未被手动拖动过时，跟随 3D 仿真窗口的工具栏定位
-                if (!userDragged) anchorToToolbar();
+                position();
                 const trigger = document.querySelector('[data-tool="variables"]');
                 trigger?.classList.add('active');
                 trigger?.setAttribute('aria-expanded', 'true');
@@ -432,7 +406,6 @@
         window.addEventListener('hitbot:program-panel-ready', renderList);
         window.addEventListener('hitbot:scene-variables-changed', renderList);
 
-        setInitialPosition();
         renderList();
 
         window.HitbotVariablesPanel = api;

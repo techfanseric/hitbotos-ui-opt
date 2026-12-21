@@ -124,7 +124,7 @@ body.right-panel-resizing .right-panel {
 
 /* 面板内容区域的滚动设置 */
 .panel-content {
-    padding: 6px;
+    padding: var(--ds-panel-inset);
     background: #2b2b2b;
     overflow-y: auto; /* 在每个panel-content内部滚动 */
     flex: 1; /* 占据header之外的所有空间 */
@@ -164,7 +164,7 @@ body.right-panel-resizing .right-panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 6px;
+    padding: 0 var(--ds-panel-inset);
     cursor: pointer;
     flex-shrink: 0; /* 防止被压缩 */
     transition: background-color 0.2s ease;
@@ -510,7 +510,7 @@ body.right-panel-resizing .right-panel {
 .input-with-label input:focus {
     border-color: transparent;
     box-shadow: none;
-    background: #424242;
+    background-color: var(--ds-bg-control-active);
 }
 
 .right-panel input:focus,

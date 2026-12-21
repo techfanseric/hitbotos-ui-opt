@@ -558,7 +558,7 @@ body {
 }
 
 .binding-panel .binding-solution-select {
-    background: var(--ui-surface-1) !important;
+    background-color: var(--ui-surface-1) !important;
     color: var(--ui-text) !important;
     border-color: var(--ui-border) !important;
 }
@@ -611,7 +611,7 @@ body {
 .variable-row-value input,
 .variables-create-row input,
 .variables-create-row select {
-    background: var(--ui-surface-1);
+    background-color: var(--ui-surface-1);
     color: var(--ui-text);
     border-color: var(--ui-border);
 }
@@ -1129,7 +1129,7 @@ body {
 :root[data-theme="light"] .upload-zone,
 :root[data-theme="light"] .model-preview,
 :root[data-theme="light"] .checkmark {
-    background: var(--ui-surface-1) !important;
+    background-color: var(--ui-surface-1) !important;
     color: var(--ui-text) !important;
     border: 1px solid var(--ui-border) !important;
 }
@@ -1142,7 +1142,7 @@ body {
 :root[data-theme="light"] .range-input:focus,
 :root[data-theme="light"] .panel-custom-select select:focus,
 :root[data-theme="light"] .counter-input input:focus {
-    background: var(--ui-control-hover) !important;
+    background-color: var(--ui-control-hover) !important;
     border-color: var(--ui-brand) !important;
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-brand) 18%, transparent) !important;
 }
@@ -1269,6 +1269,9 @@ body {
     background: var(--ui-control-hover) !important;
 }
 
+.device-detail-image-fallback i { color: var(--ui-danger); }
+.device-detail-parameters li::before { background: var(--ui-danger); }
+
 :root[data-theme="light"] .device-detail-image,
 :root[data-theme="light"] .device-detail-image-fallback {
     background: var(--ui-control) !important;
@@ -1287,7 +1290,6 @@ body {
 :root[data-theme="light"] .variables-create-row,
 :root[data-theme="light"] .variable-row,
 :root[data-theme="light"] .program-function,
-:root[data-theme="light"] .program-instruction-row,
 :root[data-theme="light"] .program-inspector,
 :root[data-theme="light"] .program-instruction-menu,
 :root[data-theme="light"] .program-toast,
@@ -1376,7 +1378,7 @@ body {
 
 :root[data-theme="light"] .variable-row:hover,
 :root[data-theme="light"] .program-function-header:hover,
-:root[data-theme="light"] .program-instruction-row:hover {
+:root[data-theme="light"] .program-instruction-row:hover:not(.is-selected, .is-running, .is-waiting) {
     background: var(--ui-control-hover) !important;
 }
 
@@ -1387,6 +1389,22 @@ body {
 :root[data-theme="light"] .program-inspector-title,
 :root[data-theme="light"] .device-detail-title {
     color: var(--ui-text-strong) !important;
+}
+
+/* 内联表单与行内数值使用相同的控件底色。使用 background-color 保留下拉箭头。 */
+.variables-panel :is(input[type="text"], input[type="number"], select),
+[data-program-panel] :is(input[type="text"], input[type="number"], select) {
+    background-color: var(--ui-control);
+    color: var(--ui-text);
+}
+.variable-edit-form { background: var(--ui-surface-2); }
+:is(input, textarea)::placeholder {
+    color: var(--ui-text-muted);
+    opacity: 1;
+}
+:root[data-theme] :is(input:not([type="range"]), select, textarea, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--ui-danger) !important;
+    outline-offset: -2px;
 }
 
 /* 夹爪右键菜单和范围编辑浮层 */
@@ -1755,6 +1773,15 @@ body {
 }
 
 .status-bar { white-space: nowrap; }
+.status-bar .status-btn,
+.status-bar .window-item {
+    min-height: 20px;
+    height: 20px;
+    justify-content: center;
+    padding-block: 0;
+}
+.status-bar .status-left,
+.status-bar .status-right { gap: var(--ds-row-gap); }
 .window-manager .window-item.active,
 .window-manager .window-item.active i,
 .status-btn.error-log:hover {

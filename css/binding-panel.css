@@ -4,7 +4,7 @@
 .binding-panel {
     position: fixed;
     width: 680px;
-    max-width: calc(100vw - 96px);
+    max-width: calc(100vw - 16px);
     max-height: calc(100vh - 100px);
     background: var(--ds-bg-panel-floating);
     border: 0;
@@ -16,12 +16,6 @@
     overflow: hidden;
 }
 
-.binding-panel.initial-position {
-    left: 80px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
 .binding-panel.hidden {
     display: none;
 }
@@ -30,7 +24,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 var(--ds-space-1) 0 var(--ds-space-2);
+    padding: 0 var(--ds-row-gap) 0 var(--ds-panel-inset);
     background: #3a3a3a;
     border-bottom: 0;
     user-select: none;
@@ -140,7 +134,7 @@
 .binding-solution-bar {
     display: grid;
     grid-template-columns: 76px minmax(220px, 1fr);
-    gap: 8px 12px;
+    gap: var(--ds-row-gap) var(--ds-panel-gap);
     align-items: center;
     padding: var(--ds-space-2);
     background: #303030;
@@ -184,15 +178,16 @@
 }
 
 .binding-content {
-    min-height: 360px;
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
 .binding-empty-state {
-    flex: 1;
-    min-height: 360px;
+    flex: 1 1 300px;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -225,7 +220,7 @@
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     flex: 1;
-    min-height: 360px;
+    min-height: 0;
     overflow: hidden;
 }
 
@@ -242,7 +237,7 @@
 }
 
 .binding-column-title {
-    padding: 6px var(--ds-space-2);
+    padding: var(--ds-row-gap) var(--ds-panel-inset);
     color: #999;
     font-size: 12px;
     border-bottom: 0;
@@ -253,7 +248,7 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 8px;
+    padding: 0 var(--ds-panel-inset) var(--ds-panel-inset);
 }
 
 .binding-list > .binding-option:last-child {
@@ -394,15 +389,17 @@
 }
 
 .binding-action-area {
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-2);
+    gap: var(--ds-panel-gap);
+    padding: 0 var(--ds-panel-inset) var(--ds-panel-inset);
 }
 
 .binding-selected-card {
-    padding: 12px;
+    padding: var(--ds-panel-inset);
     border: 0;
     border-radius: 6px;
     background: #333;
@@ -443,6 +440,7 @@
 .binding-selected-thumb {
     width: 100%;
     aspect-ratio: 16 / 9;
+    max-height: 22vh;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -563,35 +561,17 @@
     z-index: 2;
 }
 
-@media (max-width: 920px) {
-    .binding-panel {
-        left: 64px !important;
-        width: calc(100vw - 76px) !important;
-    }
-
-    .binding-solution-bar {
-        grid-template-columns: 1fr;
-    }
-
-    .binding-solution-meta {
-        grid-column: 1;
-    }
-
+@media (max-width: 640px) {
+    .binding-solution-bar { grid-template-columns: auto minmax(0, 1fr); }
+    .binding-solution-meta { grid-column: 1 / -1; }
     .binding-columns {
-        grid-template-columns: 1fr;
-        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: min(30vh, 220px) auto;
         overflow-y: auto;
     }
-
-    .binding-column {
-        min-height: 220px;
-        border-right: 0;
-        border-bottom: 0;
-    }
-
-    .binding-column:last-child {
-        border-bottom: 0;
-    }
+    .binding-action-column { display: block; overflow: visible; }
+    .binding-action-area { overflow: visible; }
+    .binding-selected-thumb { max-height: 72px; }
 }
 
 /* 去线条化：绑定窗口依靠背景层级和留白区分区域，静态边框只保留为交互反馈 */
@@ -650,8 +630,8 @@
 }
 
 .binding-columns {
-    gap: 10px;
-    padding: 0 var(--ds-space-2) var(--ds-space-2);
+    gap: 0;
+    padding: 0;
     background: #2b2b2b;
 }
 
@@ -703,16 +683,6 @@
 
 .viewport-3d.binding-pick-mode {
     outline: 0;
-}
-
-@media (max-width: 920px) {
-    .binding-columns {
-        gap: 10px;
-    }
-
-    .binding-column {
-        border-bottom: 0;
-    }
 }
 
 .binding-panel input:focus,

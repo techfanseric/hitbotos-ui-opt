@@ -42,6 +42,14 @@
         doc.body?.setAttribute('arco-theme', theme);
 
         if (!doc.getElementById('hitbot-frame-theme')) {
+            if (frame.id === 'action-editor-frame') {
+                for (const file of ['spacing', 'action-editor']) {
+                    const link = doc.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = new URL(`css/${file}.css?v=1.7.3`, document.baseURI).href;
+                    doc.head.appendChild(link);
+                }
+            }
             const style = doc.createElement('style');
             style.id = 'hitbot-frame-theme';
             style.textContent = `

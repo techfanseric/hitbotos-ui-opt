@@ -1050,29 +1050,7 @@
         cartDropdownElement = dropdown;
         document.body.appendChild(dropdown);
 
-        const positionDropdown = () => {
-            if (!root.classList.contains('open')) return;
-            const buttonRect = button?.getBoundingClientRect();
-            if (!buttonRect) return;
-
-            const viewportPadding = 8;
-            const statusBarTop = document.querySelector('.status-bar')?.getBoundingClientRect().top
-                || window.innerHeight;
-            const dropdownWidth = dropdown.offsetWidth || 410;
-            const preferredLeft = buttonRect.right + 8;
-            const toolbarTop = button?.closest('.left-toolbar')?.getBoundingClientRect().top
-                ?? buttonRect.top;
-            const maxLeft = Math.max(viewportPadding, window.innerWidth - dropdownWidth - viewportPadding);
-            const left = Math.min(Math.max(viewportPadding, preferredLeft), maxLeft);
-            // 分屏下工具栏可能靠近底部，必要时向上移动，始终留出商品和结算空间。
-            const bottom = Math.min(window.innerHeight, statusBarTop) - viewportPadding;
-            const top = Math.max(viewportPadding, Math.min(toolbarTop, bottom - 480));
-            const availableHeight = bottom - top;
-
-            dropdown.style.left = `${Math.round(left)}px`;
-            dropdown.style.top = `${Math.round(top)}px`;
-            dropdown.style.maxHeight = `${Math.floor(availableHeight)}px`;
-        };
+        const positionDropdown = anchorScenePanel(dropdown, { workspace: true, preferredHeight: 480 });
 
         setCartOpen = (open) => {
             root.classList.toggle('open', open);
@@ -1140,7 +1118,6 @@
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') setCartOpen(false);
         });
-        window.addEventListener('resize', positionDropdown);
     }
 
     function initCart() {

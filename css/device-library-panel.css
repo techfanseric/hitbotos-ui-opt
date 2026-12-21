@@ -16,19 +16,12 @@
     overflow: hidden;
 }
 
-/* 初始位置 - 左侧居中 */
-.device-library-panel.initial-position {
-    left: 80px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
 /* 标题栏 */
 .device-library-panel .panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 var(--ds-space-1) 0 var(--ds-space-2);
+    padding: 0 var(--ds-row-gap) 0 var(--ds-panel-inset);
     background: #3a3a3a;
     border-bottom: 0;
     cursor: move;
@@ -124,7 +117,7 @@
 .device-library-panel .panel-devices {
     flex: 1;
     overflow-y: auto;
-    padding: 8px;
+    padding: var(--ds-panel-inset);
 }
 
 /* 滚动条样式 */
@@ -291,10 +284,10 @@
     z-index: 2100;
     display: flex;
     align-items: stretch;
-    width: 560px;
+    width: min(560px, calc(100vw - 16px));
     min-height: 220px;
     padding: 16px;
-    gap: 18px;
+    gap: var(--ds-space-3);
     background: var(--ds-bg-popover);
     border: 0;
     border-radius: 8px;
@@ -308,7 +301,7 @@
 }
 
 .device-detail-image {
-    width: 220px;
+    width: min(40%, 220px);
     min-height: 188px;
     flex-shrink: 0;
     display: flex;
@@ -422,7 +415,7 @@
 .device-library-panel .panel-search input:focus {
     border-color: transparent;
     box-shadow: none;
-    background: #424242;
+    background-color: var(--ds-bg-control-active);
 }
 
 .device-library-panel .category-header {

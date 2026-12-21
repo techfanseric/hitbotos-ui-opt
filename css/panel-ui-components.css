@@ -4,13 +4,12 @@
 .component-showcase {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--ds-space-3);
 }
 
 .component-group {
     display: flex;
     flex-direction: column;
-    padding: 2px 0;
     border-bottom: 1px solid #3a3a3a;
 }
 
@@ -589,7 +588,7 @@
 .counter-input input:focus {
     border-color: transparent;
     box-shadow: none;
-    background-color: #424242;
+    background-color: var(--ds-bg-control-active);
 }
 
 .custom-checkbox input[type="checkbox"]:checked ~ .checkmark,

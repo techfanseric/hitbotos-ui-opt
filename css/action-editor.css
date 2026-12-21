@@ -1,0 +1,175 @@
+/* 程序、设备、模块与变量共用同一个侧栏。只在相邻区域的交界处画分隔线。 */
+body[arco-theme] {
+    --editor-line: #dfe3e9;
+    --editor-rail: #f7f8fa;
+    --editor-header: 36px;
+}
+body[arco-theme="dark"] {
+    --editor-line: #474747;
+    --editor-rail: #2b2b2b;
+}
+.menu-bar {
+    max-width: clamp(132px, 100vw - 260px, 256px);
+    box-shadow: none !important;
+}
+.menu-bar .menu-flex {
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+body[arco-theme] .menu-flex > .arco-menu {
+    background: var(--editor-rail) !important;
+    flex-shrink: 0;
+}
+body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
+    background: transparent !important;
+}
+.menu-flex .arco-menu-inner .arco-menu-item {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.menu-flex .arco-menu-item .arco-menu-item-inner { flex: none; width: 0; }
+.menu-flex .arco-menu-item .arco-menu-icon {
+    display: flex;
+    margin: 0;
+    font-size: 18px;
+}
+.menu-bar .arco-menu-inner > :last-child { margin-bottom: 0; }
+.menu-flex + div > div:has(> .arco-card) {
+    padding: 0 !important;
+}
+.menu-flex + div > div > .arco-card,
+.log-bar > .arco-card {
+    border: 0;
+    border-radius: 0;
+}
+.menu-flex + div > div > .arco-card {
+    box-shadow: inset -1px 0 var(--editor-line);
+}
+.menu-bar .arco-card > .arco-card-header {
+    height: var(--editor-header);
+    padding: 0 var(--ds-panel-inset);
+    border-bottom-color: var(--editor-line);
+}
+.menu-bar .arco-card-header-title { font-size: 14px; }
+.menu-bar .arco-card-body div:has(> .arco-input-wrapper) {
+    padding-inline: var(--ds-panel-inset) !important;
+}
+.menu-bar .arco-card-body .arco-menu-inner {
+    padding: var(--ds-row-gap) var(--ds-panel-inset);
+}
+.menu-bar .arco-card-body .arco-menu-inner > .arco-menu-item,
+.menu-bar .arco-card-body .arco-menu-inner > .arco-menu-inline > .arco-menu-inline-header {
+    padding-left: var(--ds-panel-inset);
+    font-size: 13px;
+    line-height: var(--editor-header);
+    height: var(--editor-header);
+}
+.menu-bar .arco-card-body > div > .arco-btn-only-icon {
+    bottom: var(--ds-row-gap) !important;
+    right: var(--ds-row-gap) !important;
+}
+
+/* 日志栏折叠时只占自身的 40px，分隔线不参与高度计算。 */
+.log-bar {
+    max-height: max(40px, 50vh);
+}
+.log-bar > .arco-card > .arco-card-header {
+    padding: 0 var(--ds-panel-inset) !important;
+    height: 40px;
+    border: 0;
+    box-shadow: inset 0 1px var(--editor-line);
+}
+.log-bar .arco-tabs-nav .arco-tabs-tab {
+    margin: 0;
+    padding: var(--ds-row-gap) 0;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.log-bar .arco-tabs-nav .arco-tabs-tab + .arco-tabs-tab { margin-left: var(--ds-row-gap); }
+.log-bar .arco-tabs-nav .arco-tabs-tab::before { display: none; }
+.log-bar .arco-tabs-nav-extra .arco-space-item:not(:last-child) {
+    margin-right: var(--ds-space-3) !important;
+}
+.log-bar .arco-tabs-nav-extra .arco-space-item {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+}
+@media (max-width: 535px) {
+    .menu-bar .arco-card-body .arco-menu-inner { padding-inline: var(--ds-row-gap); }
+    .menu-bar .arco-card-body .arco-menu-inner > .arco-menu-item {
+        padding-inline: var(--ds-row-gap);
+        font-size: 11px;
+    }
+    .program-tab-item .card-pos .arco-card-body { padding: 6px; }
+    .menu-flex .arco-menu-inner .arco-menu-item {
+        height: 32px;
+        line-height: 32px;
+    }
+    .log-bar .arco-tabs-nav-extra .arco-space-item:not(:last-child) {
+        margin-right: var(--ds-row-gap) !important;
+    }
+    .log-bar .arco-tabs-tab-title { padding-inline: var(--ds-row-gap); }
+}
+.arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
+    height: 28px;
+}
+body[arco-theme="dark"] .arco-btn-text:not(:hover, .arco-btn-primary) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+body[arco-theme] .blocklyZoom image { opacity: 1; }
+body[arco-theme="dark"] .blocklyZoom image { filter: brightness(1.65); }
+body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
+#nprogress .bar { background: #bd1c22; }
+#nprogress .peg { box-shadow: none; }
+#nprogress .spinner-icon { border-top-color: #bd1c22; border-left-color: #bd1c22; }
+@media (max-width: 535px) {
+    .log-bar > .arco-card > .arco-card-header { padding-inline: var(--ds-row-gap) !important; }
+    .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { min-width: 24px; }
+    .arco-layout-header .host-blockly-program-trigger { padding-inline: 4px; gap: 4px; }
+}
+@media (max-width: 360px) {
+    .arco-layout-header .host-blockly-program-state { display: none; }
+    .arco-layout-header .host-blockly-edit-state { display: none; }
+    .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { width: 24px; }
+    .log-bar .arco-tabs-nav-extra .arco-space-item { width: 20px; }
+}
+.log-bar { container-type: inline-size; }
+@container (max-width: 320px) {
+    .log-bar .arco-tabs-nav .arco-tabs-tab { font-size: 12px; }
+    .log-bar .arco-tabs-tab-title { padding-inline: 2px; }
+    .log-bar .arco-tabs-nav .arco-tabs-tab + .arco-tabs-tab { margin-left: 2px; }
+    .log-bar .arco-tabs-nav .arco-tabs-nav-button { margin-inline: 2px; }
+}
+
+/* 查看程序随记录数收缩，长表格在对话框内部滚动。 */
+.arco-modal:has(.host-run-inline-group) {
+    width: min(960px, 100% - 16px) !important;
+    height: auto !important;
+    max-height: calc(100% - 16px);
+    display: inline-flex;
+    flex-direction: column;
+}
+.arco-modal:has(.host-run-inline-group) .arco-modal-header {
+    height: 40px;
+    padding-inline: var(--ds-space-3);
+    flex-shrink: 0;
+}
+.arco-modal:has(.host-run-inline-group) .arco-modal-body {
+    height: auto !important;
+    overflow: auto !important;
+    padding: var(--ds-space-3);
+}
+.arco-modal:has(.host-run-inline-group) .arco-table {
+    min-height: 0 !important;
+    height: auto !important;
+}
+.arco-modal:has(.host-run-inline-group) .arco-modal-footer {
+    padding: var(--ds-panel-inset) var(--ds-space-3);
+}
+body[arco-theme="light"] .arco-input::placeholder { color: #566173; opacity: 1; }
+body[arco-theme="dark"] .arco-input::placeholder { color: #bcbcbc; opacity: 1; }

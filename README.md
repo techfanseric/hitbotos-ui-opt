@@ -4,14 +4,49 @@
 
 ## 浅色与深色主题
 
-[打开 3D 仿真](https://techfanseric.github.io/hitbotos-ui-opt/?layout=fs_sim) · [打开多窗口工作区](https://techfanseric.github.io/hitbotos-ui-opt/?layout=2_ele-sim-act)
+[查看全部 20 组主题对照](https://techfanseric.github.io/hitbotos-ui-opt/docs/themes.html) · [动作编辑](https://techfanseric.github.io/hitbotos-ui-opt/?layout=fs_act&v=1.7.3) · [3D 仿真](https://techfanseric.github.io/hitbotos-ui-opt/?layout=fs_sim&v=1.7.3) · [三窗工作区](https://techfanseric.github.io/hitbotos-ui-opt/?layout=2_ele-sim-act&v=1.7.3)
 
-在右上角账号菜单的「界面主题」中选择浅色或深色。首次打开时跟随系统，手动选择后由浏览器记住偏好。切换主题时保留窗口布局、当前程序和场景状态。
+右上角账号菜单中的「界面主题」可切换深浅模式。首次打开时跟随系统，浏览器会记住手动选择。切换主题保留窗口布局、当前程序和场景状态。
+
+### 动作编辑
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| ![浅色设备库与 3D 场景](docs/assets/themes-v1.7.2/devices-light.png) | ![深色设备库与 3D 场景](docs/assets/themes-v1.7.2/devices-dark.png) |
-| ![浅色场景购物车](docs/assets/themes-v1.7.2/cart-light.png) | ![深色场景购物车](docs/assets/themes-v1.7.2/cart-dark.png) |
+| ![浅色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-light.png) | ![深色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-dark.png) |
+| ![浅色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-light.png) | ![深色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-dark.png) |
+| ![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png) | ![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png) |
+| ![浅色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-light.png) | ![深色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-dark.png) |
+| ![浅色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-light.png) | ![深色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-dark.png) |
+| ![浅色 · 查看程序](docs/assets/themes-v1.7.3/code-light.png) | ![深色 · 查看程序](docs/assets/themes-v1.7.3/code-dark.png) |
+
+### 仿真工作区
+
+| 浅色 | 深色 |
+| :---: | :---: |
+| ![浅色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-light.png) | ![深色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-dark.png) |
+| ![浅色 · 切换方案](docs/assets/themes-v1.7.3/project-light.png) | ![深色 · 切换方案](docs/assets/themes-v1.7.3/project-dark.png) |
+| ![浅色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-light.png) | ![深色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-dark.png) |
+| ![浅色 · 设备详情](docs/assets/themes-v1.7.3/detail-light.png) | ![深色 · 设备详情](docs/assets/themes-v1.7.3/detail-dark.png) |
+| ![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png) | ![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png) |
+| ![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png) | ![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png) |
+
+### 场景编程
+
+| 浅色 | 深色 |
+| :---: | :---: |
+| ![浅色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-light.png) | ![深色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-dark.png) |
+| ![浅色 · 全局变量](docs/assets/themes-v1.7.3/variables-light.png) | ![深色 · 全局变量](docs/assets/themes-v1.7.3/variables-dark.png) |
+| ![浅色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-light.png) | ![深色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-dark.png) |
+| ![浅色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-light.png) | ![深色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-dark.png) |
+| ![浅色 · 添加指令](docs/assets/themes-v1.7.3/commands-light.png) | ![深色 · 添加指令](docs/assets/themes-v1.7.3/commands-dark.png) |
+| ![浅色 · 新建函数](docs/assets/themes-v1.7.3/new-function-light.png) | ![深色 · 新建函数](docs/assets/themes-v1.7.3/new-function-dark.png) |
+
+### 场景购物车
+
+| 浅色 | 深色 |
+| :---: | :---: |
+| ![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png) | ![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png) |
+| ![浅色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-light.png) | ![深色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-dark.png) |
 
 ### 界面规范
 
@@ -25,8 +60,9 @@
 
 - **颜色与状态**　主操作和菜单选中态沿用品牌红。坐标轴、程序状态和积木类别保留各自含义，蓝色不作为通用选中色。面板、菜单、提示和嵌入编辑器的文字与底色同步切换。
 - **可读性**　普通文字对比度目标为 4.5∶1，必要图标和控件边界为 3∶1。按实际叠加后的底色判断，禁用控件采用独立文字色，避免整组降低透明度。
-- **紧凑布局**　同一面板的标题、正文和操作区左侧对齐。设备库和变量列表的左右内边距为 8 px，属性控件组间距为 12 px。末行不追加组间距，树形缩进保持层级。
-- **窄窗口**　购物车左右各预留至少 8 px，参数按组换行。动作编辑器分栏时将程序切换和执行操作分行排列。
+- **间距**　宿主和动作编辑器共用 `css/spacing.css`。面板标题、列表外沿和操作栏以 8 px 对齐，紧邻控件间距为 4 px，独立表单组间距为 12 px。间距由父容器设置，首尾行不叠加外边距。树形缩进和机械臂不同密度的读数保留各自层级。
+- **动作编辑**　程序标题与编辑工具栏同高 36 px。侧栏与画布共用一条分界线，收起的日志栏高 40 px。选中、悬停和键盘焦点分别标识，输入提示和下拉箭头跟随主题。
+- **浮层与窄窗口**　默认浮层与工具栏顶端对齐，水平间隔 8 px。设备库与变量优先留在仿真窗口内，绑定与购物车可在空间受限时切换到左侧。窄栏的程序选择与执行操作分行，长表格在弹窗内滚动。
 
 ## v1.6.0 · 场景程序与全局变量
 

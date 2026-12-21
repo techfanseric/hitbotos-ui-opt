@@ -149,7 +149,7 @@
 .arm-head-actions {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     color: #a8a8a8;
     font-size: 12px;
 }
@@ -210,7 +210,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding-top: 2px;
+    padding-top: 0;
 }
 
 .arm-checkbox {
@@ -272,7 +272,7 @@
 
 .arm-joint-toolbar {
     gap: 6px;
-    padding-top: 1px;
+    padding-top: 0;
 }
 
 .arm-joint-toolbar span {
@@ -289,7 +289,7 @@
 .arm-joint-list {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: var(--ds-panel-gap);
 }
 
 .arm-joint-row {
@@ -359,7 +359,7 @@
     align-self: flex-start;
     min-width: 64px;
     height: 26px;
-    margin-top: 1px;
+    margin-top: 0;
     padding: 0 12px;
     color: #ffffff;
     background: #BD1C22;
@@ -523,8 +523,8 @@
 }
 
 .arm-panel-variant-readout .arm-joint-list {
-    gap: 7px;
-    padding: 6px 0;
+    gap: 6px;
+    padding: 0;
     border-top: 0;
     border-bottom: 0;
 }
@@ -614,7 +614,7 @@
 }
 
 .arm-panel-variant-compact .arm-panel-body {
-    gap: 7px;
+    gap: 6px;
     padding: 8px 10px;
 }
 
@@ -676,12 +676,12 @@
 }
 
 .arm-panel-variant-compact .arm-joint-list {
-    gap: 7px;
+    gap: 6px;
 }
 
 .arm-panel-variant-compact .arm-joint-row {
     grid-template-columns: 20px minmax(0, 1fr) 58px;
-    gap: 7px;
+    gap: 6px;
 }
 
 .arm-panel-variant-compact .arm-joint-row > span {

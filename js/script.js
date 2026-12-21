@@ -57,14 +57,14 @@ document.addEventListener('DOMContentLoaded', function() {
     window.initActionEditorShell?.();
 
     // 初始化设备库面板
-    import('./device-library-panel.js').then(module => {
+    import('./device-library-panel.js?v=1.7.3').then(module => {
         window.initDeviceLibraryPanel = module.initDeviceLibraryPanel;
         window.getDeviceLibraryPanel = module.getDeviceLibraryPanel;
         window.initDeviceLibraryPanel();
     });
 
     // 初始化 3D 绑定弹窗
-    import('./binding-panel.js').then(module => {
+    import('./binding-panel.js?v=1.7.3').then(module => {
         window.initBindingPanel = module.initBindingPanel;
         window.getBindingPanel = module.getBindingPanel;
         window.initBindingPanel();
@@ -482,8 +482,8 @@ function createEmbeddedRunControlStyles(doc) {
             align-items: center;
             min-height: 22px;
             overflow: visible;
-            margin-left: 8px;
-            padding-left: 8px;
+            margin-left: var(--ds-panel-gap, 8px);
+            padding-left: 0;
             gap: 0;
             position: relative;
         }
@@ -655,6 +655,8 @@ function createEmbeddedRunControlStyles(doc) {
         .arco-layout-header > .arco-tabs .arco-tabs-nav {
             display: flex;
             align-items: center;
+            padding-inline: var(--ds-panel-inset);
+            box-sizing: border-box;
             overflow: visible;
         }
         .arco-layout-header > .arco-tabs {
@@ -698,7 +700,7 @@ function createEmbeddedRunControlStyles(doc) {
         }
         .host-blockly-program-trigger:hover,
         .host-blockly-program-switcher.is-open .host-blockly-program-trigger {
-            background: rgba(60, 126, 255, 0.14);
+            background: rgba(189, 28, 34, 0.18);
         }
         .host-blockly-program-name {
             min-width: 0;
@@ -798,14 +800,14 @@ function createEmbeddedRunControlStyles(doc) {
         }
         .host-blockly-program-option.is-active {
             color: #fff;
-            background: rgba(60, 126, 255, 0.22);
+            background: rgba(189, 28, 34, 0.22);
         }
         .host-blockly-left-edit {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             height: 28px;
-            padding-left: 10px;
+            padding-left: 0;
             border-left: 0;
             color: rgba(255,255,255,0.68);
             font-size: 11px;
@@ -820,8 +822,8 @@ function createEmbeddedRunControlStyles(doc) {
         }
         .host-blockly-toolbar-group + .host-blockly-toolbar-group,
         .host-blockly-toolbar-group + .host-run-inline-group {
-            margin-left: 8px;
-            padding-left: 8px;
+            margin-left: var(--ds-panel-gap, 8px);
+            padding-left: 0;
         }
         .host-blockly-toolbar-group + .host-blockly-toolbar-group::before,
         .host-blockly-toolbar-group + .host-run-inline-group::before {
@@ -874,7 +876,6 @@ function createEmbeddedRunControlStyles(doc) {
             }
             .arco-tabs-nav .host-blockly-program-switcher {
                 margin-right: 0;
-                padding-inline: 4px;
             }
             .arco-tabs-nav .host-blockly-program-trigger { flex: 0 1 auto; }
             .host-blockly-left-edit { flex: none; white-space: nowrap; }

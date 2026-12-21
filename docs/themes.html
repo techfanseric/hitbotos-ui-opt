@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitbotOS · 深浅主题对照</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: light dark; --page:#eef0f2; --surface:#fff; --ink:#1f2329; --sub:#566173; --line:#d7dce2; --active:#fcebec; --accent:#a5161b }
+@media (prefers-color-scheme:dark) {
+    :root { --page:#242424; --surface:#303030; --ink:#ddd; --sub:#bcbcbc; --line:#505050; --active:#512e30; --accent:#ffb6b9 }
+}
+body { margin:0; font:14px/1.5 'Segoe UI',sans-serif; background:var(--page); color:var(--ink) }
+header, .controls, .modes, footer { display:flex; align-items:center; gap:8px }
+header { background:var(--surface); padding:12px 20px; border-bottom:1px solid var(--line) }
+header strong { font-size:17px; border-left:4px solid #bd1c22; padding-left:8px }
+a { color:inherit; text-decoration:none }
+header a { margin-left:auto; color:var(--accent) }
+main { display:grid; grid-template-columns:208px 1fr; max-width:1660px; margin:auto }
+nav { padding:4px 8px 16px; background:var(--surface); border-right:1px solid var(--line) }
+h2 { font-size:12px; margin:12px 8px 4px; color:var(--sub) }
+nav a { display:block; padding:5px 8px; border-radius:4px; font-size:13px }
+nav a:hover, button:hover { background:var(--page) }
+nav a[aria-current], button[aria-pressed=true] { color:var(--accent); background:var(--active); font-weight:600 }
+section { min-width:0; padding:16px 20px }
+.controls { flex-wrap:wrap; justify-content:space-between; margin-bottom:16px }
+h1 { margin:0; font-size:18px }
+button, select { color:inherit; font:inherit; border-radius:4px; background:var(--surface); border:1px solid var(--line); padding:4px 10px; cursor:pointer }
+select { display:none }
+.modes { gap:0 }
+.modes button { border-radius:0 }
+.modes button:first-child { border-radius:4px 0 0 4px }
+.modes button:last-child { border-radius:0 4px 4px 0 }
+.modes button+button { border-left:0 }
+#pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; justify-content:center }
+#pair[data-mode=light] .dark, #pair[data-mode=dark] .light { display:none }
+#pair:not([data-mode=both]) { grid-template-columns:1fr }
+figure { margin:0; min-width:0; text-align:center }
+figcaption { color:var(--sub); margin-bottom:8px }
+img { display:block; width:auto; max-width:100%; height:auto; margin:auto; outline:1px solid var(--line); cursor:zoom-in }
+footer { justify-content:center; margin:16px 0; font-variant-numeric:tabular-nums; gap:16px }
+footer span { color:var(--sub) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+@media(max-width:940px) {
+    main { display:block }
+    nav, h1 { display:none }
+    select { display:block; min-width:0; max-width:100% }
+    header, section { padding:12px }
+    .controls { margin-bottom:12px }
+}
+@media(max-width:700px) {
+    #pair { grid-template-columns:1fr }
+    select { width:100% }
+    .modes { width:100% }
+    .modes button { flex:1 }
+}
+</style>
+</head>
+<body>
+<header><strong>HitbotOS</strong> 深浅主题对照<a href="../?layout=fs_sim&amp;v=1.7.3">打开仿真 ↗</a></header>
+<main>
+    <nav aria-label="界面目录"></nav>
+    <section>
+        <div class="controls">
+            <h1 aria-live="polite"></h1>
+            <select aria-label="选择界面"></select>
+            <div class="modes" role="group" aria-label="显示方式">
+                <button data-mode="both" aria-pressed="true">对照</button>
+                <button data-mode="light" aria-pressed="false">浅色</button>
+                <button data-mode="dark" aria-pressed="false">深色</button>
+            </div>
+        </div>
+        <div id="pair" data-mode="both">
+            <figure class="light"><figcaption>浅色</figcaption><a target="_blank" rel="noopener"><img></a></figure>
+            <figure class="dark"><figcaption>深色</figcaption><a target="_blank" rel="noopener"><img></a></figure>
+        </div>
+        <footer><button id="prev">← 上一组</button><span></span><button id="next">下一组 →</button></footer>
+    </section>
+</main>
+<script>
+const groups = {
+    "动作编辑": [
+        ["program", "程序栏与编辑工具"],
+        ["log", "运行日志与状态栏"],
+        ["editor", "积木编辑器全景"],
+        ["switch", "切换当前程序"],
+        ["action-devices", "设备筛选与列表"],
+        ["code", "查看程序"]
+    ],
+    "仿真工作区": [
+        ["split", "三窗布局中的仿真与动作分栏"],
+        ["project", "切换方案"],
+        ["devices", "设备库与三维场景"],
+        ["detail", "设备详情"],
+        ["binding", "拓扑模型绑定"],
+        ["arms", "机械臂属性与关节控制"]
+    ],
+    "场景编程": [
+        ["structure", "场景树与属性控件"],
+        ["variables", "全局变量"],
+        ["new-variable", "新建变量"],
+        ["inspector", "关节运动参数"],
+        ["commands", "添加指令"],
+        ["new-function", "新建函数"]
+    ],
+    "场景购物车": [
+        ["cart", "物料与价格明细"],
+        ["mobile", "窄屏全选与结算栏"]
+    ]
+};
+const scenes = Object.values(groups).flat();
+const select = document.querySelector('select');
+const nav = document.querySelector('nav');
+const pair = document.querySelector('#pair');
+for (const [title, items] of Object.entries(groups)) {
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    nav.append(heading);
+    const group = document.createElement('optgroup');
+    group.label = title;
+    for (const [key, label] of items) {
+        const link = document.createElement('a');
+        link.href = '#' + key;
+        link.textContent = label;
+        nav.append(link);
+        group.append(new Option(label, key));
+    }
+    select.append(group);
+}
+function render() {
+    const index = Math.max(0, scenes.findIndex(([key]) => location.hash === '#' + key));
+    const [key, label] = scenes[index];
+    select.value = key;
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    nav.querySelector('[href="#' + key + '"]').setAttribute('aria-current', 'page');
+    document.querySelector('h1').textContent = label;
+    document.querySelector('footer span').textContent = (index + 1) + ' / ' + scenes.length;
+    for (const figure of pair.children) {
+        const img = figure.querySelector('img');
+        img.alt = figure.querySelector('figcaption').textContent + ' · ' + label + '，打开原图';
+        img.src = 'assets/themes-v1.7.3/' + key + '-' + figure.className + '.png';
+        img.parentElement.href = img.src;
+    }
+}
+select.onchange = () => location.hash = select.value;
+for (const button of document.querySelectorAll('.modes button')) {
+    button.onclick = () => {
+        pair.dataset.mode = button.dataset.mode;
+        for (const item of button.parentElement.children) item.setAttribute('aria-pressed', String(item === button));
+    };
+}
+function move(step) {
+    location.hash = scenes[(select.selectedIndex + step + scenes.length) % scenes.length][0];
+}
+document.querySelector('#next').onclick = () => move(1);
+document.querySelector('#prev').onclick = () => move(-1);
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ class DeviceLibraryPanel {
         this.setupEventListeners();
         this.initCollapsedCategories();
         this.renderDevices();
-        this.setInitialPosition();
+        this.position = anchorScenePanel(this.panel);
     }
 
     // 初始化所有分类为收起状态
@@ -35,7 +35,7 @@ class DeviceLibraryPanel {
     // 创建面板 DOM
     createPanel() {
         const panelHTML = `
-            <div class="device-library-panel initial-position hidden" id="deviceLibraryPanel">
+            <div class="device-library-panel hidden" id="deviceLibraryPanel">
                 <div class="panel-header">
                     <div class="panel-title">
                         <i class="bi bi-box-seam"></i>
@@ -63,46 +63,6 @@ class DeviceLibraryPanel {
         this.detailPopup = document.createElement('div');
         this.detailPopup.className = 'device-detail-popup hidden';
         document.body.appendChild(this.detailPopup);
-    }
-
-    // 设置初始位置
-    setInitialPosition() {
-        if (!this.panel) return;
-
-        // 移除初始定位类，设置实际位置
-        setTimeout(() => {
-            this.panel.classList.remove('initial-position');
-
-            // 获取左侧工具栏的位置（用于顶部对齐）
-            const leftToolbar = document.querySelector('.left-toolbar');
-            if (!leftToolbar) return;
-
-            const toolbarRect = leftToolbar.getBoundingClientRect();
-
-            // 获取状态栏的位置
-            const statusBar = document.querySelector('.status-bar');
-            let statusBarTop = window.innerHeight; // 默认使用窗口底部
-            if (statusBar) {
-                const statusRect = statusBar.getBoundingClientRect();
-                statusBarTop = statusRect.top;
-            }
-
-            // 左侧位置：工具栏右侧（60px工具栏宽度 + 16px间距）
-            const targetLeft = 76;
-
-            // 顶部位置：与左侧工具栏顶部对齐
-            const targetTop = toolbarRect.top;
-
-            // 计算可用高度（从工具栏顶部到状态栏顶部）
-            const availableHeight = statusBarTop - targetTop;
-
-            // 设置面板最大高度为可用高度
-            this.panel.style.maxHeight = availableHeight + 'px';
-
-            this.panel.style.left = targetLeft + 'px';
-            this.panel.style.top = targetTop + 'px';
-            this.panel.style.transform = 'none';
-        }, 100);
     }
 
     // 渲染设备列表
@@ -311,19 +271,16 @@ class DeviceLibraryPanel {
 
     // 定位详情浮层，优先显示在面板右侧
     positionDeviceDetail(card) {
-        const gap = 12;
+        const gap = parseFloat(getComputedStyle(this.panel).getPropertyValue('--ds-panel-gap'));
         const cardRect = card.getBoundingClientRect();
         const popupRect = this.detailPopup.getBoundingClientRect();
-        const viewportPadding = 12;
-
-        let left = cardRect.right + gap;
-        if (left + popupRect.width > window.innerWidth - viewportPadding) {
-            left = cardRect.left - popupRect.width - gap;
-        }
+        const bounds = this.panel.getBoundingClientRect();
+        const fitsRight = bounds.right + popupRect.width + 2 * gap <= window.innerWidth;
+        let left = fitsRight ? bounds.right + gap : bounds.left - popupRect.width - gap;
 
         let top = cardRect.top + (cardRect.height - popupRect.height) / 2;
-        top = Math.max(viewportPadding, Math.min(top, window.innerHeight - popupRect.height - viewportPadding));
-        left = Math.max(viewportPadding, Math.min(left, window.innerWidth - popupRect.width - viewportPadding));
+        top = Math.max(gap, Math.min(top, window.innerHeight - popupRect.height - gap));
+        left = Math.max(gap, Math.min(left, window.innerWidth - popupRect.width - gap));
 
         this.detailPopup.style.left = `${left}px`;
         this.detailPopup.style.top = `${top}px`;
@@ -398,6 +355,7 @@ class DeviceLibraryPanel {
         document.addEventListener('mousemove', (e) => {
             if (!this.isDragging) return;
 
+            this.panel.dataset.moved = 'true';
             let newLeft = e.clientX - this.dragOffset.x;
             let newTop = e.clientY - this.dragOffset.y;
 
@@ -437,6 +395,7 @@ class DeviceLibraryPanel {
         this.panel.classList.remove('hidden');
         this.isVisible = true;
 
+        this.position();
         // 聚焦搜索框
         const searchInput = this.panel.querySelector('#deviceSearchInput');
         searchInput.focus();
