@@ -11,6 +11,7 @@
     --ui-surface-1: #ffffff;
     --ui-surface-2: #f7f8fa;
     --ui-surface-3: #eef1f4;
+    --ui-window-header: #e8edf1;
     --ui-control: #eef1f4;
     --ui-control-hover: #e4e8ed;
     --ui-control-active: #d8dee6;
@@ -74,6 +75,7 @@
     --ui-surface-1: #303030;
     --ui-surface-2: #2b2b2b;
     --ui-surface-3: #383838;
+    --ui-window-header: #292929;
     --ui-control: #3a3a3a;
     --ui-control-hover: #454545;
     --ui-control-active: #505050;
@@ -269,7 +271,7 @@ body {
 }
 
 .window-header {
-    background: var(--ui-surface-3);
+    background: var(--ui-window-header);
     color: var(--ui-text);
     border-color: var(--ui-border);
 }
