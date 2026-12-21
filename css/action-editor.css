@@ -176,15 +176,23 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
     .menu-bar .arco-menu-inline-header .arco-menu-icon-suffix { right: 2px; }
 }
 .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
-    width: 24px;
-    min-width: 24px;
-    height: 24px;
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
     padding: 0;
     align-self: center;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon .arco-btn-icon,
 .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon .arco-icon {
     font-size: 16px !important;
+}
+.arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon:hover,
+.arco-layout-header .host-run-inline-group .arco-btn-only-icon:hover {
+    border: 0 !important;
+    background: var(--ui-surface-3) !important;
 }
 body[arco-theme="dark"] .arco-btn-text:not(:hover, .arco-btn-primary) {
     background: transparent !important;

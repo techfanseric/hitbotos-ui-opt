@@ -819,19 +819,27 @@ function createEmbeddedRunControlStyles(doc) {
             font-size: 11px;
             line-height: 1;
         }
-        /* 动作编辑操作栏共用 24px 控件盒，图标与标题栏保持同一视觉层级。 */
+        /* 动作编辑操作栏共用 22px 无边框控件盒，图标与标题栏保持同一视觉层级。 */
         .arco-layout-header .host-blockly-toolbar-group > .arco-space-item > .arco-btn,
         .arco-layout-header .host-run-inline-group > .arco-space-item > .arco-btn {
-            width: 24px;
-            min-width: 24px;
-            height: 24px;
+            width: 22px;
+            min-width: 22px;
+            height: 22px;
             padding: 0;
             gap: 4px;
             border-radius: 4px;
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
         }
         .arco-layout-header .host-blockly-toolbar-group .arco-btn .arco-icon,
         .arco-layout-header .host-run-inline-group .arco-btn .arco-icon {
             font-size: 16px;
+        }
+        .arco-layout-header .host-blockly-toolbar-group > .arco-space-item > .arco-btn:hover,
+        .arco-layout-header .host-run-inline-group > .arco-space-item > .arco-btn:hover {
+            border: 0 !important;
+            background: var(--ui-surface-3) !important;
         }
         .arco-layout-header .host-run-target-item {
             height: 24px;
@@ -923,7 +931,7 @@ function createEmbeddedRunControlStyles(doc) {
         @media (max-width: 535px) {
             .host-blockly-program-static-label { display: none; }
             .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
-                width: 24px;
+                width: 22px;
                 padding: 0;
             }
             .arco-layout-header .host-blockly-toolbar-group .arco-space-item {
