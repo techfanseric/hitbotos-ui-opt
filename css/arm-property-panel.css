@@ -815,6 +815,18 @@
     box-shadow: none;
 }
 
+/* 坐标输入统一由网格负责四周内沿和单元间距，避免不同面板变体出现贴边或不等距。 */
+.arm-coordinate-grid,
+.arm-panel-variant-flow .arm-coordinate-grid,
+.arm-panel-variant-readout .arm-coordinate-grid,
+.arm-panel-variant-compact .arm-coordinate-grid {
+    box-sizing: border-box;
+    gap: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 6px;
+}
+
 .arm-property-panel input:focus,
 .arm-property-panel input:focus-visible,
 .arm-property-panel button:focus,

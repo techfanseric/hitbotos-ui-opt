@@ -276,6 +276,7 @@
     height: 2px;
     border-radius: 999px;
     transform-origin: 0 50%;
+    transition: none;
 }
 .axis-line-x {
     background: #d52f37;

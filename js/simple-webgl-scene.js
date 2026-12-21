@@ -96,6 +96,7 @@ export function initSimpleWebGLScene() {
         state.view = lookAt(camera.eye, camera.target, DEFAULT_CAMERA.up);
         state.viewProjection = multiply(state.projection, state.view);
 
+        updateAxisHelper(camera);
         drawGripperScene(drawPart);
         positionSceneLabels(width, height);
         if (viewport.classList.contains('binding-panel-open')) arrangeLabels(width, height);
@@ -1036,6 +1037,42 @@ function getCameraEye(camera) {
         camera.target[1] + camera.distance * -sp,
         camera.target[2] + camera.distance * cy * cp
     ];
+}
+
+function updateAxisHelper(camera) {
+    const helper = document.querySelector('.axis-helper');
+    if (!helper) return;
+
+    const forward = normalize(subtract(camera.target, camera.eye));
+    const right = normalize(cross(forward, DEFAULT_CAMERA.up));
+    const up = normalize(cross(right, forward));
+    const origin = { x: 28, y: 29 };
+    const length = 22;
+    const axes = [
+        { key: 'x', vector: [1, 0, 0] },
+        { key: 'y', vector: [0, 1, 0] },
+        { key: 'z', vector: [0, 0, 1] }
+    ];
+
+    axes.forEach(({ key, vector }) => {
+        const x = dot(vector, right);
+        const y = -dot(vector, up);
+        const endX = origin.x + x * length;
+        const endY = origin.y + y * length;
+        const label = helper.querySelector(`.axis-${key}`);
+        const line = helper.querySelector(`.axis-line-${key}`);
+        if (!label || !line) return;
+
+        label.style.left = `${clamp(endX - 9, 1, 37)}px`;
+        label.style.top = `${clamp(endY - 9, 1, 37)}px`;
+        line.style.left = `${origin.x}px`;
+        line.style.top = `${origin.y}px`;
+        line.style.width = `${Math.max(4, Math.hypot(endX - origin.x, endY - origin.y))}px`;
+        line.style.transform = `rotate(${Math.atan2(endY - origin.y, endX - origin.x)}rad)`;
+        const depth = dot(vector, forward);
+        label.style.zIndex = String(depth > 0 ? 4 : 2);
+        line.style.zIndex = String(depth > 0 ? 3 : 1);
+    });
 }
 
 function clamp(value, min, max) {
