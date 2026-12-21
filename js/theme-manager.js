@@ -46,7 +46,7 @@
                 for (const file of ['spacing', 'action-editor']) {
                     const link = doc.createElement('link');
                     link.rel = 'stylesheet';
-                    link.href = new URL(`css/${file}.css?v=1.7.3.2`, document.baseURI).href;
+                    link.href = new URL(`css/${file}.css?v=1.7.3.4`, document.baseURI).href;
                     doc.head.appendChild(link);
                 }
             }
@@ -86,6 +86,19 @@
                 body[arco-theme="light"] .ace_marker-layer .ace_active-line,
                 body[arco-theme="light"] .ace_marker-layer .ace_selected-word {
                     background: #fcebec !important;
+                }
+                body[arco-theme="light"] .ace_marker-layer .ace_selection,
+                body[arco-theme="light"] .ace_selection {
+                    background: #dce8f7 !important;
+                    color: #1f2329 !important;
+                }
+                body[arco-theme="light"] .ace_print-margin,
+                body[arco-theme="light"] .ace_scrollbar-v,
+                body[arco-theme="light"] .ace_scrollbar-h {
+                    background: #eef1f4 !important;
+                }
+                body[arco-theme="light"] .ace_gutter-active-line {
+                    background: #eef1f4 !important;
                 }
                 body[arco-theme="light"] .ace_gutter {
                     border-right: 1px solid #d7dce2 !important;
