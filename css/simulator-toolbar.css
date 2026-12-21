@@ -217,8 +217,8 @@
 
 .axis-helper {
     position: relative;
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     padding: 0;
     display: flex;
     background: color-mix(in srgb, var(--ui-surface-1) 82%, transparent);
@@ -227,84 +227,54 @@
     box-shadow: 0 2px 8px rgba(31, 35, 41, 0.14);
 }
 
-.axis-row {
-    display: none;
+.axis-gizmo {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
 }
 
-.axis-x, .axis-y, .axis-z {
-    position: absolute;
-    z-index: 2;
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    background: var(--ui-surface-1);
-    border: 1px solid currentColor;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
+.axis-gizmo-axis {
     cursor: pointer;
 }
 
-.axis-x {
-    left: 37px;
-    top: 34px;
-    color: #d52f37;
+.axis-gizmo-axis line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
 }
 
-.axis-y {
-    left: 19px;
-    top: 2px;
-    color: #218c4d;
+.axis-gizmo-axis polygon {
+    stroke: none;
 }
 
-.axis-z {
-    left: 1px;
-    top: 34px;
-    color: #315dcc;
+.axis-gizmo-axis circle {
+    stroke-width: 1.2;
 }
 
-.axis-line {
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    left: 28px;
-    top: 29px;
-    width: 21px;
-    height: 2px;
-    border-radius: 999px;
-    transform-origin: 0 50%;
-    transition: none;
-}
-.axis-line-x {
-    background: #d52f37;
-    transform: rotate(34deg);
-}
-.axis-line-y {
-    width: 2px;
-    height: 22px;
-    left: 27px;
-    top: 7px;
-    background: #218c4d;
-}
-.axis-line-z {
-    background: #315dcc;
-    transform: rotate(146deg);
+.axis-gizmo-axis text {
+    dominant-baseline: central;
+    fill: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    text-anchor: middle;
+    user-select: none;
 }
 
-.axis-origin {
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    left: 25px;
-    top: 26px;
-    width: 7px;
-    height: 7px;
-    border: 2px solid var(--ui-text-muted);
-    border-radius: 50%;
-    background: var(--ui-surface-1);
+.axis-gizmo-x line,
+.axis-gizmo-x polygon,
+.axis-gizmo-x circle { stroke: #d52f37; fill: #d52f37; }
+.axis-gizmo-y line,
+.axis-gizmo-y polygon,
+.axis-gizmo-y circle { stroke: #218c4d; fill: #218c4d; }
+.axis-gizmo-z line,
+.axis-gizmo-z polygon,
+.axis-gizmo-z circle { stroke: #315dcc; fill: #315dcc; }
+.axis-gizmo-axis circle { fill-opacity: 0.96; }
+.axis-gizmo-origin {
+    fill: var(--ui-surface-1);
+    stroke: var(--ui-text-muted);
+    stroke-width: 1.5;
 }
 
 /* 视口网格 */

@@ -1046,32 +1046,49 @@ function updateAxisHelper(camera) {
     const forward = normalize(subtract(camera.target, camera.eye));
     const right = normalize(cross(forward, DEFAULT_CAMERA.up));
     const up = normalize(cross(right, forward));
-    const origin = { x: 28, y: 29 };
-    const length = 22;
+    const origin = { x: 32, y: 34 };
+    const length = 24;
     const axes = [
         { key: 'x', vector: [1, 0, 0] },
         { key: 'y', vector: [0, 1, 0] },
         { key: 'z', vector: [0, 0, 1] }
     ];
 
-    axes.forEach(({ key, vector }) => {
+    const projected = axes.map(({ key, vector }) => {
         const x = dot(vector, right);
         const y = -dot(vector, up);
         const endX = origin.x + x * length;
         const endY = origin.y + y * length;
-        const label = helper.querySelector(`.axis-${key}`);
-        const line = helper.querySelector(`.axis-line-${key}`);
-        if (!label || !line) return;
-
-        label.style.left = `${clamp(endX - 9, 1, 37)}px`;
-        label.style.top = `${clamp(endY - 9, 1, 37)}px`;
-        line.style.left = `${origin.x}px`;
-        line.style.top = `${origin.y}px`;
-        line.style.width = `${Math.max(4, Math.hypot(endX - origin.x, endY - origin.y))}px`;
-        line.style.transform = `rotate(${Math.atan2(endY - origin.y, endX - origin.x)}rad)`;
         const depth = dot(vector, forward);
-        label.style.zIndex = String(depth > 0 ? 4 : 2);
-        line.style.zIndex = String(depth > 0 ? 3 : 1);
+        return { key, endX, endY, depth };
+    });
+
+    projected.sort((a, b) => a.depth - b.depth).forEach(({ key, endX, endY }) => {
+        const axis = helper.querySelector(`[data-axis="${key}"]`);
+        if (!axis) return;
+        const line = axis.querySelector('line');
+        const arrow = axis.querySelector('polygon');
+        const circle = axis.querySelector('circle');
+        const text = axis.querySelector('text');
+        const dx = endX - origin.x;
+        const dy = endY - origin.y;
+        const angle = Math.atan2(dy, dx);
+        const arrowLength = 6;
+        const arrowWidth = 3.5;
+        const baseX = endX - Math.cos(angle) * arrowLength;
+        const baseY = endY - Math.sin(angle) * arrowLength;
+        const sideX = Math.sin(angle) * arrowWidth;
+        const sideY = -Math.cos(angle) * arrowWidth;
+        line.setAttribute('x1', origin.x);
+        line.setAttribute('y1', origin.y);
+        line.setAttribute('x2', endX);
+        line.setAttribute('y2', endY);
+        arrow.setAttribute('points', `${endX},${endY} ${baseX + sideX},${baseY + sideY} ${baseX - sideX},${baseY - sideY}`);
+        circle.setAttribute('cx', endX);
+        circle.setAttribute('cy', endY);
+        text.setAttribute('x', endX);
+        text.setAttribute('y', endY);
+        helper.querySelector('.axis-gizmo').appendChild(axis);
     });
 }
 

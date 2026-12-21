@@ -821,8 +821,8 @@
 .arm-panel-variant-readout .arm-coordinate-grid,
 .arm-panel-variant-compact .arm-coordinate-grid {
     box-sizing: border-box;
-    gap: 6px;
-    padding: 6px;
+    gap: 2px;
+    padding: 2px;
     border: 0;
     border-radius: 6px;
 }
