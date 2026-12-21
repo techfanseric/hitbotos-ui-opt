@@ -411,9 +411,9 @@ body {
 .menu-right {
     display: flex;
     align-items: center;
-    gap: 0;
+    gap: 2px;
     height: 100%;
-    padding-right: 0;
+    padding-inline: 6px;
     overflow: visible;
 }
 
@@ -499,8 +499,8 @@ body {
 
 .top-icon-btn,
 .download-menu-btn {
-    width: 40px;
-    height: 100%;
+    width: 36px;
+    height: 32px;
     padding: 0;
 }
 

@@ -1818,9 +1818,9 @@ body {
 @media (max-width: 760px) {
     .top-menu-bar { --top-bar-height: 74px; height: var(--top-bar-height); flex: none; flex-direction: column; align-items: stretch; }
     .menu-left { height: 40px; }
-    .menu-right { height: 34px; justify-content: space-evenly; }
+    .menu-right { height: 34px; justify-content: flex-end; gap: 2px; padding-inline: 6px; }
     .menu-right .top-icon-btn,
-    .menu-right .download-menu-btn { width: min(10.6vw, 40px); height: 34px; }
+    .menu-right .download-menu-btn { width: min(10.6vw, 36px); height: 32px; }
     .menu-right .current-user-dropdown { position: absolute; right: 0; top: 0; height: 40px; }
     .menu-right .user-dropdown-menu { top: calc(var(--top-bar-height) + var(--ds-row-gap)); }
     .menu-right .current-user-btn { height: 40px; padding: 6px; }
