@@ -238,14 +238,10 @@
     cursor: pointer;
 }
 
-.axis-gizmo-axis line {
-    fill: none;
-    stroke-linecap: round;
-}
-
-.axis-gizmo-axis polygon {
-    stroke: none;
-}
+.axis-gizmo-axis path { stroke-linejoin: round; }
+.axis-shaft { fill: var(--axis-shaft); stroke: var(--axis-shaft-edge); }
+.axis-cap-main { fill: var(--axis-cap); stroke: var(--axis-cap-edge); }
+.axis-cap-side { fill: var(--axis-cap-side); stroke: var(--axis-cap-side-edge); }
 
 .axis-gizmo-axis circle {
     stroke-width: 1.2;
@@ -263,11 +259,12 @@
 .axis-gizmo-x { --axis-color: #d52f37; }
 .axis-gizmo-y { --axis-color: #218c4d; }
 .axis-gizmo-z { --axis-color: #315dcc; }
-.axis-gizmo-axis line,
-.axis-gizmo-axis polygon { stroke: var(--axis-color); fill: var(--axis-color); }
+.axis-gizmo-x { --axis-shaft: #bd2630; --axis-shaft-edge: #8d1b24; --axis-cap: #e35a5f; --axis-cap-edge: #a91f28; --axis-cap-side: #8e2028; --axis-cap-side-edge: #6e171e; }
+.axis-gizmo-y { --axis-shaft: #1e7e47; --axis-shaft-edge: #145a32; --axis-cap: #4caf70; --axis-cap-edge: #287c49; --axis-cap-side: #155b34; --axis-cap-side-edge: #104326; }
+.axis-gizmo-z { --axis-shaft: #2c53b5; --axis-shaft-edge: #1e3d86; --axis-cap: #5d80e1; --axis-cap-edge: #3159bd; --axis-cap-side: #203f91; --axis-cap-side-edge: #17306d; }
 .axis-gizmo-axis circle {
-    fill: color-mix(in srgb, var(--axis-color) 58%, var(--ui-surface-1));
-    stroke: color-mix(in srgb, var(--axis-color) 82%, var(--ui-text-strong));
+    fill: var(--axis-cap);
+    stroke: var(--axis-cap-edge);
 }
 .axis-gizmo-origin {
     fill: var(--ui-surface-1);
