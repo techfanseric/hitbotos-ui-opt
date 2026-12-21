@@ -28,6 +28,7 @@
 .device-library-tabs {
     display: flex;
     gap: 4px;
+    margin-top: var(--ds-space-1);
     padding: 0 var(--ds-panel-inset) var(--ds-space-1);
     background: var(--ds-bg-panel-floating);
 }
