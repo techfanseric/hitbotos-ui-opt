@@ -216,41 +216,85 @@
 }
 
 .axis-helper {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    background: color-mix(in srgb, var(--ui-surface-1) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ui-border-strong) 70%, transparent);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(31, 35, 41, 0.14);
 }
 
 .axis-row {
-    display: flex;
-    gap: 4px;
+    display: contents;
 }
 
 .axis-x, .axis-y, .axis-z {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--ui-surface-1);
+    border: 1px solid currentColor;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
     font-weight: bold;
+    line-height: 1;
     cursor: pointer;
 }
 
 .axis-x {
-    background: #ff4444;
-    color: white;
+    right: 2px;
+    bottom: 3px;
+    color: #d52f37;
 }
 
 .axis-y {
-    background: #44ff44;
-    color: white;
+    left: 21px;
+    top: 2px;
+    color: #218c4d;
 }
 
 .axis-z {
-    background: #4444ff;
-    color: white;
+    left: 2px;
+    bottom: 3px;
+    color: #315dcc;
+}
+
+.axis-x::before,
+.axis-y::before,
+.axis-z::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    transform-origin: 100% 50%;
+}
+.axis-x::before {
+    width: 30px;
+    height: 2px;
+    right: 10px;
+    top: 7px;
+    background: #d52f37;
+}
+.axis-y::before {
+    width: 2px;
+    height: 28px;
+    left: 7px;
+    top: 10px;
+    background: #218c4d;
+}
+.axis-z::before {
+    width: 28px;
+    height: 2px;
+    left: 10px;
+    top: 7px;
+    background: #315dcc;
+    transform: rotate(-35deg);
 }
 
 /* 视口网格 */

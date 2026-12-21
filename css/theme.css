@@ -1590,11 +1590,10 @@ body {
     box-shadow: 0 1px 3px rgba(31, 35, 41, 0.14) !important;
 }
 
-/* 红绿轴的亮色底上使用深色字，避免白字在浅色主题中失去辨识度。 */
-.axis-x,
-.axis-y {
-    color: #15181d !important;
-}
+/* 坐标 gizmo 使用成熟视口控件的轴向语义色。 */
+.axis-x { color: #d52f37 !important; }
+.axis-y { color: #218c4d !important; }
+.axis-z { color: #315dcc !important; }
 
 /* 机械臂面板中的历史状态图标和轴向提示也必须使用浅色主题的高对比语义色。 */
 :root[data-theme="light"] .arm-head-actions .bi-square-fill {
