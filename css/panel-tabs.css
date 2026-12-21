@@ -137,10 +137,6 @@ body.right-panel-resizing .right-panel {
 }
 
 /* 自定义滚动条样式 */
-.panel-content::-webkit-scrollbar {
-    width: 6px;
-}
-
 .panel-content::-webkit-scrollbar-track {
     background: #2b2b2b;
     border-radius: 3px;
@@ -178,6 +174,51 @@ body.right-panel-resizing .right-panel {
     color: #ccc;
     font-size: 11px;
     font-weight: 500;
+}
+
+/* 浮层共用 28px 标题栏。关闭按钮按 24px 热区排布，不靠放大图标填满整行。 */
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-header {
+    padding-inline: var(--ds-panel-inset) var(--ds-space-1);
+    user-select: none;
+    cursor: move;
+}
+.binding-panel .panel-header { cursor: default; }
+
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-title {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-panel-gap);
+    font-size: var(--ds-floating-title);
+    color: var(--ds-text-strong);
+}
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-title > i {
+    font-size: 14px;
+    color: var(--ds-accent);
+}
+
+:is(.device-library-panel, .binding-panel) .panel-controls {
+    display: flex;
+    gap: var(--ds-row-gap);
+}
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-close-btn {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-text-muted);
+    background: transparent;
+    cursor: pointer;
+}
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-close-btn i {
+    font-size: 16px;
+    line-height: 1;
+}
+:is(.device-library-panel, .variables-panel, .binding-panel) .panel-close-btn:hover {
+    color: var(--ds-text-strong);
+    background: var(--ds-bg-control-hover);
 }
 
 .panel-toggle {

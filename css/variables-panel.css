@@ -27,54 +27,6 @@
     cursor: move;
 }
 
-/* 标题栏（同设备库） */
-.variables-panel .panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 var(--ds-row-gap) 0 var(--ds-panel-inset);
-    background: #383838;
-    cursor: move;
-    user-select: none;
-    flex-shrink: 0;
-}
-
-.variables-panel .panel-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.variables-panel .panel-title > i {
-    font-size: 16px;
-    color: var(--ds-accent);
-}
-
-.variables-panel .panel-close-btn {
-    background: none;
-    border: none;
-    color: #999;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.variables-panel .panel-close-btn i {
-    font-size: 18px;
-    line-height: 1;
-}
-
-.variables-panel .panel-close-btn:hover {
-    color: #ffffff;
-}
-
 /* 说明信息图标（悬停/聚焦弹出解释，自动换行） */
 .variable-info {
     position: relative;
@@ -135,10 +87,6 @@
     overflow-y: auto;
     padding: var(--ds-panel-inset) var(--ds-panel-inset) 0;
     background: var(--ds-bg-workspace);
-}
-
-.variables-panel-body::-webkit-scrollbar {
-    width: 6px;
 }
 
 .variables-panel-body::-webkit-scrollbar-track {

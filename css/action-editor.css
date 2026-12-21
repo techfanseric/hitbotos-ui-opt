@@ -3,6 +3,9 @@ body[arco-theme] {
     --editor-line: #dfe3e9;
     --editor-rail: #f7f8fa;
     --editor-header: 36px;
+    --editor-inset: var(--ds-panel-inset);
+    --editor-item-font: 12px;
+    --editor-toggle-size: 32px;
 }
 body[arco-theme="dark"] {
     --editor-line: #474747;
@@ -20,7 +23,7 @@ body[arco-theme] .menu-flex > .arco-menu {
     background: var(--editor-rail) !important;
     flex-shrink: 0;
 }
-body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
+body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:hover, .arco-menu-selected) {
     background: transparent !important;
 }
 .menu-flex .arco-menu-inner .arco-menu-item {
@@ -33,8 +36,9 @@ body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
 .menu-flex .arco-menu-item .arco-menu-icon {
     display: flex;
     margin: 0;
-    font-size: 18px;
+    font-size: 16px;
 }
+.menu-flex .arco-menu-item .arco-menu-icon .arco-icon { font-size: inherit !important; }
 .menu-bar .arco-menu-inner > :last-child { margin-bottom: 0; }
 .menu-flex + div > div:has(> .arco-card) {
     padding: 0 !important;
@@ -45,47 +49,98 @@ body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
     border-radius: 0;
 }
 .menu-flex + div > div > .arco-card {
-    box-shadow: inset -1px 0 var(--editor-line);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--editor-line);
 }
 .menu-bar .arco-card > .arco-card-header {
+    flex: none;
     height: var(--editor-header);
-    padding: 0 var(--ds-panel-inset);
+    padding: 0 var(--editor-inset);
     border-bottom-color: var(--editor-line);
 }
-.menu-bar .arco-card-header-title { font-size: 14px; }
+.menu-bar .arco-card-header-title { font-size: 13px; }
+/* 让标题和搜索框占实际高度，剩余空间交给滚动区。 */
+.menu-bar .arco-card > .arco-card-body,
+.menu-bar .arco-card-body > .h-full > .h-full:has(> .arco-scrollbar) {
+    flex: 1;
+    min-height: 0;
+    height: auto !important;
+}
+.menu-bar .arco-card-body > .h-full:has(> .h-full > .arco-scrollbar) {
+    display: flex;
+    flex-direction: column;
+}
 .menu-bar .arco-card-body div:has(> .arco-input-wrapper) {
-    padding-inline: var(--ds-panel-inset) !important;
+    padding: var(--editor-inset) var(--editor-inset) 0 !important;
+}
+.menu-bar .arco-card-body .arco-input-wrapper {
+    padding-inline: var(--editor-inset);
+}
+.menu-bar .arco-card-body .arco-input-wrapper .arco-input {
+    font-size: var(--editor-item-font);
+    line-height: 18px;
 }
 .menu-bar .arco-card-body .arco-menu-inner {
-    padding: var(--ds-row-gap) var(--ds-panel-inset);
+    padding: var(--editor-inset);
+}
+.menu-bar .arco-menu-inline-header .arco-menu-icon { margin-right: var(--editor-inset); }
+.menu-bar .arco-menu-inline-header .arco-menu-icon .arco-icon { font-size: 14px !important; }
+.menu-bar .arco-card-body .arco-menu-inner > .arco-menu-item {
+    padding-right: var(--editor-inset);
 }
 .menu-bar .arco-card-body .arco-menu-inner > .arco-menu-item,
 .menu-bar .arco-card-body .arco-menu-inner > .arco-menu-inline > .arco-menu-inline-header {
-    padding-left: var(--ds-panel-inset);
-    font-size: 13px;
+    padding-left: var(--editor-inset);
+    font-size: var(--editor-item-font);
     line-height: var(--editor-header);
     height: var(--editor-header);
 }
+/* 长列表滚到底时，最后一行避开浮动的收起按钮。 */
+.menu-bar .arco-card-body > div:has(> .arco-btn-only-icon) .arco-scrollbar-container > .arco-menu {
+    padding-bottom: calc(var(--editor-toggle-size) + var(--ds-row-gap)) !important;
+}
 .menu-bar .arco-card-body > div > .arco-btn-only-icon {
+    width: var(--editor-toggle-size);
+    height: var(--editor-toggle-size);
     bottom: var(--ds-row-gap) !important;
     right: var(--ds-row-gap) !important;
 }
 
 /* 日志栏折叠时只占自身的 40px，分隔线不参与高度计算。 */
 .log-bar {
+    container-type: inline-size;
     max-height: max(40px, 50vh);
 }
 .log-bar > .arco-card > .arco-card-header {
-    padding: 0 var(--ds-panel-inset) !important;
+    padding: 0 var(--editor-inset) !important;
     height: 40px;
     border: 0;
     box-shadow: inset 0 1px var(--editor-line);
 }
+.log-bar .arco-tabs-nav-tab-list { display: flex; align-items: center; }
 .log-bar .arco-tabs-nav .arco-tabs-tab {
     margin: 0;
-    padding: var(--ds-row-gap) 0;
+    flex: none;
+    height: 24px;
+    padding: 0;
+    align-items: center;
     border-radius: 4px;
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 16px;
+}
+/* 标签高度独立于侧栏外沿，文字与图标共用同一层悬停背景。 */
+.log-bar .arco-tabs-nav .arco-tabs-tab-title {
+    padding-inline: var(--ds-panel-inset);
+}
+.log-bar .arco-tabs-nav .arco-tabs-tab-title:hover { background: transparent; }
+.log-bar .arco-tabs-tab-title .arco-space-item:not(:last-child) {
+    margin-right: 0 !important;
+}
+.log-bar .arco-tabs-tab-title > div { gap: var(--ds-row-gap); }
+.log-bar .arco-tabs-nav .arco-icon {
+    font-size: 14px !important;
+    vertical-align: middle;
 }
 .log-bar .arco-tabs-nav .arco-tabs-tab + .arco-tabs-tab { margin-left: var(--ds-row-gap); }
 .log-bar .arco-tabs-nav .arco-tabs-tab::before { display: none; }
@@ -99,11 +154,11 @@ body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
     height: 24px;
 }
 @media (max-width: 535px) {
-    .menu-bar .arco-card-body .arco-menu-inner { padding-inline: var(--ds-row-gap); }
-    .menu-bar .arco-card-body .arco-menu-inner > .arco-menu-item {
-        padding-inline: var(--ds-row-gap);
-        font-size: 11px;
+    body[arco-theme] {
+        --editor-inset: var(--ds-menu-inset);
+        --editor-item-font: 11px;
     }
+    .menu-bar .arco-card-header-title { font-size: 12px; }
     .program-tab-item .card-pos .arco-card-body { padding: 6px; }
     .menu-flex .arco-menu-inner .arco-menu-item {
         height: 32px;
@@ -112,7 +167,13 @@ body[arco-theme] .menu-bar .arco-menu-item:not(:hover, .arco-menu-selected) {
     .log-bar .arco-tabs-nav-extra .arco-space-item:not(:last-child) {
         margin-right: var(--ds-row-gap) !important;
     }
-    .log-bar .arco-tabs-tab-title { padding-inline: var(--ds-row-gap); }
+}
+@media (max-width: 414px) {
+    .menu-bar .arco-card-body .arco-input-wrapper { padding-inline: 3px; }
+    .menu-bar .arco-card-body .arco-menu-inline-header { padding-right: 13px; }
+    .menu-bar .arco-menu-inline-header .arco-menu-icon { margin-right: 2px; }
+    .menu-bar .arco-menu-inline-header .arco-menu-icon .arco-icon { font-size: 11px !important; }
+    .menu-bar .arco-menu-inline-header .arco-menu-icon-suffix { right: 2px; }
 }
 .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
     height: 28px;
@@ -128,7 +189,6 @@ body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
 #nprogress .peg { box-shadow: none; }
 #nprogress .spinner-icon { border-top-color: #bd1c22; border-left-color: #bd1c22; }
 @media (max-width: 535px) {
-    .log-bar > .arco-card > .arco-card-header { padding-inline: var(--ds-row-gap) !important; }
     .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { min-width: 24px; }
     .arco-layout-header .host-blockly-program-trigger { padding-inline: 4px; gap: 4px; }
 }
@@ -136,12 +196,12 @@ body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
     .arco-layout-header .host-blockly-program-state { display: none; }
     .arco-layout-header .host-blockly-edit-state { display: none; }
     .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { width: 24px; }
-    .log-bar .arco-tabs-nav-extra .arco-space-item { width: 20px; }
 }
-.log-bar { container-type: inline-size; }
 @container (max-width: 320px) {
-    .log-bar .arco-tabs-nav .arco-tabs-tab { font-size: 12px; }
-    .log-bar .arco-tabs-tab-title { padding-inline: 2px; }
+    .log-bar .arco-tabs-nav .arco-tabs-tab { font-size: 11px; }
+    .log-bar .arco-tabs-nav .arco-tabs-tab-title { padding-inline: 6px; }
+    .log-bar .arco-tabs-nav .arco-icon { font-size: 13px !important; }
+    .log-bar .arco-tabs-nav-extra .arco-space-item { width: 20px; }
     .log-bar .arco-tabs-nav .arco-tabs-tab + .arco-tabs-tab { margin-left: 2px; }
     .log-bar .arco-tabs-nav .arco-tabs-nav-button { margin-inline: 2px; }
 }

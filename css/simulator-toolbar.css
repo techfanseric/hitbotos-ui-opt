@@ -1,18 +1,30 @@
 /* 3D仿真工具栏专用样式 */
 
-/* 工具栏组合容器 */
+/* 分栏时按整个仿真窗口限制浮动工具栏，避免压在左侧栏的边线上。 */
+.simulation-layout {
+    container-type: size;
+    --tool-rail-width: 58px;
+    --tool-offset: var(--ds-menu-inset);
+}
+
+/* 工具栏组合容器只定位，滚动和圆角裁切均由工具栏自身负责。 */
 .toolbar-group {
     position: absolute;
-    left: 4px;
-    top: 4px;
+    left: var(--tool-offset);
+    top: var(--tool-offset);
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    max-height: calc(100% - 44px);
     z-index: 15;
 }
 
 /* 左侧工具栏 */
 .left-toolbar {
+    width: var(--tool-rail-width);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -85,7 +97,7 @@
 
 .toolbar-btn {
     width: 48px;
-    height: 48px;
+    height: 40px;
     background: transparent;
     border: none;
     border-radius: 4px;
@@ -162,13 +174,12 @@
     background: rgba(50, 50, 50, 0.95);
     backdrop-filter: blur(4px);
     border-radius: 4px;
-    padding: 4px 0;
+    padding: var(--ds-menu-inset);
     min-width: 120px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     z-index: 20;
     display: none;
-    margin-top: 0px;
-    border-top: 4px solid transparent;
+    margin-top: 0;
 }
 
 .toolbar-dropdown:hover .dropdown-menu {
@@ -176,7 +187,7 @@
 }
 
 .dropdown-item {
-    padding: 6px 12px;
+    padding: 6px var(--ds-panel-inset);
     color: #ccc;
     font-size: 12px;
     cursor: pointer;
@@ -194,6 +205,14 @@
     bottom: 20px;
     left: 20px;
     z-index: 10;
+}
+
+/* 视口较矮时坐标轴让到工具栏右边，避免从右下角露出半截。 */
+@container (max-height: 360px) {
+    .scene-info { left: calc(var(--tool-rail-width) + 2 * var(--tool-offset)); bottom: var(--ds-panel-inset); }
+}
+@container (max-width: 118px) and (max-height: 360px) {
+    .scene-info { display: none; }
 }
 
 .axis-helper {
@@ -236,6 +255,7 @@
 
 /* 视口网格 */
 .viewport-grid {
+    container-type: size;
     position: absolute;
     top: 0;
     left: 0;
@@ -250,10 +270,11 @@
 
 /* 常驻居中的工具栏 */
 .viewport-toolbar-accordion {
-    --execute-toolbar-collapsed: 56px;
+    --execute-toolbar-collapsed: var(--tool-rail-width);
+    --tool-gap: 6px;
     --toolbar-motion: 280ms cubic-bezier(0.22, 1, 0.36, 1);
     --viewport-toolbar-expanded: max-content;
-    --viewport-toolbar-collapsed: 28px;
+    --viewport-toolbar-collapsed: 32px;
     --viewport-toolbar-current: var(--viewport-toolbar-expanded);
     position: absolute;
     top: 4px;
@@ -262,7 +283,7 @@
     height: 48px;
     display: flex;
     align-items: stretch;
-    gap: 6px;
+    gap: var(--tool-gap);
     transform: translateX(-50%);
     z-index: 15;
     transition: width var(--toolbar-motion), transform var(--toolbar-motion);
@@ -309,8 +330,8 @@
 
 .viewport-toolbar-handle {
     position: absolute;
-    top: 4px;
-    right: 2px;
+    top: 3px;
+    right: 3px;
     width: 24px;
     height: 40px;
     flex: 0 0 24px;
@@ -334,6 +355,7 @@
 }
 
 .viewport-toolbar.permanent > :not(.viewport-toolbar-handle) {
+    flex-shrink: 0;
     transition: opacity 160ms ease, transform var(--toolbar-motion);
 }
 
@@ -452,19 +474,38 @@
 }
 
 .center-content.space-constrained .viewport-toolbar-accordion {
-    left: 56px;
+    --available-tools: calc(100cqw - var(--tool-rail-width) - var(--tool-gap) - 3 * var(--tool-offset));
+    left: calc(var(--tool-rail-width) + 2 * var(--tool-offset));
     transform: none;
 }
 
-.center-content.space-constrained .viewport-toolbar.permanent {
-    border-radius: 0 4px 4px 0;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+.center-content.space-constrained .viewport-toolbar-accordion:not(:has(.show)) {
+    display: none;
 }
 
-.center-content.space-constrained .viewport-toolbar.permanent.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+/* 保留左栏和执行按钮，窄窗内工具按可用宽度换行。 */
+.center-content.space-constrained .viewport-toolbar-accordion:not(.is-viewport-collapsed) .viewport-toolbar.permanent.show {
+    max-width: calc(var(--available-tools) - var(--execute-toolbar-collapsed));
+    height: max-content;
+    padding-block: 3px;
+    max-height: calc(100cqh - 44px);
+    overflow-y: auto;
+    flex-wrap: wrap;
 }
+
+/* 展开执行参数时允许控件分行，折叠按钮保持可见。 */
+.center-content.space-constrained .is-execute-expanded .execute-toolbar {
+    max-width: calc(var(--available-tools) - var(--viewport-toolbar-collapsed));
+    height: max-content;
+    padding-block: 3px;
+}
+.center-content.space-constrained .is-execute-expanded .execute-toolbar-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.viewport-toolbar-accordion:not(.is-viewport-collapsed) .viewport-toolbar.permanent:has(.toolbar-dropdown:hover) {
+    overflow: visible;
+}
+.toolbar-dropdown:hover { z-index: 1; }

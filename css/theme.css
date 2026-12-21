@@ -5,6 +5,7 @@
     color-scheme: light;
 
     --ui-canvas: #eef0f2;
+    --ui-workspace: #c6ccd3;
     --ui-canvas-grid: rgba(99, 114, 130, 0.16);
     --ui-shell: #ffffff;
     --ui-surface-1: #ffffff;
@@ -67,6 +68,7 @@
     color-scheme: dark;
 
     --ui-canvas: #242424;
+    --ui-workspace: var(--ui-canvas);
     --ui-canvas-grid: rgba(255, 255, 255, 0.06);
     --ui-shell: #2f2f2f;
     --ui-surface-1: #303030;
@@ -172,8 +174,6 @@ body {
 
 .project-team,
 .project-chevron,
-.top-icon-btn.subdued,
-.download-menu-icon,
 .project-icon {
     color: var(--ui-text-muted);
 }
@@ -215,7 +215,7 @@ body {
 
 .workspace {
     color-scheme: inherit;
-    background-color: var(--ui-canvas);
+    background-color: var(--ui-workspace);
     background-image: radial-gradient(circle, var(--ui-canvas-grid) 1px, transparent 1px);
 }
 
@@ -239,8 +239,27 @@ body {
     background: var(--ui-brand-soft);
 }
 
+/* 已放入窗口的单元格只负责排版，边角处直接露出工作区底板。 */
+.layout-cell.selected:has(> .window) {
+    background: transparent;
+    border-radius: var(--ds-radius-lg);
+}
+
+:root[data-theme="light"] .workspace:has(.layout-cell > .window) {
+    background-image: none;
+}
+
+.menu-right .top-icon-btn,
+.menu-right .download-menu-btn {
+    color: color-mix(in srgb, var(--ui-text) 75%, var(--ui-text-muted));
+}
+
+.window-content {
+    background: var(--ui-surface-1);
+    color: var(--ui-text);
+}
+
 .window,
-.window-content,
 .window-option-item,
 .window-item {
     background: var(--ui-surface-1);
@@ -325,11 +344,10 @@ body {
     color: var(--ui-text-strong);
 }
 
-.toolbar-group,
+/* 外壳独占底色、描边和阴影。定位容器和壳内的控件组保持透明。 */
 .left-toolbar,
 .viewport-toolbar,
-.execute-toolbar,
-.execute-toolbar-panel {
+.execute-toolbar {
     background: var(--ui-overlay);
     color: var(--ui-text);
     border: 1px solid var(--ui-border);
@@ -726,7 +744,7 @@ body {
 }
 
 .theme-menu-heading {
-    padding: 8px 16px 4px;
+    padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-1);
     color: var(--ui-text-muted);
     font-size: 11px;
     line-height: 1.2;
@@ -993,14 +1011,6 @@ body {
 }
 
 /* 3D 工具栏及其原生下拉菜单 */
-:root[data-theme="light"] .left-toolbar,
-:root[data-theme="light"] .viewport-toolbar,
-:root[data-theme="light"] .execute-toolbar {
-    background: var(--ui-overlay) !important;
-    border: 1px solid var(--ui-border) !important;
-    box-shadow: var(--ui-shadow-floating) !important;
-}
-
 :root[data-theme="light"] .left-toolbar-btn,
 :root[data-theme="light"] .toolbar-btn,
 :root[data-theme="light"] .execute-toolbar-toggle,
@@ -1728,17 +1738,6 @@ body {
 }
 
 /* 紧凑分栏仍需能访问购物车和停靠面板。 */
-.toolbar-group {
-    max-height: calc(100% - 44px);
-    align-items: stretch;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    overscroll-behavior: contain;
-}
-
-.toolbar-group .left-toolbar {
-    min-height: min-content;
-}
 .left-toolbar .left-toolbar-btn,
 .left-toolbar .cart-toolbar-entry {
     height: clamp(36px, 5.4vh, 48px);
@@ -1791,8 +1790,6 @@ body {
 .window-manager .window-item.active i { background: transparent; }
 
 .menu-right .menu-btn:hover,
-.menu-right .top-icon-btn.subdued:hover,
-.menu-right .download-menu-btn:hover .download-menu-icon,
 .menu-right .current-user-inline:hover .current-user-btn,
 .menu-right .top-menu-dropdown.open .current-user-btn,
 .menu-right .top-menu-dropdown.open .download-menu-btn {
@@ -1819,13 +1816,14 @@ body {
 }
 
 @media (max-width: 760px) {
-    .top-menu-bar { height: 80px; flex: none; flex-direction: column; align-items: stretch; }
-    .menu-left { height: 44px; }
-    .menu-right { height: 36px; justify-content: space-evenly; }
+    .top-menu-bar { --top-bar-height: 74px; height: var(--top-bar-height); flex: none; flex-direction: column; align-items: stretch; }
+    .menu-left { height: 40px; }
+    .menu-right { height: 34px; justify-content: space-evenly; }
     .menu-right .top-icon-btn,
-    .menu-right .download-menu-btn { width: min(10.6vw, 44px); height: 36px; }
-    .menu-right .current-user-dropdown { position: absolute; right: 0; top: 0; height: 44px; }
-    .menu-right .current-user-btn { height: 44px; padding: 6px; }
+    .menu-right .download-menu-btn { width: min(10.6vw, 40px); height: 34px; }
+    .menu-right .current-user-dropdown { position: absolute; right: 0; top: 0; height: 40px; }
+    .menu-right .user-dropdown-menu { top: calc(var(--top-bar-height) + var(--ds-row-gap)); }
+    .menu-right .current-user-btn { height: 40px; padding: 6px; }
     .top-menu-divider { display: none; }
     .platform-badge { white-space: nowrap; padding-inline: 4px; }
     .project-dropdown-menu { min-width: min(350px, calc(100vw - 16px)); }

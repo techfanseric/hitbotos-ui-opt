@@ -652,10 +652,15 @@ function createEmbeddedRunControlStyles(doc) {
         .arco-layout-header > .arco-tabs .arco-tabs-nav > .arco-tabs-nav-tab {
             display: none;
         }
+        .arco-layout-header:has(.host-blockly-program-switcher),
+        .arco-layout-header > .arco-tabs:has(.host-blockly-program-switcher),
+        .arco-layout-header > .arco-tabs .arco-tabs-nav:has(.host-blockly-program-switcher) {
+            min-height: var(--editor-header);
+        }
         .arco-layout-header > .arco-tabs .arco-tabs-nav {
             display: flex;
             align-items: center;
-            padding-inline: var(--ds-panel-inset);
+            padding-inline: var(--editor-inset);
             box-sizing: border-box;
             overflow: visible;
         }
@@ -666,6 +671,7 @@ function createEmbeddedRunControlStyles(doc) {
             margin-left: auto;
         }
         .host-blockly-program-switcher {
+            min-height: var(--editor-header);
             display: inline-flex;
             align-items: center;
             position: relative;
@@ -747,11 +753,11 @@ function createEmbeddedRunControlStyles(doc) {
         .host-blockly-program-menu {
             display: none;
             position: absolute;
-            top: 34px;
+            top: calc(100% + var(--ds-row-gap));
             left: 0;
             z-index: 1002;
             min-width: 190px;
-            padding: 4px;
+            padding: var(--ds-menu-inset);
             border: 0;
             border-radius: 6px;
             background: #2f3136;
@@ -1829,19 +1835,8 @@ function setupExecuteToolbar() {
         }));
     };
 
-    const syncViewportToolbarWidth = () => {
-        const naturalWidth = Math.ceil(viewportToolbar.scrollWidth);
-        const currentWidth = Number.parseFloat(accordion.style.getPropertyValue('--viewport-toolbar-expanded')) || 0;
-        const isCollapsed = accordion.classList.contains('is-viewport-collapsed');
-
-        if (naturalWidth > 0 && (!isCollapsed || naturalWidth > currentWidth)) {
-            accordion.style.setProperty('--viewport-toolbar-expanded', `${naturalWidth}px`);
-        }
-    };
-
     const setViewportCollapsed = (isCollapsed) => {
         if (isCollapsed) {
-            syncViewportToolbarWidth();
             accordion.classList.add('is-collapsing');
         } else {
             accordion.classList.remove('is-collapsing');
@@ -1919,9 +1914,6 @@ function setupExecuteToolbar() {
 
     syncExecuteState();
 
-    syncViewportToolbarWidth();
-    window.addEventListener('resize', syncViewportToolbarWidth);
-    window.requestAnimationFrame(syncViewportToolbarWidth);
     setViewportCollapsed(false);
     setExpanded(false);
 }
@@ -2015,25 +2007,22 @@ function setupToolbarResponsive() {
     const centerContent = document.querySelector('.center-content');
     if (!centerContent) return;
 
-    // 子工具栏宽度约595px，需要足够空间居中显示
-    // 使用650px作为阈值（工具栏宽度+边距）
-    const MIN_WIDTH_FOR_CENTERED = 650;
+    const toolbar = centerContent.querySelector('.viewport-toolbar-accordion');
+    const rail = centerContent.querySelector('.toolbar-group');
+    if (!toolbar || !rail) return;
 
+    // 按首次可见时的单行外框宽度计算断点，不能把折叠、换行后的宽度写回。
+    let fullWidth = 0;
     function checkSpace() {
-        const containerWidth = centerContent.offsetWidth;
-        const toolbarShell = document.getElementById('viewport-toolbar-accordion');
-        const subToolbar = document.getElementById('sub-toolbar');
-        const toolbarWidth = toolbarShell ? toolbarShell.offsetWidth : (subToolbar ? subToolbar.offsetWidth : 595);
-
-        // 判断是否有足够空间居中显示
-        // 需要：容器宽度 >= 工具栏宽度 + 左侧工具栏宽度(60px) + 边距(50px)
-        const hasEnoughSpace = containerWidth >= (toolbarWidth + 110);
-
-        if (hasEnoughSpace) {
-            centerContent.classList.remove('space-constrained');
-        } else {
-            centerContent.classList.add('space-constrained');
+        if (!centerContent.clientWidth) return;
+        if (!fullWidth) {
+            const tools = toolbar.querySelector('.viewport-toolbar');
+            const width = tools.scrollWidth + tools.offsetWidth - tools.clientWidth;
+            fullWidth = toolbar.offsetWidth - tools.offsetWidth + width;
+            toolbar.style.setProperty('--viewport-toolbar-expanded', `${width}px`);
         }
+        const side = rail.offsetLeft * 2 + rail.offsetWidth;
+        centerContent.classList.toggle('space-constrained', centerContent.clientWidth < fullWidth + side * 2);
     }
 
     // 初始检查
@@ -2459,14 +2448,14 @@ function addSwapControlsStyles() {
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
             z-index: 1000;
             display: none;
-            padding: 4px 0;
+            padding: var(--ds-menu-inset);
         }
         
         .swap-dropdown-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 12px;
+            padding: var(--ds-panel-inset);
             cursor: pointer;
             color: #ffffff;
             font-size: 12px;
@@ -2756,8 +2745,9 @@ function setupProjectDropdown() {
         }
         const rect = projectDropdown.getBoundingClientRect();
         projectDropdownMenu.style.position = 'fixed';
-        projectDropdownMenu.style.left = `${Math.round(rect.left + 5)}px`;
-        projectDropdownMenu.style.top = `${Math.round(rect.bottom + 5)}px`;
+        projectDropdownMenu.style.left = `${Math.round(rect.left)}px`;
+        const bottom = projectDropdown.closest('.top-menu-bar').getBoundingClientRect().bottom;
+        projectDropdownMenu.style.top = `${Math.round(bottom)}px`;
     };
 
     const setOpen = (open) => {
@@ -2788,9 +2778,14 @@ function setupProjectDropdown() {
         closeItemMenu();
         activeMoreButton = button;
         activeMoreButton.setAttribute('aria-expanded', 'true');
-        projectItemMenu.style.left = `${Math.round(rect.right + 6)}px`;
-        projectItemMenu.style.top = `${Math.round(rect.top - 4)}px`;
         projectItemMenu.classList.add('open');
+        const gap = parseFloat(getComputedStyle(projectItemMenu).paddingLeft);
+        const { offsetWidth: width, offsetHeight: height } = projectItemMenu;
+        const left = rect.right + gap + width <= innerWidth - gap
+            ? rect.right + gap : rect.left - gap - width;
+        const top = Math.min(rect.top - gap, innerHeight - height - gap);
+        projectItemMenu.style.left = `${Math.max(gap, Math.round(left))}px`;
+        projectItemMenu.style.top = `${Math.max(gap, Math.round(top))}px`;
     };
 
     if (projectDropdownBtn) {
@@ -2811,7 +2806,7 @@ function setupProjectDropdown() {
             setOpen(false);
             closeItemMenu();
         }
-    });
+    }, true);
 
     projectDropdownMenu.addEventListener('click', function(event) {
         event.stopPropagation();
@@ -2866,7 +2861,7 @@ function setupTopMenuInteractions() {
     document.body.appendChild(tooltipLayer);
 
     const showTooltip = (target) => {
-        if (!target.dataset.tooltip) {
+        if (!target.dataset.tooltip || target.closest('.top-menu-dropdown.open')) {
             return;
         }
         hideTooltip();
@@ -2939,6 +2934,7 @@ function setupTopMenuInteractions() {
             event.stopPropagation();
 
             const willOpen = !dropdown.classList.contains('open');
+            hideTooltip();
             closeAllDropdowns();
 
             if (willOpen) {
@@ -2970,11 +2966,11 @@ function setupTopMenuInteractions() {
     });
 
     document.addEventListener('click', (event) => {
-        if (!topMenu.contains(event.target)) {
+        if (!event.target.closest('.top-menu-dropdown')) {
             closeAllDropdowns();
             hideTooltip();
         }
-    });
+    }, true);
 
     window.addEventListener('scroll', hideTooltip, true);
     window.addEventListener('resize', hideTooltip);

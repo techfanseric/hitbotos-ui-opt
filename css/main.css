@@ -19,7 +19,7 @@ body {
     font-style: normal;
 }
 
-/* 主容器 - 外层白色边框 */
+/* 主容器 */
 .main-container {
     width: 100vw;
     height: 100vh;
@@ -29,14 +29,22 @@ body {
     flex-direction: column;
 }
 
+/* 展开时菜单位于全屏窗口和浮层之上，提示和通知之下。 */
+:root { --top-menu-layer: 9100; }
+.top-menu-bar:has(.top-menu-dropdown.open) { z-index: var(--top-menu-layer); }
+.top-menu-dropdown.open [data-tooltip]::before,
+.top-menu-dropdown.open [data-tooltip]::after { display: none; }
+
 /* 顶部菜单栏 */
 .top-menu-bar {
-    height: 50px;
+    --top-bar-height: 42px;
+    height: var(--top-bar-height);
+    flex: none;
     background: #f7f7f8;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 0 0 0;
+    padding: 0;
     box-shadow: none;
     border-bottom: none;
     color: #2b2b2f;
@@ -84,7 +92,7 @@ body {
     gap: 0;
     background: transparent;
     border: none;
-    height: 40px;
+    height: 100%;
     padding: 0;
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -95,16 +103,16 @@ body {
 .project-dropdown-menu {
     position: absolute;
     top: 100%;
-    left: 5px;
-    margin-top: var(--ds-row-gap);
+    left: 0;
+    margin: var(--ds-row-gap) 0 0 var(--ds-menu-inset);
     background: #ffffff;
     border: 1px solid rgba(18, 18, 20, 0.08);
     border-radius: 8px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
     min-width: 350px;
-    z-index: 1002;
+    z-index: var(--top-menu-layer);
     display: none;
-    padding: var(--ds-space-3) 0;
+    padding: var(--ds-menu-inset);
     color: #2b2b2f;
 }
 
@@ -124,7 +132,7 @@ body {
 .project-icon {
     width: 16px;
     height: 24px;
-    margin: 0 12px;
+    margin: 0 10px;
     font-size: 16px;
     line-height: 24px;
     color: rgba(31, 31, 35, 0.6);
@@ -138,17 +146,17 @@ body {
 }
 
 .project-name {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
     color: #1f1f23;
-    line-height: 24px;
+    line-height: 18px;
     white-space: nowrap;
 }
 
 .project-team {
-    font-size: 12px;
+    font-size: 11px;
     color: rgba(31, 31, 35, 0.5);
-    line-height: 16px;
+    line-height: 14px;
     white-space: nowrap;
 }
 
@@ -165,7 +173,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--ds-space-3);
+    padding: var(--ds-panel-inset) var(--ds-panel-inset) 0;
     margin-bottom: var(--ds-panel-gap);
 }
 
@@ -210,8 +218,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 0 var(--ds-space-3);
-    margin-bottom: 8px;
+    padding: 0 var(--ds-panel-inset);
+    margin-bottom: var(--ds-row-gap);
 }
 
 .project-dropdown-title {
@@ -243,16 +251,17 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 65px;
-    padding: 10px 12px;
+    min-height: 60px;
+    padding: var(--ds-panel-inset);
+    border-radius: 4px;
     cursor: pointer;
 }
 
 .project-dropdown-item::after {
     content: "";
     position: absolute;
-    left: 12px;
-    right: 12px;
+    left: var(--ds-panel-inset);
+    right: var(--ds-panel-inset);
     bottom: 0;
     height: 1px;
     background: rgba(24, 24, 28, 0.08);
@@ -346,13 +355,13 @@ body {
 
 .project-item-menu {
     position: fixed;
-    min-width: 96px;
-    padding: 4px 0;
+    width: 96px;
+    padding: var(--ds-menu-inset);
     background: #ffffff;
     border: 1px solid rgba(18, 18, 20, 0.08);
     border-radius: 8px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-    z-index: 1003;
+    z-index: calc(var(--top-menu-layer) + 1);
     display: none;
 }
 
@@ -361,11 +370,13 @@ body {
 }
 
 .project-item-menu-item {
+    display: block;
     width: 100%;
     border: none;
     background: transparent;
     text-align: left;
-    padding: 0 12px;
+    padding: 0 var(--ds-panel-inset);
+    border-radius: 4px;
     height: 32px;
     font-size: 13px;
     line-height: 32px;
@@ -391,8 +402,8 @@ body {
 }
 
 .platform-badge-label {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 14px;
+    line-height: 18px;
     font-weight: 400;
 }
 
@@ -486,28 +497,23 @@ body {
     background: rgba(0, 0, 0, 0.04);
 }
 
-.top-icon-btn {
-    width: 44px;
-    height: 50px;
+.top-icon-btn,
+.download-menu-btn {
+    width: 40px;
+    height: 100%;
     padding: 0;
 }
 
-.top-icon-btn.subdued {
-    color: rgba(44, 44, 49, 0.7);
-}
-
-.top-icon-btn .hitbot-icon {
-    width: 20px;
-    height: 28px;
-    font-size: 20px;
-    line-height: 28px;
-}
-
-.top-icon-btn.subdued .hitbot-icon {
-    width: 20px;
-    height: 28px;
-    font-size: 20px;
-    line-height: 28px;
+/* 顶部功能图标共用同一视框、笔画和端点，文字提示由按钮提供。 */
+.top-menu-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .top-menu-dropdown {
@@ -515,28 +521,6 @@ body {
     display: flex;
     align-items: center;
     height: 100%;
-}
-
-.download-menu-btn {
-    width: 46px;
-    height: 50px;
-    padding: 0;
-}
-
-.download-menu-icon {
-    width: 22px;
-    height: 22px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(44, 44, 49, 0.74);
-}
-
-.download-menu-icon svg {
-    width: 22px;
-    height: 22px;
-    display: block;
-    fill: currentColor;
 }
 
 .current-user-inline {
@@ -554,15 +538,15 @@ body {
 }
 
 .current-user-btn {
-    height: 49px;
-    padding: 12px;
+    height: 100%;
+    padding: 0 10px;
     display: inline-flex;
     align-items: center;
 }
 
 .current-user-avatar {
-    width: 25px;
-    height: 25px;
+    width: 22px;
+    height: 22px;
     border-radius: 999px;
     overflow: hidden;
     background: #7e7e7e;
@@ -581,7 +565,7 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 14px;
     font-weight: 500;
     color: #2c2c31;
@@ -594,10 +578,10 @@ body {
 
 .top-dropdown-menu {
     position: absolute;
-    top: calc(100% - 2px);
+    top: calc(100% + var(--ds-row-gap));
     right: 0;
     min-width: 88px;
-    padding: 4px 0;
+    padding: var(--ds-menu-inset);
     background: #ffffff;
     border: 1px solid rgba(24, 24, 29, 0.08);
     border-radius: 10px;
@@ -610,16 +594,23 @@ body {
     display: block;
 }
 
+.user-dropdown-menu {
+    min-width: 104px;
+}
+
 .top-dropdown-menu-compact {
     min-width: 198px;
 }
 
 .top-dropdown-item {
+    display: block;
+    white-space: nowrap;
     width: 100%;
     border: none;
     background: transparent;
     text-align: left;
-    padding: 0 16px;
+    padding: 0 var(--ds-space-3);
+    border-radius: 4px;
     height: 32px;
     font-size: 13px;
     line-height: 32px;
@@ -1328,7 +1319,7 @@ body {
     position: absolute;
     z-index: 20;
     width: 180px;
-    padding: 4px;
+    padding: var(--ds-menu-inset);
     background: rgba(42, 42, 42, 0.96);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 4px;
@@ -1336,7 +1327,7 @@ body {
 }
 
 .gripper-context-menu-title {
-    padding: 6px 10px 7px;
+    padding: 6px 10px;
     color: #f1f1ed;
     font-size: 11px;
     font-weight: 600;
@@ -1427,7 +1418,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px 0 12px;
+    padding: 0 var(--ds-space-3);
     color: #d8d8d2;
     font-size: 12px;
 }
@@ -1450,7 +1441,7 @@ body {
 }
 
 .gripper-range-panel-body {
-    padding: 12px 14px 14px;
+    padding: var(--ds-space-3);
 }
 
 .gripper-range-table {

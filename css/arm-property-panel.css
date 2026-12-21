@@ -41,7 +41,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 0 6px 0 12px;
+    padding: 0 var(--ds-space-1) 0 var(--ds-panel-inset);
     background: #303030;
     border-bottom: 0;
     cursor: move;
@@ -58,7 +58,7 @@
     min-width: 0;
     overflow: hidden;
     color: #eeeeee;
-    font-size: 13px;
+    font-size: var(--ds-floating-title);
     font-weight: 500;
     line-height: 1;
     text-overflow: ellipsis;
@@ -101,7 +101,7 @@
 }
 
 .arm-panel-close i {
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .arm-panel-close:hover {
@@ -113,12 +113,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--ds-space-2);
-    padding: 10px 12px;
+    padding: var(--ds-panel-inset);
     overflow-y: auto;
-}
-
-.arm-panel-body::-webkit-scrollbar {
-    width: 6px;
 }
 
 .arm-panel-body::-webkit-scrollbar-track {
@@ -415,7 +411,6 @@
 
 .arm-panel-variant-flow .arm-joint-list {
     gap: 8px;
-    padding: 2px 0;
 }
 
 .arm-panel-variant-flow .arm-joint-row {
@@ -592,7 +587,6 @@
 
 .arm-panel-variant-compact .arm-panel-header {
     min-height: 34px;
-    padding-left: 10px;
     background: #2f2f2f;
 }
 
@@ -615,7 +609,6 @@
 
 .arm-panel-variant-compact .arm-panel-body {
     gap: 6px;
-    padding: 8px 10px;
 }
 
 .arm-panel-variant-compact .arm-coordinate-section {

@@ -58,7 +58,7 @@
     max-height: calc(100vh - 16px);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 8px;
+    padding: var(--ds-panel-inset);
     z-index: 9000;
     color-scheme: inherit;
 }
@@ -81,7 +81,7 @@
 }
 
 .cart-dropdown-title {
-    font-size: 14px;
+    font-size: var(--ds-floating-title);
     font-weight: 600;
     line-height: 20px;
     color: #232328;
@@ -199,13 +199,13 @@
 .cart-dropdown-divider {
     flex: 0 0 auto;
     height: 1px;
-    margin: 4px -4px;
+    margin: var(--ds-row-gap) 0;
     background: rgba(24, 24, 29, 0.08);
 }
 
 .cart-empty-state {
     flex: 0 0 auto;
-    padding: 24px 14px 22px;
+    padding: var(--ds-space-5) var(--ds-panel-inset);
     text-align: center;
 }
 
@@ -229,7 +229,6 @@
     min-height: 100px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 2px 0;
 }
 
 .cart-preview-row {
@@ -596,8 +595,8 @@
 
 @media (max-width: 420px) {
     .cart-preview-row {
-        gap: 5px;
-        padding-inline: var(--ds-space-1);
+        gap: var(--ds-row-gap);
+        padding: var(--ds-space-1);
     }
 
     .cart-dropdown-header,

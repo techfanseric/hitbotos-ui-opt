@@ -46,7 +46,7 @@
                 for (const file of ['spacing', 'action-editor']) {
                     const link = doc.createElement('link');
                     link.rel = 'stylesheet';
-                    link.href = new URL(`css/${file}.css?v=1.7.3`, document.baseURI).href;
+                    link.href = new URL(`css/${file}.css?v=1.7.3.2`, document.baseURI).href;
                     doc.head.appendChild(link);
                 }
             }

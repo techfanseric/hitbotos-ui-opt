@@ -232,7 +232,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 8px 8px 2px;
+    padding: var(--ds-panel-inset) var(--ds-panel-inset) 0;
 }
 
 .program-inspector-title {
@@ -532,7 +532,7 @@ body.program-inspector-resizing * {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-2);
     align-content: start;
-    padding: 4px 8px 8px;
+    padding: var(--ds-panel-inset);
 }
 
 /* 用户拖拽固定高度后，表单区域内滚动 */
@@ -688,7 +688,7 @@ body.program-inspector-resizing * {
     right: 16px;
     bottom: 48px;
     z-index: 500;
-    padding: 7px 10px 7px 12px;
+    padding: var(--ds-panel-inset);
     color: var(--ds-text);
     background: var(--ds-bg-popover);
     border: 0;

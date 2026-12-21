@@ -6,6 +6,7 @@
     --ds-font-sm: 11px;
     --ds-font-md: 12px;
     --ds-font-lg: 14px;
+    --ds-floating-title: 13px;
     --ds-line-tight: 1;
     --ds-line-base: 1.45;
 
@@ -772,16 +773,6 @@ body.numeric-input-dragging * {
 .current-user-btn {
     color: #2c2c31;
     background: transparent;
-}
-
-.top-icon-btn.subdued,
-.download-menu-icon {
-    color: rgba(44, 44, 49, 0.7);
-}
-
-.menu-right .top-icon-btn.subdued:hover,
-.menu-right .download-menu-btn:hover .download-menu-icon {
-    color: rgba(44, 44, 49, 0.7);
 }
 
 .current-user-name,

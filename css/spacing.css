@@ -6,6 +6,47 @@
     --ds-space-4: 16px;
     --ds-space-5: 24px;
     --ds-panel-inset: var(--ds-space-2);
+    --ds-menu-inset: var(--ds-space-1);
+    --ds-scrollbar: 6px;
     --ds-panel-gap: var(--ds-space-2);
     --ds-row-gap: var(--ds-space-1);
+}
+
+/* 自定义滚动条占用外沿中的 6px。列表展开、收起时内容宽度不变。 */
+:is(.panel-content, .panel-devices, .variables-panel-body, .arm-panel-body, .binding-list, .binding-action-area, .cart-preview-list, .cart-dropdown-menu)::-webkit-scrollbar {
+    width: var(--ds-scrollbar);
+}
+
+/* 只对可固定轨道宽度的滚动区扣除占位。窄屏绑定操作区随整列滚动。 */
+@supports (scrollbar-gutter: stable) and selector(::-webkit-scrollbar) {
+    .panel-content,
+    .device-library-panel .panel-devices,
+    .variables-panel-body,
+    .arm-panel-body,
+    .binding-list,
+    .binding-action-area {
+        scrollbar-gutter: stable;
+        padding-inline-end: calc(var(--ds-panel-inset) - var(--ds-scrollbar));
+    }
+
+    @media (max-width: 640px) {
+        .binding-action-area {
+            scrollbar-gutter: auto;
+            padding-inline-end: var(--ds-panel-inset);
+        }
+    }
+
+    /* 购物车的内容外沿属于外层容器，滚动轨道也要计入同一侧的 8px。 */
+    @media (min-height: 401px) {
+        .cart-preview-list {
+            scrollbar-gutter: stable;
+            margin-inline-end: calc(-1 * var(--ds-scrollbar));
+        }
+    }
+    @media (max-height: 400px) {
+        .cart-dropdown-menu {
+            scrollbar-gutter: stable;
+            padding-inline-end: calc(var(--ds-panel-inset) - var(--ds-scrollbar));
+        }
+    }
 }
