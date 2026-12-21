@@ -47,6 +47,11 @@ class DeviceLibraryPanel {
                         </button>
                     </div>
                 </div>
+                <div class="device-library-tabs" role="tablist" aria-label="设备库来源">
+                    <button type="button" class="device-library-tab is-active" role="tab" aria-selected="true">公共库</button>
+                    <button type="button" class="device-library-tab" role="tab" aria-selected="false">本地库</button>
+                    <button type="button" class="device-library-tab" role="tab" aria-selected="false">案例库</button>
+                </div>
                 <div class="panel-search">
                     <i class="bi bi-search"></i>
                     <input type="text" placeholder="搜索设备型号/名称" id="deviceSearchInput">
@@ -63,6 +68,15 @@ class DeviceLibraryPanel {
         this.detailPopup = document.createElement('div');
         this.detailPopup.className = 'device-detail-popup hidden';
         document.body.appendChild(this.detailPopup);
+        this.panel.querySelectorAll('.device-library-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                this.panel.querySelectorAll('.device-library-tab').forEach((item) => {
+                    const active = item === tab;
+                    item.classList.toggle('is-active', active);
+                    item.setAttribute('aria-selected', String(active));
+                });
+            });
+        });
     }
 
     // 渲染设备列表

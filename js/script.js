@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.initActionEditorShell?.();
 
     // 初始化设备库面板
-    import('./device-library-panel.js?v=1.7.3').then(module => {
+    import('./device-library-panel.js?v=1.7.3.14').then(module => {
         window.initDeviceLibraryPanel = module.initDeviceLibraryPanel;
         window.getDeviceLibraryPanel = module.getDeviceLibraryPanel;
         window.initDeviceLibraryPanel();

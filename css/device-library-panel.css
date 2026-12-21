@@ -25,6 +25,35 @@
     position: relative;
 }
 
+.device-library-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 var(--ds-panel-inset) var(--ds-space-1);
+    background: var(--ds-bg-panel-floating);
+}
+
+.device-library-tab {
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    padding: 0 6px;
+    color: var(--ui-text-muted);
+    background: var(--ui-control);
+    border: 0;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.device-library-tab:hover {
+    color: var(--ui-text-strong);
+    background: var(--ui-control-hover);
+}
+
+.device-library-tab.is-active {
+    color: var(--ui-text-strong);
+    background: var(--ui-brand-soft);
+}
+
 .device-library-panel .panel-search i {
     position: absolute;
     left: 20px;
