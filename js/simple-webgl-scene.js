@@ -68,6 +68,8 @@ export function initSimpleWebGLScene() {
     const cleanupSceneDrop = setupSceneDrop(viewport, render);
     const resizeObserver = new ResizeObserver(render);
     resizeObserver.observe(viewport);
+    const labelObserver = new MutationObserver(render);
+    labelObserver.observe(viewport, { attributes: true, attributeFilter: ['class'] });
 
     function render() {
         cancelAnimationFrame(raf);
@@ -96,6 +98,7 @@ export function initSimpleWebGLScene() {
 
         drawGripperScene(drawPart);
         positionSceneLabels(width, height);
+        if (viewport.classList.contains('binding-panel-open')) arrangeLabels(width, height);
         rangeEditor.update(state.viewProjection, width, height);
     }
 
@@ -113,6 +116,38 @@ export function initSimpleWebGLScene() {
         gl.uniformMatrix4fv(uniforms.normalMatrix, false, model);
         gl.uniform3fv(uniforms.color, color);
         gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // 绑定时会同时显示所有名称。只移动标签，保留投影点和模型点击区域。
+    function arrangeLabels(width, height) {
+        const margin = 4;
+        const labels = [...viewport.querySelectorAll('.scene-object .object-label')].map(label => ({
+            label, x: label.parentElement.offsetLeft, y: label.parentElement.offsetTop,
+            w: label.offsetWidth, h: label.offsetHeight
+        }));
+        // 选择圆点也占用空间，不能透过其他标签的文字。
+        const occupied = labels.map(({ x, y }) => ({
+            left: x - 8, right: x + 8, top: y - 8, bottom: y + 8
+        }));
+        for (const { label, x, y, w, h } of labels) {
+            const left = Math.max(margin, Math.min(width - w - margin, x - w / 2));
+            const top = Math.max(margin, Math.min(height - h - margin, y + 9));
+            let placed = top;
+            // 从锚点向上、下交替寻找最近的空行。
+            for (let i = 0; i <= 2 * Math.ceil(height / (h + margin)); i++) {
+                const candidate = top + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (h + margin);
+                if (candidate < margin || candidate + h > height - margin) continue;
+                if (!occupied.some(r => left < r.right && left + w > r.left &&
+                    candidate < r.bottom && candidate + h > r.top)) {
+                    placed = candidate;
+                    break;
+                }
+            }
+            occupied.push({ left: left - margin, right: left + w + margin,
+                top: placed - margin, bottom: placed + h + margin });
+            label.style.setProperty('--label-x', `${left + w / 2 - x}px`);
+            label.style.setProperty('--label-y', `${placed - y - 1}px`);
+        }
     }
 
     function positionSceneLabels(width, height) {
@@ -144,6 +179,7 @@ export function initSimpleWebGLScene() {
             cleanupSceneDrop();
             rangeEditor.dispose();
             resizeObserver.disconnect();
+            labelObserver.disconnect();
             viewport.classList.remove('webgl-ready');
         },
         render

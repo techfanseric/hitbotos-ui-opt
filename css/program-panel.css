@@ -12,6 +12,10 @@
     min-height: 0;
 }
 
+.program-section-workspace > .panel-header {
+    padding-inline: var(--ds-space-2);
+}
+
 /* 工作区内容：函数手风琴列表 + 新建函数按钮，垂直滚动
    （提高优先级，覆盖 panel-tabs.css 中 .panel-section:not(.collapsed) .panel-content 的 display:block） */
 .panel-section:not(.collapsed) > .panel-content.program-workspace {
@@ -212,10 +216,6 @@
 .program-function-add {
     width: 100%;
     flex-shrink: 0;
-}
-
-.program-function-add {
-    margin-top: var(--ds-space-1);
 }
 
 /* 选中指令的属性设置面板：嵌入所属函数最底部，默认高度自适应内容 */

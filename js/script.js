@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // 初始化 WebGL 3D 视口
-    import('./simple-webgl-scene.js').then(module => {
+    import('./simple-webgl-scene.js?v=1.7.2').then(module => {
         window.hitbotWebGLScene = module.initSimpleWebGLScene();
     }).catch(error => {
         console.warn('初始化 WebGL 视口失败，保留静态模型占位。', error);
@@ -530,7 +530,55 @@ function createEmbeddedRunControlStyles(doc) {
             background: transparent;
         }
         .host-run-inline-group.is-disabled {
-            opacity: 0.72;
+            opacity: 1;
+        }
+        .host-run-target-item {
+            white-space: nowrap;
+            flex: none;
+        }
+        .host-run-target-check {
+            outline: 1px solid currentColor;
+            outline-offset: -1px;
+        }
+        .arco-modal .arco-table-td-content > .arco-space:has(.host-run-inline-group) {
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .arco-modal .host-blockly-toolbar-group {
+            flex: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        .arco-modal .host-blockly-toolbar-group:empty,
+        .arco-modal .host-blockly-edit-state:empty {
+            display: none;
+        }
+        .arco-modal:has(.host-run-inline-group) .arco-tag:empty {
+            background: transparent;
+            color: inherit;
+        }
+        .arco-modal:has(.host-run-inline-group) .arco-tag:empty::before {
+            content: '—';
+        }
+        .arco-modal .arco-table-td-content .arco-btn-text {
+            padding-inline: 6px;
+        }
+        .arco-modal .host-run-inline-group {
+            flex: none;
+            gap: 6px;
+        }
+        .arco-modal:has(.host-run-inline-group) .arco-table-element {
+            min-width: 810px;
+        }
+        .arco-modal:has(.host-run-inline-group) .arco-table-container {
+            overflow-x: auto;
+        }
+        html[data-theme="light"] .host-blockly-program-state.is-idle {
+            background: #fcebec;
+            color: #9b252b;
+        }
+        html[data-theme="light"] .host-run-target-item.is-active .host-run-target-check::after {
+            background: #bd1c22;
         }
         .host-run-target-group {
             display: inline-flex;
@@ -810,6 +858,114 @@ function createEmbeddedRunControlStyles(doc) {
         .host-blockly-edit-state.is-editable {
             color: #7BE0A6;
             background: rgba(35, 195, 112, 0.14);
+        }
+
+        /* 分栏编辑区只有几百像素宽时，程序选择和执行操作分行。 */
+        @media (max-width: 910px) {
+            .arco-layout-header:has(.host-blockly-program-switcher),
+            .arco-layout-header > .arco-tabs:has(.host-blockly-program-switcher) {
+                height: auto !important;
+                flex: none;
+            }
+            .arco-layout-header .arco-tabs-nav:has(.host-blockly-program-switcher) {
+                height: auto !important;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .arco-tabs-nav .host-blockly-program-switcher {
+                margin-right: 0;
+                padding-inline: 4px;
+            }
+            .arco-tabs-nav .host-blockly-program-trigger { flex: 0 1 auto; }
+            .host-blockly-left-edit { flex: none; white-space: nowrap; }
+            .arco-layout-header .arco-tabs-nav:has(.host-blockly-program-switcher) > .arco-tabs-nav-extra {
+                width: 100%;
+                height: 36px;
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+            .arco-tabs-nav:has(.host-blockly-program-switcher) > .arco-tabs-nav-extra > div {
+                min-width: max-content;
+            }
+        }
+        @media (max-width: 535px) {
+            .host-blockly-program-static-label { display: none; }
+            .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
+                width: 26px;
+                padding: 0;
+            }
+            .arco-layout-header .host-blockly-toolbar-group .arco-space-item {
+                margin-right: 0 !important;
+            }
+            .arco-layout-header .host-blockly-toolbar-group,
+            .arco-layout-header .host-run-inline-group[data-host-run-inline] {
+                margin-left: 0;
+                padding-left: 0;
+            }
+            .arco-layout-header .host-run-target-item { padding-inline: 3px; gap: 3px; }
+            .arco-layout-header .host-blockly-edit-state { padding-inline: 3px; }
+        }
+
+        /* 宿主浅色主题下，嵌入式 Blockly/Ace 工具栏也跟随浅色表面。 */
+        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-run-bound="true"],
+        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-stop-bound="true"],
+        html[data-theme="light"] .host-run-target-item,
+        html[data-theme="light"] .host-blockly-program-static-label,
+        html[data-theme="light"] .host-blockly-left-edit,
+        html[data-theme="light"] .host-blockly-edit-toggle {
+            color: #566173 !important;
+        }
+        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-run-bound="true"]:hover,
+        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-stop-bound="true"]:hover,
+        html[data-theme="light"] .host-run-target-item:hover {
+            background: #e4e8ed !important;
+            color: #15181d !important;
+        }
+        html[data-theme="light"] .host-run-target-check,
+        html[data-theme="light"] .host-blockly-program-trigger,
+        html[data-theme="light"] .host-blockly-edit-state {
+            background: #eef1f4 !important;
+            color: #1f2329 !important;
+        }
+        html[data-theme="light"] .host-blockly-program-trigger:hover,
+        html[data-theme="light"] .host-blockly-program-switcher.is-open .host-blockly-program-trigger {
+            background: #e4e8ed !important;
+        }
+        html[data-theme="light"] .host-blockly-program-caret {
+            background: #566173 !important;
+        }
+        html[data-theme="light"] .host-blockly-program-state.is-running,
+        html[data-theme="light"] .host-blockly-edit-state.is-editable {
+            color: #1b6b43 !important;
+            background: #e8f6ee !important;
+        }
+        html[data-theme="light"] .host-blockly-program-state.is-compiling,
+        html[data-theme="light"] .host-blockly-program-state.is-downloading {
+            color: #855306 !important;
+            background: #fff5df !important;
+        }
+        html[data-theme="light"] .host-blockly-program-state.is-paused {
+            color: #245ca8 !important;
+            background: #e9f1ff !important;
+        }
+        html[data-theme="light"] .host-blockly-program-menu {
+            background: #ffffff !important;
+            border: 1px solid #d7dce2 !important;
+            box-shadow: 0 18px 42px rgba(31, 35, 41, 0.2) !important;
+        }
+        html[data-theme="light"] .host-blockly-program-option {
+            color: #1f2329 !important;
+        }
+        html[data-theme="light"] .host-blockly-program-option-state {
+            color: #566173 !important;
+            background: #eef1f4 !important;
+        }
+        html[data-theme="light"] .host-blockly-program-option:hover {
+            background: #e4e8ed !important;
+        }
+        html[data-theme="light"] .host-blockly-program-option.is-active {
+            color: #15181d !important;
+            background: #fcebec !important;
         }
     `;
     doc.head?.appendChild(style);

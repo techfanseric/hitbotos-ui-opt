@@ -132,23 +132,24 @@
         };
     }
 
-    function createBlocklyTheme(Blockly) {
+    function createBlocklyTheme(Blockly, themeName = 'light') {
         if (!Blockly || !Blockly.Theme) return null;
+        const isDark = themeName === 'dark';
         return Blockly.Theme.defineTheme('hitbotActionEditorTheme', {
             base: Blockly.Themes.Classic,
             componentStyles: {
-                workspaceBackgroundColour: '#1e1e1e',
-                toolboxBackgroundColour: '#1e1e1e',
-                toolboxForegroundColour: '#ffffff',
-                flyoutBackgroundColour: '#232324',
-                flyoutForegroundColour: '#ffffff',
+                workspaceBackgroundColour: isDark ? '#1e1e1e' : '#f7f8fa',
+                toolboxBackgroundColour: isDark ? '#1e1e1e' : '#ffffff',
+                toolboxForegroundColour: isDark ? '#ffffff' : '#1f2329',
+                flyoutBackgroundColour: isDark ? '#232324' : '#ffffff',
+                flyoutForegroundColour: isDark ? '#ffffff' : '#1f2329',
                 flyoutOpacity: 1,
-                scrollbarColour: 'rgba(255,255,255,0.22)',
+                scrollbarColour: isDark ? 'rgba(255,255,255,0.22)' : 'rgba(31,35,41,0.24)',
                 scrollbarOpacity: 1,
-                insertionMarkerColour: '#ffffff',
+                insertionMarkerColour: isDark ? '#ffffff' : '#bd1c22',
                 insertionMarkerOpacity: 0.3,
-                markerColour: '#ffffff',
-                cursorColour: '#ffffff'
+                markerColour: isDark ? '#ffffff' : '#bd1c22',
+                cursorColour: isDark ? '#ffffff' : '#bd1c22'
             },
             fontStyle: {
                 family: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
@@ -164,7 +165,8 @@
         if (!host || !Blockly || host.dataset.initialized === 'true') return null;
 
         defineBlocklyBlocks(Blockly);
-        const theme = createBlocklyTheme(Blockly);
+        const themeName = doc.defaultView?.parent?.document?.documentElement?.dataset.theme || 'light';
+        const theme = createBlocklyTheme(Blockly, themeName);
         const workspace = Blockly.inject(host, {
             comments: false,
             collapse: false,
@@ -212,6 +214,15 @@
         host.__actionEditorWorkspace = workspace;
         root.__actionEditorWorkspace = workspace;
         resizeWorkspace();
+
+        const parentWindow = doc.defaultView?.parent;
+        const onThemeChanged = (event) => {
+            const nextTheme = event.detail?.theme || parentWindow?.document?.documentElement?.dataset.theme || 'light';
+            workspace.setTheme(createBlocklyTheme(Blockly, nextTheme));
+            resizeWorkspace();
+        };
+        parentWindow?.addEventListener('hitbot:theme-changed', onThemeChanged);
+        root.__actionEditorThemeCleanup = () => parentWindow?.removeEventListener('hitbot:theme-changed', onThemeChanged);
 
         doc.defaultView.addEventListener('resize', resizeWorkspace);
         doc.defaultView.requestAnimationFrame(resizeWorkspace);
@@ -382,6 +393,7 @@
         const src = frame.getAttribute('data-src') || 'action-editor.html';
         frame.src = src;
         frame.addEventListener('load', () => {
+            window.HitbotTheme?.applyFrameTheme?.(frame);
             try {
                 initActionEditorPage(frame.contentDocument);
             } catch (error) {

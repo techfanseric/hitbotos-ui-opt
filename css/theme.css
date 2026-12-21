@@ -1,0 +1,1829 @@
+/* HitbotOS 主题层
+   主题只改变颜色和表面层级，保留窗口、面板、程序和场景交互。 */
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --ui-canvas: #eef0f2;
+    --ui-canvas-grid: rgba(99, 114, 130, 0.16);
+    --ui-shell: #ffffff;
+    --ui-surface-1: #ffffff;
+    --ui-surface-2: #f7f8fa;
+    --ui-surface-3: #eef1f4;
+    --ui-control: #eef1f4;
+    --ui-control-hover: #e4e8ed;
+    --ui-control-active: #d8dee6;
+    --ui-control-disabled: #f0f2f4;
+    --ui-border: #d7dce2;
+    --ui-border-strong: #c2c9d1;
+    --ui-text: #1f2329;
+    --ui-text-strong: #15181d;
+    --ui-text-muted: #566173;
+    --ui-text-disabled: #596578;
+    --ui-overlay: rgba(255, 255, 255, 0.96);
+    --ui-popover: #ffffff;
+    --ui-brand: #bd1c22;
+    --ui-brand-hover: #a5161b;
+    --ui-brand-soft: #fcebec;
+    --ui-blue: #245ca8;
+    --ui-blue-soft: #e9f1ff;
+    --ui-green: #1b6b43;
+    --ui-yellow: #855306;
+    --ui-danger: #b52d35;
+    --ui-danger-soft: #fbecee;
+    --ui-shadow-window: 0 2px 10px rgba(31, 35, 41, 0.12);
+    --ui-shadow-floating: 0 16px 36px rgba(31, 35, 41, 0.18), 0 4px 12px rgba(31, 35, 41, 0.08);
+    --ui-shadow-popover: 0 18px 42px rgba(31, 35, 41, 0.2), 0 4px 14px rgba(31, 35, 41, 0.08);
+
+    --ds-bg-app: var(--ui-canvas);
+    --ds-bg-workspace: var(--ui-surface-2);
+    --ds-bg-window: var(--ui-surface-1);
+    --ds-bg-panel: var(--ui-surface-2);
+    --ds-bg-panel-docked: var(--ui-surface-1);
+    --ds-bg-panel-raised: var(--ui-surface-1);
+    --ds-bg-panel-floating: var(--ui-surface-1);
+    --ds-bg-popover: var(--ui-popover);
+    --ds-bg-control: var(--ui-control);
+    --ds-bg-control-hover: var(--ui-control-hover);
+    --ds-bg-control-active: var(--ui-control-active);
+    --ds-bg-control-disabled: var(--ui-control-disabled);
+    --ds-text-strong: var(--ui-text-strong);
+    --ds-text: var(--ui-text);
+    --ds-text-muted: var(--ui-text-muted);
+    --ds-text-disabled: var(--ui-text-disabled);
+    --ds-accent: var(--ui-brand);
+    --ds-accent-hover: var(--ui-brand-hover);
+    --ds-accent-soft: var(--ui-brand-soft);
+    --ds-blue: var(--ui-blue);
+    --ds-green: var(--ui-green);
+    --ds-yellow: var(--ui-yellow);
+    --ds-danger: var(--ui-danger);
+    --ds-shadow-floating: var(--ui-shadow-floating);
+    --ds-shadow-floating-strong: var(--ui-shadow-floating);
+    --ds-shadow-popover: var(--ui-shadow-popover);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ui-canvas: #242424;
+    --ui-canvas-grid: rgba(255, 255, 255, 0.06);
+    --ui-shell: #2f2f2f;
+    --ui-surface-1: #303030;
+    --ui-surface-2: #2b2b2b;
+    --ui-surface-3: #383838;
+    --ui-control: #3a3a3a;
+    --ui-control-hover: #454545;
+    --ui-control-active: #505050;
+    --ui-control-disabled: #343434;
+    --ui-border: #474747;
+    --ui-border-strong: #5a5a5a;
+    --ui-text: #dddddd;
+    --ui-text-strong: #ffffff;
+    --ui-text-muted: #bcbcbc;
+    --ui-text-disabled: #a5a5a5;
+    --ui-overlay: rgba(48, 48, 48, 0.96);
+    --ui-popover: #3b3b3b;
+    --ui-brand: #bd1c22;
+    --ui-brand-hover: #d22a30;
+    --ui-brand-soft: rgba(189, 28, 34, 0.22);
+    --ui-blue: #8fb8ff;
+    --ui-blue-soft: rgba(60, 126, 255, 0.22);
+    --ui-green: #42d987;
+    --ui-yellow: #f2b84b;
+    --ui-danger: #ffb3b6;
+    --ui-danger-soft: rgba(255, 154, 158, 0.16);
+    --ui-shadow-window: 0 2px 10px rgba(0, 0, 0, 0.24);
+    --ui-shadow-floating: 0 18px 42px rgba(0, 0, 0, 0.44), 0 4px 14px rgba(0, 0, 0, 0.24);
+    --ui-shadow-popover: 0 18px 42px rgba(0, 0, 0, 0.54), 0 4px 14px rgba(0, 0, 0, 0.3);
+
+    --ds-bg-app: var(--ui-canvas);
+    --ds-bg-workspace: var(--ui-surface-2);
+    --ds-bg-window: var(--ui-surface-1);
+    --ds-bg-panel: var(--ui-surface-2);
+    --ds-bg-panel-docked: var(--ui-surface-1);
+    --ds-bg-panel-raised: var(--ui-surface-3);
+    --ds-bg-panel-floating: var(--ui-surface-3);
+    --ds-bg-popover: var(--ui-popover);
+    --ds-bg-control: var(--ui-control);
+    --ds-bg-control-hover: var(--ui-control-hover);
+    --ds-bg-control-active: var(--ui-control-active);
+    --ds-bg-control-disabled: var(--ui-control-disabled);
+    --ds-text-strong: var(--ui-text-strong);
+    --ds-text: var(--ui-text);
+    --ds-text-muted: var(--ui-text-muted);
+    --ds-text-disabled: var(--ui-text-disabled);
+    --ds-accent: var(--ui-brand);
+    --ds-accent-hover: var(--ui-brand-hover);
+    --ds-accent-soft: var(--ui-brand-soft);
+    --ds-blue: var(--ui-blue);
+    --ds-green: var(--ui-green);
+    --ds-yellow: var(--ui-yellow);
+    --ds-danger: var(--ui-danger);
+    --ds-shadow-floating: var(--ui-shadow-floating);
+    --ds-shadow-floating-strong: var(--ui-shadow-floating);
+    --ds-shadow-popover: var(--ui-shadow-popover);
+}
+
+html,
+body,
+.main-container {
+    background: var(--ui-canvas);
+    color: var(--ui-text);
+}
+
+body {
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.main-container {
+    border-color: var(--ui-border);
+}
+
+.top-menu-bar,
+.status-bar {
+    color-scheme: inherit;
+    background: var(--ui-shell);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.top-menu-bar {
+    box-shadow: 0 1px 0 var(--ui-border);
+}
+
+.project-dropdown:hover,
+.project-dropdown.open,
+.menu-btn:hover,
+.current-user-btn:hover,
+.download-menu-btn:hover,
+.current-user-inline:hover .current-user-btn,
+.current-user-inline:hover {
+    background: var(--ui-control-hover);
+}
+
+.project-name,
+.current-user-name,
+.menu-btn,
+.current-user-btn,
+.project-dropdown-btn {
+    color: var(--ui-text);
+}
+
+.project-team,
+.project-chevron,
+.top-icon-btn.subdued,
+.download-menu-icon,
+.project-icon {
+    color: var(--ui-text-muted);
+}
+
+.project-dropdown-menu,
+.top-dropdown-menu,
+.project-item-menu,
+.dropdown-menu,
+.swap-dropdown-menu {
+    background: var(--ui-popover);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+    box-shadow: var(--ui-shadow-popover);
+}
+
+.top-dropdown-item,
+.project-dropdown-item,
+.project-dropdown-title,
+.project-dropdown-toolbar-label,
+.project-dropdown-item-name,
+.project-dropdown-item-time,
+.project-team-chip {
+    color: var(--ui-text);
+}
+
+.top-dropdown-item:hover,
+.project-dropdown-item:hover,
+.project-item-menu-item:hover,
+.dropdown-item:hover,
+.swap-dropdown-item:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.top-menu-divider,
+.project-dropdown-item::after {
+    background: var(--ui-border);
+}
+
+.workspace {
+    color-scheme: inherit;
+    background-color: var(--ui-canvas);
+    background-image: radial-gradient(circle, var(--ui-canvas-grid) 1px, transparent 1px);
+}
+
+.layout-selector,
+.layout-preview,
+.layout-cell {
+    background: color-mix(in srgb, var(--ui-surface-1) 84%, transparent);
+    color: var(--ui-text);
+}
+
+.layout-title,
+.layout-label {
+    color: var(--ui-text);
+}
+
+.layout-cell:hover {
+    background: var(--ui-control-hover);
+}
+
+.layout-cell.selected {
+    background: var(--ui-brand-soft);
+}
+
+.window,
+.window-content,
+.window-option-item,
+.window-item {
+    background: var(--ui-surface-1);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+    box-shadow: var(--ui-shadow-window);
+}
+
+.window-header {
+    background: var(--ui-surface-3);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.window-title,
+.window-title i,
+.window-control-btn,
+.window-context-badge,
+.window-state-badge {
+    color: var(--ui-text);
+}
+
+.window-control-btn:hover,
+.window-option-item:hover,
+.window-item:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.window-context-badge,
+.window-state-badge {
+    background: var(--ui-control);
+    border-color: var(--ui-border);
+}
+
+.status-bar {
+    color: var(--ui-text-muted);
+}
+
+.status-btn,
+.window-manager .window-item {
+    background: var(--ui-control);
+    color: var(--ui-text);
+}
+
+.status-btn:hover,
+.window-manager .window-item:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.viewport-3d {
+    background: var(--ui-canvas);
+}
+
+.viewport-grid {
+    background-image:
+        linear-gradient(var(--ui-canvas-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ui-canvas-grid) 1px, transparent 1px);
+}
+
+.timeline-panel,
+.timeline-header,
+.arm-taskbar-item,
+.action-editor-shell,
+#action-editor-frame {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.timeline-header {
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.arm-taskbar-item {
+    border: 1px solid var(--ui-border);
+}
+
+.arm-taskbar-item:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.toolbar-group,
+.left-toolbar,
+.viewport-toolbar,
+.execute-toolbar,
+.execute-toolbar-panel {
+    background: var(--ui-overlay);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    box-shadow: var(--ui-shadow-floating);
+}
+
+.left-toolbar-btn,
+.toolbar-btn,
+.execute-toolbar-toggle,
+.execute-action-btn {
+    color: var(--ui-text-muted);
+}
+
+.left-toolbar-btn:hover,
+.toolbar-btn:hover,
+.execute-toolbar-toggle:hover,
+.execute-action-btn:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.left-toolbar-btn.active,
+.toolbar-btn.active,
+.execute-action-btn.active {
+    background: var(--ui-brand);
+    color: #ffffff;
+}
+
+.left-toolbar-btn.disabled,
+.toolbar-btn.disabled,
+.execute-action-btn:disabled {
+    color: var(--ui-text-disabled);
+}
+
+.dropdown-menu .dropdown-item {
+    color: var(--ui-text);
+}
+
+.right-panel,
+.panel-section,
+.panel-content,
+.panel-header,
+.panel-tabs,
+.panel-tab-content {
+    color-scheme: inherit;
+}
+
+.right-panel {
+    background: var(--ui-surface-1);
+    border-color: var(--ui-border);
+    box-shadow: var(--ui-shadow-window);
+}
+
+.panel-tab {
+    background: var(--ui-control);
+    color: var(--ui-text-muted);
+}
+
+.panel-tab:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.panel-tab.active {
+    background: var(--ui-brand);
+    color: #ffffff;
+}
+
+.panel-section {
+    background: var(--ui-surface-2);
+}
+
+.panel-content {
+    background: var(--ui-surface-2);
+}
+
+.panel-header {
+    background: var(--ui-surface-3);
+    color: var(--ui-text);
+}
+
+.panel-header:hover {
+    background: var(--ui-control-hover);
+}
+
+.panel-title,
+.panel-toggle,
+.property-row label,
+.input-label,
+.group-label,
+.range-hint {
+    color: var(--ui-text-muted);
+}
+
+.collection-item,
+.device-card,
+.category-header,
+.binding-option {
+    background: var(--ui-control);
+    color: var(--ui-text);
+}
+
+.collection-item:hover,
+.device-card:hover,
+.category-header:hover,
+.binding-option:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.collection-item.selected,
+.device-card.selected,
+.binding-option.active {
+    background: var(--ui-brand-soft);
+    color: var(--ui-text-strong);
+}
+
+.device-library-panel,
+.binding-panel,
+.variables-panel,
+.arm-property-panel,
+.device-detail-popup,
+.gripper-context-menu,
+.gripper-range-panel {
+    background: var(--ui-surface-1);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    box-shadow: var(--ui-shadow-floating);
+}
+
+.device-library-panel .panel-header,
+.binding-panel .panel-header,
+.variables-panel .panel-header,
+.arm-panel-header {
+    background: var(--ui-surface-3);
+    color: var(--ui-text);
+}
+
+.device-library-panel .panel-title,
+.binding-panel .panel-title,
+.variables-panel .panel-title,
+.arm-panel-title,
+.arm-panel-status,
+.device-model,
+.binding-option-main strong,
+.binding-option-main small {
+    color: var(--ui-text);
+}
+
+.device-library-panel .panel-devices,
+.binding-content,
+.variables-panel-body,
+.arm-panel-body {
+    background: var(--ui-surface-2);
+}
+
+.device-library-panel .panel-search {
+    background: var(--ui-surface-3) !important;
+}
+
+.device-library-panel .panel-search input {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.device-library-panel .category-header,
+.device-library-panel .device-card {
+    background: var(--ui-control) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.device-library-panel .category-header:hover,
+.device-library-panel .device-card:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+.device-library-panel .device-card.selected {
+    background: var(--ui-brand-soft) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+.device-library-panel .device-card-icon,
+.device-library-panel .device-card-icon i {
+    color: var(--ui-text-muted) !important;
+}
+
+.device-library-panel .category-name,
+.device-library-panel .device-model {
+    color: var(--ui-text-strong) !important;
+}
+
+.device-library-panel .category-count,
+.device-library-panel .category-icon {
+    color: var(--ui-text-muted) !important;
+}
+
+.binding-panel .binding-solution-bar,
+.binding-panel .binding-column-title,
+.binding-panel .binding-columns,
+.binding-panel .binding-column,
+.binding-panel .binding-action-column,
+.binding-panel .binding-list,
+.binding-panel .binding-empty-state,
+.binding-panel .binding-content {
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.binding-panel .binding-solution-label,
+.binding-panel .binding-solution-meta,
+.binding-panel .binding-column-title,
+.binding-panel .binding-empty-state,
+.binding-panel .binding-empty-state span,
+.binding-panel .binding-option-main small,
+.binding-panel .binding-option-arrow,
+.binding-panel .binding-help {
+    color: var(--ui-text-muted) !important;
+}
+
+.binding-panel .binding-empty-state strong {
+    color: var(--ui-text-strong) !important;
+}
+
+.binding-panel .binding-solution-select {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.binding-panel .binding-option,
+.binding-panel .binding-selected-card,
+.binding-panel .binding-confirm-card {
+    background: var(--ui-control) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.binding-panel .binding-option:hover {
+    background: var(--ui-control-hover) !important;
+}
+
+.binding-panel .binding-option.active {
+    background: var(--ui-brand-soft) !important;
+    border-color: var(--ui-brand) !important;
+}
+
+.binding-panel .binding-option-main strong,
+.binding-panel .binding-selected-head strong,
+.binding-panel .binding-selected-row strong,
+.binding-panel .binding-confirm-copy strong {
+    color: var(--ui-text-strong) !important;
+}
+
+.binding-panel .binding-option-icon,
+.binding-panel .binding-model-thumb,
+.binding-panel .binding-selected-thumb {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-danger) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.device-library-panel .panel-search input,
+.binding-solution-select,
+.standard-input,
+.range-input,
+.panel-slider-value,
+.counter-input input,
+.property-row input,
+.input-with-label input,
+.panel-custom-select select,
+.arm-coordinate-grid input,
+.arm-joint-row input[type="number"],
+.program-property-form select,
+.program-property-form input,
+.variable-row-value input,
+.variables-create-row input,
+.variables-create-row select {
+    background: var(--ui-surface-1);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.device-library-panel .panel-search input:focus,
+.binding-solution-select:focus,
+.standard-input:focus,
+.range-input:focus,
+.panel-slider-value:focus,
+.counter-input input:focus,
+.property-row input:focus,
+.input-with-label input:focus,
+.panel-custom-select select:focus,
+.arm-coordinate-grid input:focus,
+.arm-joint-row input[type="number"]:focus,
+.program-property-form select:focus,
+.program-property-form input:focus,
+.variable-row-value input:focus,
+.variables-create-row input:focus,
+.variables-create-row select:focus {
+    border-color: var(--ui-brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-brand) 20%, transparent);
+}
+
+.panel-primary-btn,
+.binding-primary-btn,
+.arm-mount-btn,
+.program-run-button.is-running {
+    background: var(--ui-brand);
+    color: #ffffff;
+}
+
+.panel-primary-btn:hover,
+.binding-primary-btn:hover,
+.arm-mount-btn:hover {
+    background: var(--ui-brand-hover);
+}
+
+.panel-secondary-btn,
+.panel-secondary-btn-outline,
+.binding-secondary-btn,
+.binding-danger-btn,
+.arm-secondary-btn,
+.arm-joint-toolbar button,
+.panel-action-btn-large,
+.panel-status-btn {
+    background: var(--ui-control);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.panel-secondary-btn:hover,
+.panel-secondary-btn-outline:hover,
+.binding-secondary-btn:hover,
+.binding-danger-btn:hover,
+.arm-secondary-btn:hover,
+.arm-joint-toolbar button:hover,
+.panel-action-btn-large:hover,
+.panel-status-btn:hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-text-strong);
+}
+
+.binding-danger-btn,
+.program-instruction-delete:hover,
+.cart-remove-confirm-btn.danger {
+    color: var(--ui-danger);
+}
+
+.program-function,
+.program-instruction-row,
+.variable-row,
+.program-inspector,
+.program-instruction-menu,
+.program-toast {
+    background: var(--ui-surface-1);
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+
+.program-function-header:hover,
+.program-instruction-row:hover,
+.variable-row:hover {
+    background: var(--ui-control-hover);
+}
+
+.program-instruction-row.is-selected,
+.program-function.is-expanded > .program-function-header,
+.program-instruction-row.is-running,
+.program-instruction-row.is-waiting {
+    background: var(--ui-brand-soft);
+}
+
+.program-function-name,
+.program-instruction-content strong,
+.variable-row-name strong,
+.program-inspector-title {
+    color: var(--ui-text-strong);
+}
+
+.program-instruction-content,
+.program-property-help,
+.program-function-count,
+.program-instruction-state,
+.variable-row-value output,
+.variable-type-badge {
+    color: var(--ui-text-muted);
+}
+
+.program-instruction-menu button:hover {
+    background: var(--ui-control-hover);
+}
+
+.theme-menu-heading {
+    padding: 8px 16px 4px;
+    color: var(--ui-text-muted);
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.top-dropdown-separator {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--ui-border);
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.theme-option > :last-child {
+    margin-left: auto;
+}
+
+.theme-option-check {
+    color: var(--ui-danger);
+    opacity: 0;
+}
+
+.theme-option[aria-checked="true"] .theme-option-check {
+    opacity: 1;
+}
+
+.theme-option[aria-checked="true"] {
+    background: var(--ui-brand-soft);
+    color: var(--ui-danger);
+}
+
+.error-count,
+.window-state-badge.is-error {
+    background: var(--ui-danger-soft);
+    color: var(--ui-danger);
+}
+
+.scene-drop-active::after,
+.viewport-3d.binding-pick-mode::after {
+    border-color: var(--ui-brand);
+    background: color-mix(in srgb, var(--ui-brand-soft) 75%, transparent);
+}
+
+/* 机械臂面板有三套历史皮肤，统一收敛到当前主题的表面令牌。 */
+.arm-property-panel,
+.arm-panel-variant-flow,
+.arm-panel-variant-readout,
+.arm-panel-variant-compact {
+    color: var(--ui-text) !important;
+    background: var(--ui-surface-1) !important;
+    border-color: var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-floating) !important;
+    --arm-field-bg: var(--ui-surface-2);
+    --arm-field-border: var(--ui-border);
+    --arm-field-text: var(--ui-text);
+    --arm-field-muted: var(--ui-text-muted);
+}
+
+.arm-panel-header,
+.arm-panel-variant-flow .arm-panel-header,
+.arm-panel-variant-readout .arm-panel-header,
+.arm-panel-variant-compact .arm-panel-header {
+    background: var(--ui-surface-3) !important;
+    border-bottom: 1px solid var(--ui-border) !important;
+}
+
+.arm-panel-title,
+.arm-panel-variant-compact .arm-panel-title {
+    color: var(--ui-text-strong) !important;
+}
+
+.arm-panel-status span,
+.arm-panel-variant-flow .arm-panel-status span:first-child,
+.arm-panel-variant-readout .arm-panel-status span,
+.arm-panel-variant-compact .arm-panel-status span,
+.arm-panel-variant-compact .arm-panel-status span:last-child {
+    color: var(--ui-text-muted) !important;
+    background: var(--ui-control) !important;
+    border: 1px solid var(--ui-border) !important;
+}
+
+.arm-panel-status span:last-child,
+.arm-panel-variant-flow .arm-panel-status span:last-child {
+    color: #ffffff !important;
+    background: var(--ui-brand) !important;
+    border-color: var(--ui-brand) !important;
+}
+
+.arm-panel-close {
+    color: var(--ui-text-muted) !important;
+}
+
+.arm-panel-close:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-brand-soft) !important;
+}
+
+.arm-panel-body,
+.arm-panel-body::-webkit-scrollbar-track {
+    background: var(--ui-surface-1) !important;
+}
+
+.arm-panel-body::-webkit-scrollbar-thumb {
+    background: var(--ui-border-strong) !important;
+}
+
+.arm-section-head,
+.arm-joint-toolbar,
+.arm-head-actions,
+.arm-checkbox,
+.arm-joint-row > span {
+    color: var(--ui-text-muted) !important;
+}
+
+.arm-coordinate-grid,
+.arm-panel-variant-flow .arm-coordinate-grid,
+.arm-panel-variant-readout .arm-coordinate-grid {
+    background: var(--ui-surface-3) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.arm-coordinate-grid input,
+.arm-panel-variant-flow .arm-coordinate-grid input,
+.arm-panel-variant-readout .arm-coordinate-grid input,
+.arm-joint-row input[type="number"],
+.arm-panel-variant-readout .arm-joint-row input[type="number"],
+.arm-panel-variant-compact .arm-joint-row input[type="number"] {
+    color: var(--ui-text) !important;
+    background: var(--ui-surface-1) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.arm-coordinate-grid span,
+.arm-panel-variant-readout .arm-coordinate-grid span {
+    color: var(--ui-text-muted) !important;
+}
+
+.arm-secondary-btn,
+.arm-joint-toolbar button,
+.arm-panel-variant-compact .arm-secondary-btn,
+.arm-panel-variant-compact .arm-joint-toolbar button,
+.arm-panel-variant-readout .arm-mount-btn {
+    color: var(--ui-text) !important;
+    background: var(--ui-control) !important;
+    border-color: var(--ui-border) !important;
+    box-shadow: none !important;
+}
+
+.arm-secondary-btn:hover,
+.arm-joint-toolbar button:hover,
+.arm-panel-variant-compact .arm-secondary-btn:hover,
+.arm-panel-variant-compact .arm-joint-toolbar button:hover,
+.arm-panel-variant-readout .arm-mount-btn:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+    border-color: var(--ui-border-strong) !important;
+}
+
+/* 浅色主题收口层
+   旧版样式中仍有少量高优先级的深色子控件。这里集中覆盖这些具体状态，
+   保证切换到浅色后不会出现深色标题栏、输入区、下拉菜单或悬浮提示。 */
+:root[data-theme="light"] {
+    --ui-control-soft: #f3f5f7;
+    --ui-selection: #fcebec;
+    --ui-tooltip: #ffffff;
+    --ui-tooltip-text: #1f2329;
+}
+
+:root[data-theme="light"] .main-viewport,
+:root[data-theme="light"] .window-content,
+:root[data-theme="light"] .timeline-panel,
+:root[data-theme="light"] .timeline-header,
+:root[data-theme="light"] .timeline-ruler,
+:root[data-theme="light"] .timeline-track {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="light"] .timeline-title,
+:root[data-theme="light"] .timeline-toggle,
+:root[data-theme="light"] .play-btn,
+:root[data-theme="light"] .stop-btn,
+:root[data-theme="light"] .record-btn {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .play-btn,
+:root[data-theme="light"] .stop-btn,
+:root[data-theme="light"] .record-btn {
+    background: var(--ui-control) !important;
+    border: 1px solid var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .play-btn:hover,
+:root[data-theme="light"] .stop-btn:hover,
+:root[data-theme="light"] .record-btn:hover,
+:root[data-theme="light"] .timeline-toggle:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .timeline-ruler {
+    border-bottom-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .layout-cell.selected .window-option-item {
+    background: var(--ui-surface-1) !important;
+    border-color: var(--ui-border) !important;
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="light"] .layout-cell.selected .window-option-item i,
+:root[data-theme="light"] .layout-cell.selected .window-option-item span {
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-built,
+:root[data-theme="light"] .window-state-badge.is-downloading {
+    background: var(--ui-blue-soft) !important;
+    color: var(--ui-blue) !important;
+    border-color: color-mix(in srgb, var(--ui-blue) 24%, var(--ui-border)) !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-running {
+    background: #e8f6ee !important;
+    color: var(--ui-green) !important;
+    border-color: #b8e1c8 !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-compiling,
+:root[data-theme="light"] .window-state-badge.is-paused {
+    background: #fff5df !important;
+    color: var(--ui-yellow) !important;
+    border-color: #efd69e !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-error {
+    background: var(--ui-danger-soft) !important;
+    color: var(--ui-danger) !important;
+    border-color: #efb9bd !important;
+}
+
+:root[data-theme="light"] .window-state-badge::before {
+    background: var(--ui-border-strong) !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-running::before {
+    background: var(--ui-green) !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-compiling::before,
+:root[data-theme="light"] .window-state-badge.is-paused::before {
+    background: var(--ui-yellow) !important;
+}
+
+:root[data-theme="light"] .window-state-badge.is-error::before {
+    background: var(--ui-danger) !important;
+}
+
+/* 3D 工具栏及其原生下拉菜单 */
+:root[data-theme="light"] .left-toolbar,
+:root[data-theme="light"] .viewport-toolbar,
+:root[data-theme="light"] .execute-toolbar {
+    background: var(--ui-overlay) !important;
+    border: 1px solid var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-floating) !important;
+}
+
+:root[data-theme="light"] .left-toolbar-btn,
+:root[data-theme="light"] .toolbar-btn,
+:root[data-theme="light"] .execute-toolbar-toggle,
+:root[data-theme="light"] .execute-action-btn {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .left-toolbar-btn:hover,
+:root[data-theme="light"] .toolbar-btn:hover,
+:root[data-theme="light"] .execute-toolbar-toggle:hover,
+:root[data-theme="light"] .execute-action-btn:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .left-toolbar-btn.active,
+:root[data-theme="light"] .toolbar-btn.active,
+:root[data-theme="light"] .execute-action-btn.active {
+    background: var(--ui-brand) !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .dropdown-menu,
+:root[data-theme="light"] .swap-dropdown-menu {
+    background: var(--ui-popover) !important;
+    border: 1px solid var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-popover) !important;
+}
+
+:root[data-theme="light"] .dropdown-item,
+:root[data-theme="light"] .swap-dropdown-item {
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="light"] .dropdown-item:hover,
+:root[data-theme="light"] .swap-dropdown-item:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .execute-field-label {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .execute-select {
+    color: var(--ui-text) !important;
+    background-color: var(--ui-control) !important;
+    border: 1px solid var(--ui-border) !important;
+    background-image: none !important;
+}
+
+:root[data-theme="light"] .execute-select:hover,
+:root[data-theme="light"] .execute-select:focus {
+    background-color: var(--ui-control-hover) !important;
+}
+
+/* 右侧属性面板和通用控件 */
+:root[data-theme="light"] .right-panel,
+:root[data-theme="light"] .panel-section,
+:root[data-theme="light"] .panel-content,
+:root[data-theme="light"] .panel-header {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="light"] .panel-section {
+    background: var(--ui-surface-2) !important;
+}
+
+:root[data-theme="light"] .panel-header {
+    background: var(--ui-surface-3) !important;
+    border-bottom: 1px solid var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .panel-header:hover {
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .panel-tab {
+    background: var(--ui-control) !important;
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .panel-tab:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .panel-tab.active {
+    background: var(--ui-brand) !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .panel-content::-webkit-scrollbar-track,
+:root[data-theme="light"] ::-webkit-scrollbar-track {
+    background: var(--ui-surface-2) !important;
+}
+
+:root[data-theme="light"] .panel-content::-webkit-scrollbar-thumb,
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: var(--ui-border-strong) !important;
+}
+
+:root[data-theme="light"] .panel-content::-webkit-scrollbar-thumb:hover,
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: #aab3bd !important;
+}
+
+:root[data-theme="light"] .property-content,
+:root[data-theme="light"] .property-group h4,
+:root[data-theme="light"] .property-row label,
+:root[data-theme="light"] .input-label-left,
+:root[data-theme="light"] .custom-checkbox,
+:root[data-theme="light"] .panel-slider-label,
+:root[data-theme="light"] .group-label {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .standard-input,
+:root[data-theme="light"] .property-row input,
+:root[data-theme="light"] .input-with-label input,
+:root[data-theme="light"] .panel-slider-value,
+:root[data-theme="light"] .range-input,
+:root[data-theme="light"] .panel-custom-select select,
+:root[data-theme="light"] .counter-input input,
+:root[data-theme="light"] .upload-zone,
+:root[data-theme="light"] .model-preview,
+:root[data-theme="light"] .checkmark {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .upload-zone:hover,
+:root[data-theme="light"] .standard-input:focus,
+:root[data-theme="light"] .property-row input:focus,
+:root[data-theme="light"] .input-with-label input:focus,
+:root[data-theme="light"] .panel-slider-value:focus,
+:root[data-theme="light"] .range-input:focus,
+:root[data-theme="light"] .panel-custom-select select:focus,
+:root[data-theme="light"] .counter-input input:focus {
+    background: var(--ui-control-hover) !important;
+    border-color: var(--ui-brand) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-brand) 18%, transparent) !important;
+}
+
+:root[data-theme="light"] .panel-secondary-btn,
+:root[data-theme="light"] .panel-secondary-btn-outline,
+:root[data-theme="light"] .panel-action-btn-large,
+:root[data-theme="light"] .panel-action-btn-icon,
+:root[data-theme="light"] .panel-status-btn {
+    background: var(--ui-control) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .panel-secondary-btn:hover,
+:root[data-theme="light"] .panel-secondary-btn-outline:hover,
+:root[data-theme="light"] .panel-action-btn-large:hover,
+:root[data-theme="light"] .panel-action-btn-icon:hover,
+:root[data-theme="light"] .panel-status-btn:hover {
+    background: var(--ui-control-hover) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+/* 绑定面板剩余的列、确认层和选中卡片 */
+:root[data-theme="light"] .binding-panel .panel-header,
+:root[data-theme="light"] .binding-solution-bar,
+:root[data-theme="light"] .binding-column-title,
+:root[data-theme="light"] .binding-columns,
+:root[data-theme="light"] .binding-column,
+:root[data-theme="light"] .binding-action-column,
+:root[data-theme="light"] .binding-list,
+:root[data-theme="light"] .binding-action-area {
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .binding-panel .panel-header {
+    background: var(--ui-surface-3) !important;
+}
+
+:root[data-theme="light"] .binding-secondary-btn {
+    background: var(--ui-control) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .binding-option,
+:root[data-theme="light"] .binding-selected-card {
+    background: var(--ui-control) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .binding-option:hover {
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .binding-option.active {
+    background: var(--ui-brand-soft) !important;
+    border-color: var(--ui-brand) !important;
+}
+
+:root[data-theme="light"] .binding-model-thumb,
+:root[data-theme="light"] .binding-selected-thumb,
+:root[data-theme="light"] .binding-option-icon {
+    background: var(--ui-surface-1) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .binding-panel .panel-close-btn {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .binding-panel .panel-close-btn:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .binding-panel .binding-selected-head small,
+:root[data-theme="light"] .binding-panel .binding-selected-row span {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .binding-chip {
+    background: var(--ui-brand-soft) !important;
+    color: var(--ui-danger) !important;
+}
+
+:root[data-theme="light"] .binding-chip.success {
+    background: #e8f6ee !important;
+    color: var(--ui-green) !important;
+}
+
+:root[data-theme="light"] .binding-confirm {
+    background: rgba(255, 255, 255, 0.72) !important;
+}
+
+:root[data-theme="light"] .binding-confirm-icon {
+    background: var(--ui-brand-soft) !important;
+    color: var(--ui-danger) !important;
+}
+
+:root[data-theme="light"] .binding-confirm-copy strong {
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .binding-confirm-copy p {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .viewport-3d.binding-pick-mode::after,
+:root[data-theme="light"] .scene-drop-active::after {
+    color: var(--ui-text) !important;
+}
+
+/* 设备详情浮层内部仍有独立的图片占位层 */
+:root[data-theme="light"] .device-library-panel .panel-close-btn {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .device-library-panel .panel-close-btn:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .device-detail-image,
+:root[data-theme="light"] .device-detail-image-fallback {
+    background: var(--ui-control) !important;
+    border-color: var(--ui-border) !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="light"] .device-detail-category,
+:root[data-theme="light"] .device-detail-parameters li {
+    color: var(--ui-text-muted) !important;
+}
+
+/* 变量、程序和设备详情的历史深色子层 */
+:root[data-theme="light"] .variables-panel-body,
+:root[data-theme="light"] .variables-create-form,
+:root[data-theme="light"] .variables-create-row,
+:root[data-theme="light"] .variable-row,
+:root[data-theme="light"] .program-function,
+:root[data-theme="light"] .program-instruction-row,
+:root[data-theme="light"] .program-inspector,
+:root[data-theme="light"] .program-instruction-menu,
+:root[data-theme="light"] .program-toast,
+:root[data-theme="light"] .device-detail-content,
+:root[data-theme="light"] .device-detail-parameters {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .variables-panel .panel-header {
+    background: var(--ui-surface-3) !important;
+}
+
+:root[data-theme="light"] .variables-panel .panel-title,
+:root[data-theme="light"] .variables-panel .panel-title > i {
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .variables-panel .panel-close-btn {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .variables-panel .panel-close-btn:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .variable-info-tip,
+:root[data-theme="light"] .variable-menu {
+    background: var(--ui-popover) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-popover) !important;
+}
+
+:root[data-theme="light"] .variable-type-badge {
+    background: var(--ui-control) !important;
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .variable-action-btn:disabled,
+:root[data-theme="light"] .variable-row:hover .variable-action-btn:disabled {
+    opacity: 1 !important;
+    color: var(--ui-text-disabled) !important;
+    background: transparent !important;
+}
+
+:root[data-theme="light"] .variable-menu button.is-danger:hover {
+    color: #ffffff !important;
+    background: var(--ui-danger) !important;
+}
+
+:root[data-theme="light"] .program-instruction-row.is-running {
+    color: var(--ui-green) !important;
+    background: #e8f6ee !important;
+}
+
+:root[data-theme="light"] .program-instruction-row.is-waiting {
+    color: var(--ui-yellow) !important;
+    background: #fff5df !important;
+}
+
+:root[data-theme="light"] .program-run-state.is-running {
+    color: var(--ui-green) !important;
+    background: #e8f6ee !important;
+}
+
+:root[data-theme="light"] .program-run-state.is-paused,
+:root[data-theme="light"] .program-run-state.is-waiting,
+:root[data-theme="light"] .program-run-button.is-running {
+    color: var(--ui-yellow) !important;
+    background: #fff5df !important;
+}
+
+:root[data-theme="light"] .program-property-kind {
+    color: var(--ui-text-muted) !important;
+    background: var(--ui-control) !important;
+}
+
+:root[data-theme="light"] .program-instruction-row.is-running .program-instruction-icon,
+:root[data-theme="light"] .program-instruction-row.is-waiting .program-instruction-icon {
+    color: inherit !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+}
+
+:root[data-theme="light"] .variable-row:hover,
+:root[data-theme="light"] .program-function-header:hover,
+:root[data-theme="light"] .program-instruction-row:hover {
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .variable-row-name,
+:root[data-theme="light"] .variable-row-name strong,
+:root[data-theme="light"] .program-function-name,
+:root[data-theme="light"] .program-instruction-content strong,
+:root[data-theme="light"] .program-inspector-title,
+:root[data-theme="light"] .device-detail-title {
+    color: var(--ui-text-strong) !important;
+}
+
+/* 夹爪右键菜单和范围编辑浮层 */
+:root[data-theme="light"] .gripper-context-menu,
+:root[data-theme="light"] .gripper-range-panel {
+    background: var(--ui-popover) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-popover) !important;
+}
+
+:root[data-theme="light"] .gripper-context-menu-title,
+:root[data-theme="light"] .gripper-range-panel-header,
+:root[data-theme="light"] .gripper-range-unit-head span,
+:root[data-theme="light"] .gripper-range-row-label {
+    color: var(--ui-text-strong) !important;
+}
+
+:root[data-theme="light"] .gripper-context-menu button,
+:root[data-theme="light"] .gripper-range-column-label,
+:root[data-theme="light"] .gripper-range-panel-header button,
+:root[data-theme="light"] .gripper-range-input-wrap em,
+:root[data-theme="light"] .gripper-context-menu-hint {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .gripper-context-menu button:hover,
+:root[data-theme="light"] .gripper-range-panel-header button:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+
+:root[data-theme="light"] .gripper-range-unit-head,
+:root[data-theme="light"] .gripper-range-input-wrap {
+    background: var(--ui-control) !important;
+    border: 1px solid var(--ui-border) !important;
+}
+
+:root[data-theme="light"] .gripper-range-input-wrap input {
+    color: var(--ui-text) !important;
+}
+
+/* 购物车挂在 body 下，文字、提示和状态都和浮层使用同一组主题色。 */
+.cart-dropdown-menu,
+.cart-sync-tooltip,
+.cart-checkout-tooltip,
+.hitbot-cart-toast {
+    background: var(--ui-popover);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    box-shadow: var(--ui-shadow-popover);
+}
+
+.cart-sync-tooltip::before { background: var(--ui-popover); }
+.cart-checkout-tooltip::after { border-top-color: var(--ui-popover); }
+.hitbot-cart-toast i { color: var(--ui-green); }
+.cart-dropdown-divider { background: var(--ui-border); }
+
+.cart-dropdown-title,
+.cart-empty-title,
+.cart-preview-name,
+.cart-preview-qty,
+.cart-summary-value,
+.cart-sync-option:hover,
+.cart-sync-help:hover,
+.cart-sync-help:focus-visible {
+    color: var(--ui-text-strong);
+}
+
+.cart-dropdown-count,
+.cart-dropdown-project,
+.cart-sync-option,
+.cart-sync-help,
+.cart-empty-hint,
+.cart-preview-meta,
+.cart-preview-extra,
+.cart-preview-price,
+.cart-summary-row,
+.cart-remove-confirm,
+.cart-preview-remove,
+.cart-preview-remove:disabled,
+.cart-preview-remove:disabled:hover,
+.cart-select-all.is-disabled {
+    color: var(--ui-text-muted);
+}
+
+.cart-select-all { color: var(--ui-text); }
+.cart-preview-row:hover,
+.cart-dropdown-actions { background: var(--ui-surface-2); }
+.cart-preview-row:has(input:checked) { background: var(--ui-brand-soft); }
+
+.cart-preview-row.is-confirming-remove,
+.cart-preview-unavailable,
+.cart-preview-remove:enabled:hover,
+.cart-preview-remove:focus-visible,
+.cart-remove-confirm-btn.danger {
+    background: var(--ui-danger-soft);
+    color: var(--ui-danger);
+}
+
+.cart-remove-confirm-btn.secondary,
+.cart-dropdown-action.secondary {
+    color: var(--ui-text);
+    background: var(--ui-control);
+}
+
+.cart-remove-confirm-btn.secondary:hover,
+.cart-dropdown-action.secondary:enabled:hover {
+    color: var(--ui-text-strong);
+    background: var(--ui-control-hover);
+}
+
+.cart-dropdown-action.primary {
+    background: var(--ui-brand);
+    color: white;
+    justify-content: center;
+}
+
+.cart-remove-confirm-btn.danger:hover,
+.cart-dropdown-action.primary:enabled:hover {
+    color: white;
+    background: var(--ui-brand-hover);
+}
+
+.cart-dropdown-action:disabled,
+.cart-dropdown-action:disabled:hover {
+    color: var(--ui-text-muted);
+    background: var(--ui-control-disabled);
+    opacity: 1;
+}
+
+.cart-dropdown-menu :focus-visible {
+    outline: 2px solid var(--ui-danger);
+    outline-offset: 2px;
+}
+
+/* 深色壳层中仍有少量旧的浅色页面字色，统一回深色令牌。 */
+:root[data-theme="dark"] .platform-badge-label {
+    color: var(--ui-text) !important;
+}
+
+:root[data-theme="dark"] .platform-badge-icon {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="dark"] .execute-field-label {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="dark"] .execute-select {
+    color: var(--ui-text) !important;
+    background-color: var(--ui-control) !important;
+    border-color: var(--ui-border) !important;
+}
+
+:root[data-theme="dark"] .window-content > div[style*="text-align: center"] {
+    color: var(--ui-text-muted) !important;
+}
+
+.viewport-3d .object-label {
+    font-size: 11px;
+    color: var(--ui-text-strong);
+    background: var(--ui-popover);
+    border-radius: 3px;
+    padding: 3px 6px;
+}
+
+/* WebGL 场景标签在浅色画布上也必须保持可读，不能沿用深色主题的浅灰字。 */
+:root[data-theme="light"] .viewport-3d.webgl-ready .object-label {
+    color: var(--ui-text-strong) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: var(--ui-border-strong) !important;
+    box-shadow: 0 1px 3px rgba(31, 35, 41, 0.14) !important;
+}
+
+/* 红绿轴的亮色底上使用深色字，避免白字在浅色主题中失去辨识度。 */
+.axis-x,
+.axis-y {
+    color: #15181d !important;
+}
+
+/* 机械臂面板中的历史状态图标和轴向提示也必须使用浅色主题的高对比语义色。 */
+:root[data-theme="light"] .arm-head-actions .bi-square-fill {
+    color: var(--ui-text-muted) !important;
+}
+
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(1) span,
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(4) span {
+    color: var(--ui-danger) !important;
+}
+
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(2) span,
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(5) span {
+    color: var(--ui-green) !important;
+}
+
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(3) span,
+:root[data-theme="light"] .arm-panel-variant-readout .arm-coordinate-grid label:nth-child(6) span {
+    color: var(--ui-blue) !important;
+}
+
+/* 通用悬浮提示在浅色主题使用白色浮层，避免局部黑色气泡。 */
+:root[data-theme="light"] [data-tooltip]::after,
+:root[data-theme="light"] [data-tooltip]::before,
+:root[data-theme="light"] .top-menu-tooltip-layer,
+:root[data-theme="light"] .top-menu-tooltip-layer::before {
+    background: var(--ui-tooltip) !important;
+    color: var(--ui-tooltip-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.project-team-chip { background: var(--ui-control); }
+.project-dropdown-link,
+.project-team-chip-arrow,
+.project-dropdown-item-time,
+.project-dropdown-item-more {
+    color: var(--ui-text-muted);
+    opacity: 1;
+}
+.project-dropdown-link:hover,
+.project-dropdown-item-more:hover,
+.project-dropdown-item-more[aria-expanded="true"] { color: var(--ui-text-strong); }
+.project-item-menu-item { color: var(--ui-text); }
+.project-dropdown-item-tag {
+    color: var(--ui-danger);
+    background: var(--ui-brand-soft);
+}
+
+.binding-panel .binding-selected-head small,
+.binding-panel .binding-selected-row span { color: var(--ui-text-muted); }
+.binding-panel .binding-chip {
+    color: var(--ui-danger);
+    background: var(--ui-brand-soft);
+}
+.binding-panel .binding-chip.success {
+    color: var(--ui-green);
+    background: color-mix(in srgb, var(--ui-green) 10%, var(--ui-surface-1));
+}
+.execute-select option {
+    color: var(--ui-text);
+    background: var(--ui-popover);
+}
+
+.viewport-3d.webgl-ready.binding-panel-open .scene-object:hover {
+    transform: translate(-50%, -50%);
+    filter: none;
+}
+.viewport-3d.webgl-ready.binding-panel-open .object-label {
+    translate: var(--label-x, 0px) var(--label-y, 0px);
+}
+.viewport-3d.webgl-ready.binding-panel-open .scene-object:hover .object-label {
+    border-color: var(--ui-danger) !important;
+    color: var(--ui-text-strong);
+}
+
+/* 禁用态用独立前景色，避免父级透明度再次削弱文字和图标。 */
+:root[data-theme] .toolbar-btn.disabled,
+:root[data-theme] .execute-action-btn:disabled,
+:root[data-theme] .program-btn:disabled,
+:root[data-theme] .variable-row .variable-action-btn:disabled {
+    color: var(--ui-text-disabled) !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+:root[data-theme] .program-btn:disabled,
+:root[data-theme] .toolbar-btn.disabled {
+    background: var(--ui-control-disabled) !important;
+}
+.toolbar-btn .dropdown-arrow,
+.variable-action-btn { opacity: 1; }
+.variable-action-btn { color: var(--ui-text-muted); }
+
+.device-library-panel .device-card-icon,
+.device-library-panel .category-count { background: var(--ui-surface-1); }
+.device-library-panel .panel-search i,
+.device-library-panel .panel-search:focus-within i,
+.device-library-panel .panel-search input::placeholder,
+.input-with-unit .unit-label {
+    color: var(--ui-text-muted);
+    opacity: 1;
+}
+:root[data-theme] .panel-title > i,
+.binding-panel .binding-empty-state > i,
+.binding-panel .binding-confirm-icon > i {
+    color: var(--ui-danger);
+}
+
+:root[data-theme="light"] .collection-item.group .item-icon i { color: var(--ui-yellow) !important; }
+:root[data-theme="light"] .collection-item.leaf .item-icon i { color: var(--ui-blue) !important; }
+
+.custom-checkbox .checkmark,
+.arm-checkbox span {
+    outline: 1px solid var(--ui-text-muted);
+    outline-offset: -1px;
+    background: var(--ui-surface-1);
+}
+:root[data-theme] .custom-checkbox input:checked ~ .checkmark,
+.arm-checkbox input:checked + span {
+    background: var(--ui-brand) !important;
+    border-color: var(--ui-brand) !important;
+    outline-color: var(--ui-danger);
+}
+
+/* 两个浏览器的滑块伪元素分开声明，否则不支持的选择器会让整组失效。 */
+.panel-custom-slider {
+    background: var(--ui-text-disabled) !important;
+}
+.arm-joint-row input[type="range"] {
+    background: linear-gradient(to right, var(--ui-danger) var(--range-fill, 50%),
+        var(--ui-text-disabled) var(--range-fill, 50%)) !important;
+}
+.panel-custom-slider::-webkit-slider-thumb,
+.arm-joint-row input[type="range"]::-webkit-slider-thumb {
+    background: var(--ui-text-strong) !important;
+    border: 2px solid var(--ui-surface-1) !important;
+}
+.panel-custom-slider::-moz-range-thumb,
+.arm-joint-row input[type="range"]::-moz-range-thumb {
+    background: var(--ui-text-strong) !important;
+    border: 2px solid var(--ui-surface-1) !important;
+}
+
+/* 紧凑分栏仍需能访问购物车和停靠面板。 */
+.toolbar-group {
+    max-height: calc(100% - 44px);
+    align-items: stretch;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+
+.toolbar-group .left-toolbar {
+    min-height: min-content;
+}
+.left-toolbar .left-toolbar-btn,
+.left-toolbar .cart-toolbar-entry {
+    height: clamp(36px, 5.4vh, 48px);
+    flex-shrink: 0;
+}
+.timeline-header,
+.window-header-right,
+.center-content { min-width: 0; }
+
+.timeline-header { container-type: inline-size; }
+.arm-taskbar {
+    justify-content: safe flex-end;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.arm-taskbar-item { flex-shrink: 0; }
+
+@container (max-width: 335px) {
+    .timeline-title { display: none; }
+}
+
+.window-header {
+    container-type: inline-size;
+    white-space: nowrap;
+}
+.window-context-badges { overflow-x: auto; scrollbar-width: none; }
+.window-context-badges > span { flex: none; }
+@container (max-width: 240px) {
+    .window-context-badges { display: none; }
+    .window-title { min-width: 0; flex: 1; }
+    .window-title span { overflow: hidden; text-overflow: ellipsis; }
+}
+
+.status-bar { white-space: nowrap; }
+.window-manager .window-item.active,
+.window-manager .window-item.active i,
+.status-btn.error-log:hover {
+    background: var(--ui-brand-soft);
+    color: var(--ui-danger);
+}
+.window-manager .window-item.active i { background: transparent; }
+
+.menu-right .menu-btn:hover,
+.menu-right .top-icon-btn.subdued:hover,
+.menu-right .download-menu-btn:hover .download-menu-icon,
+.menu-right .current-user-inline:hover .current-user-btn,
+.menu-right .top-menu-dropdown.open .current-user-btn,
+.menu-right .top-menu-dropdown.open .download-menu-btn {
+    color: var(--ui-text-strong);
+}
+
+.cart-dropdown-menu input[type="checkbox"] {
+    min-height: 0;
+    width: 14px;
+    height: 14px;
+}
+.cart-preview-remove:disabled,
+.cart-preview-select.is-disabled,
+.cart-select-all.is-disabled { opacity: 1; }
+
+.cart-dropdown-menu input[type="checkbox"]:not(:checked):not(:indeterminate) {
+    outline: 1px solid var(--ui-text-muted);
+    outline-offset: -1px;
+    border-radius: 3px;
+}
+.cart-dropdown-menu input:disabled { opacity: .7; }
+.cart-dropdown-menu input[type="checkbox"]:focus-visible {
+    box-shadow: 0 0 0 2px var(--ui-popover), 0 0 0 4px var(--ui-danger);
+}
+
+@media (max-width: 760px) {
+    .top-menu-bar { height: 80px; flex: none; flex-direction: column; align-items: stretch; }
+    .menu-left { height: 44px; }
+    .menu-right { height: 36px; justify-content: space-evenly; }
+    .menu-right .top-icon-btn,
+    .menu-right .download-menu-btn { width: min(10.6vw, 44px); height: 36px; }
+    .menu-right .current-user-dropdown { position: absolute; right: 0; top: 0; height: 44px; }
+    .menu-right .current-user-btn { height: 44px; padding: 6px; }
+    .top-menu-divider { display: none; }
+    .platform-badge { white-space: nowrap; padding-inline: 4px; }
+    .project-dropdown-menu { min-width: min(350px, calc(100vw - 16px)); }
+    .status-bar { padding: 0 4px; }
+    .status-left, .status-right { gap: 2px; }
+}
+
+@media (max-width: 590px) {
+    .status-btn span:not(.error-count) { display: none; }
+    .status-btn { padding-inline: 4px; }
+    .window-item { min-width: 0; padding-inline: 4px; }
+    .window-item i { display: none; }
+    .window-header { gap: 4px; padding-inline: 4px; }
+}
+
+@media (max-width: 360px) {
+    .platform-badge { display: none; }
+    .status-bar { overflow-x: auto; scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+}

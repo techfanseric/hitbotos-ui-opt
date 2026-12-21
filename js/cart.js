@@ -825,10 +825,9 @@
         return String(value);
     }
 
-    function formatParameterSummary(parameters) {
+    function formatParameterGroups(parameters) {
         return Object.entries(parameters || {})
-            .map(([key, value]) => `${PARAMETER_LABELS[key] || key} ${formatParameterValue(key, value)}`)
-            .join(' · ');
+            .map(([key, value]) => `${PARAMETER_LABELS[key] || key} ${formatParameterValue(key, value)}`);
     }
 
     function getUnavailableReason(product) {
@@ -849,8 +848,9 @@
             reference: '参考件'
         };
         const sourceLabel = item.source === 'scene' ? '3D 场景' : '历史物料';
-        const metaText = `${product?.model || item.productId} · ${sourceLabel} · ${partLabels[product?.partClass] || '物料'}`;
-        const parameterText = formatParameterSummary(item.parameters);
+        const meta = [product?.model || item.productId, sourceLabel, partLabels[product?.partClass] || '物料'];
+        const parameters = formatParameterGroups(item.parameters);
+        const renderGroups = (groups) => groups.map((value) => `<span>${escapeHTML(value)}</span>`).join(' ');
         const removalLocked = item.source === 'scene' && autoSyncEnabled;
 
         return `
@@ -860,8 +860,8 @@
                 </label>
                 <div class="cart-preview-main">
                     <div class="cart-preview-name">${escapeHTML(product?.name || item.productId)}</div>
-                    <div class="cart-preview-meta" title="${escapeHTML(metaText)}">${escapeHTML(metaText)}</div>
-                    ${parameterText ? `<div class="cart-preview-extra" title="${escapeHTML(parameterText)}">${escapeHTML(parameterText)}</div>` : ''}
+                    <div class="cart-preview-meta" title="${escapeHTML(meta.join(' · '))}">${renderGroups(meta)}</div>
+                    ${parameters.length ? `<div class="cart-preview-extra" title="${escapeHTML(parameters.join(' · '))}">${renderGroups(parameters)}</div>` : ''}
                 </div>
                 <div class="cart-preview-side">
                     <div class="cart-preview-qty">x${item.qty}</div>
@@ -935,7 +935,7 @@
                         <span>去商城结算</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </button>
-                    ${canCheckout ? '' : '<span class="cart-checkout-tooltip" id="cart-checkout-tooltip" role="tooltip">去结算的前提是选择去结算的商品</span>'}
+                    ${canCheckout ? '' : '<span class="cart-checkout-tooltip" id="cart-checkout-tooltip" role="tooltip">请先勾选可下单的物料</span>'}
                 </span>
             </div>
         `;
@@ -964,7 +964,10 @@
             }
         }
         if (!dropdown) return;
+        const scrollTop = dropdown.querySelector('.cart-preview-list')?.scrollTop || 0;
         dropdown.innerHTML = createDropdownHTML(activeProject, items, totals, isAutoSyncEnabled());
+        const list = dropdown.querySelector('.cart-preview-list');
+        if (list) list.scrollTop = scrollTop;
         const selectAllInput = dropdown.querySelector('[data-cart-select-all]');
         if (selectAllInput) {
             const eligibleItems = items.filter(itemIsCheckoutEligible);
@@ -1061,8 +1064,10 @@
                 ?? buttonRect.top;
             const maxLeft = Math.max(viewportPadding, window.innerWidth - dropdownWidth - viewportPadding);
             const left = Math.min(Math.max(viewportPadding, preferredLeft), maxLeft);
-            const top = Math.max(viewportPadding, toolbarTop);
-            const availableHeight = Math.max(120, statusBarTop - top - viewportPadding);
+            // 分屏下工具栏可能靠近底部，必要时向上移动，始终留出商品和结算空间。
+            const bottom = Math.min(window.innerHeight, statusBarTop) - viewportPadding;
+            const top = Math.max(viewportPadding, Math.min(toolbarTop, bottom - 480));
+            const availableHeight = bottom - top;
 
             dropdown.style.left = `${Math.round(left)}px`;
             dropdown.style.top = `${Math.round(top)}px`;

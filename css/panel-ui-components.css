@@ -10,8 +10,14 @@
 .component-group {
     display: flex;
     flex-direction: column;
-    padding: 6px 0;
+    padding: 2px 0;
     border-bottom: 1px solid #3a3a3a;
+}
+
+/* 组件之间由父容器控制间距，尾行不再重复计入行距。 */
+.component-group > :last-child,
+.property-group > .property-row:last-child {
+    margin-bottom: 0;
 }
 
 .component-group:last-child {

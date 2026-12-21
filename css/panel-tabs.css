@@ -164,7 +164,7 @@ body.right-panel-resizing .right-panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 6px;
     cursor: pointer;
     flex-shrink: 0; /* 防止被压缩 */
     transition: background-color 0.2s ease;
