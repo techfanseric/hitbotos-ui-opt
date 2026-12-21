@@ -208,6 +208,13 @@
 
         const resizeWorkspace = () => {
             Blockly.svgResize(workspace);
+            const zoomControls = host.querySelectorAll('g.blocklyZoom');
+            zoomControls.forEach((control) => {
+                const y = control.classList.contains('blocklyZoomReset') ? 0
+                    : control.classList.contains('blocklyZoomIn') ? 34 : 68;
+                control.setAttribute('transform', `translate(0, ${y}) scale(0.75)`);
+                control.style.transformOrigin = '0 0';
+            });
         };
 
         host.dataset.initialized = 'true';
