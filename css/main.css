@@ -1275,8 +1275,8 @@ body {
 }
 
 .viewport-3d.webgl-ready .scene-object.is-selected::before {
-    background: #BD1C22;
-    box-shadow: 0 0 0 3px rgba(43, 43, 43, 0.82), 0 0 0 5px rgba(189, 28, 34, 0.32);
+    background: var(--scene-selection, #BD1C22);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-surface-1) 82%, transparent), 0 0 0 5px color-mix(in srgb, var(--scene-selection, #BD1C22) 32%, transparent);
     opacity: 1;
 }
 

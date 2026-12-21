@@ -12,6 +12,11 @@
     --ui-surface-2: #f7f8fa;
     --ui-surface-3: #eef1f4;
     --ui-window-header: #e8edf1;
+    --scene-body: #6f7b86;
+    --scene-body-light: #8e99a3;
+    --scene-body-dark: #4e5963;
+    --scene-jaw: #71808b;
+    --scene-selection: #d97706;
     --ui-control: #eef1f4;
     --ui-control-hover: #e4e8ed;
     --ui-control-active: #d8dee6;
@@ -76,6 +81,11 @@
     --ui-surface-2: #2b2b2b;
     --ui-surface-3: #383838;
     --ui-window-header: #292929;
+    --scene-body: #56616a;
+    --scene-body-light: #707b84;
+    --scene-body-dark: #3d474f;
+    --scene-jaw: #64727c;
+    --scene-selection: #f59e0b;
     --ui-control: #3a3a3a;
     --ui-control-hover: #454545;
     --ui-control-active: #505050;
@@ -274,6 +284,30 @@ body {
     background: var(--ui-window-header);
     color: var(--ui-text);
     border-color: var(--ui-border);
+}
+
+.window-empty-state {
+    padding: 20px;
+    text-align: center;
+    color: var(--ui-text-muted);
+}
+
+.panel-error-content {
+    padding: 20px;
+    text-align: center;
+    color: var(--ui-danger);
+}
+
+.panel-error-icon {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+.panel-error-detail {
+    margin-top: 4px;
+    color: var(--ui-text-muted);
+    font-size: 10px;
 }
 
 .window-title,
@@ -624,6 +658,7 @@ body {
 .property-row input,
 .input-with-label input,
 .panel-custom-select select,
+.arm-reference-control select,
 .arm-coordinate-grid input,
 .arm-joint-row input[type="number"],
 .program-property-form select,
@@ -645,6 +680,7 @@ body {
 .property-row input:focus,
 .input-with-label input:focus,
 .panel-custom-select select:focus,
+.arm-reference-control select:focus,
 .arm-coordinate-grid input:focus,
 .arm-joint-row input[type="number"]:focus,
 .program-property-form select:focus,
@@ -874,6 +910,8 @@ body {
 }
 
 .arm-coordinate-grid input,
+.arm-reference-control select,
+.arm-reference-edit,
 .arm-panel-variant-flow .arm-coordinate-grid input,
 .arm-panel-variant-readout .arm-coordinate-grid input,
 .arm-joint-row input[type="number"],
@@ -882,6 +920,90 @@ body {
     color: var(--ui-text) !important;
     background: var(--ui-surface-1) !important;
     border-color: var(--ui-border) !important;
+}
+
+.arm-reference-row {
+    color: var(--ui-text-muted) !important;
+}
+
+.arm-reference-control select,
+.arm-reference-edit {
+    color: var(--ui-text) !important;
+    background: var(--ui-control) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.arm-reference-edit:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+
+/* 独立滚动区和绑定状态统一复用主题层，避免浅色模式残留深色滚动条。 */
+.variables-panel-body::-webkit-scrollbar-track,
+.binding-list::-webkit-scrollbar-track,
+.binding-action-area::-webkit-scrollbar-track {
+    background: var(--ui-surface-2) !important;
+}
+
+.variables-panel-body::-webkit-scrollbar-thumb,
+.binding-list::-webkit-scrollbar-thumb,
+.binding-action-area::-webkit-scrollbar-thumb {
+    background: var(--ui-border-strong) !important;
+    border-radius: 3px;
+}
+
+.variables-panel-body::-webkit-scrollbar-thumb:hover,
+.binding-list::-webkit-scrollbar-thumb:hover,
+.binding-action-area::-webkit-scrollbar-thumb:hover {
+    background: var(--ui-text-muted) !important;
+}
+
+.binding-panel .binding-solution-bar,
+.binding-panel .binding-column-title,
+.binding-panel .binding-columns,
+.binding-panel .binding-column,
+.binding-panel .binding-action-column,
+.binding-panel .binding-list,
+.binding-panel .binding-action-area,
+.binding-panel .binding-empty-state,
+.binding-panel .binding-help,
+.binding-panel .binding-selected-card,
+.binding-panel .binding-confirm-card {
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.binding-panel .binding-option,
+.binding-panel .binding-model-thumb,
+.binding-panel .binding-selected-thumb {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text) !important;
+    border-color: var(--ui-border) !important;
+}
+
+.binding-panel .binding-option:hover {
+    background: var(--ui-control-hover) !important;
+}
+
+.binding-panel .binding-option.active {
+    background: var(--ui-brand-soft) !important;
+    color: var(--ui-text-strong) !important;
+}
+
+.binding-panel .binding-option-main strong,
+.binding-panel .binding-selected-head strong,
+.binding-panel .binding-selected-row strong,
+.binding-panel .binding-confirm-copy strong {
+    color: var(--ui-text-strong) !important;
+}
+
+.binding-panel .binding-option-main small,
+.binding-panel .binding-solution-meta,
+.binding-panel .binding-selected-head small,
+.binding-panel .binding-selected-row span,
+.binding-panel .binding-help {
+    color: var(--ui-text-muted) !important;
 }
 
 .arm-coordinate-grid span,

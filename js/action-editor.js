@@ -135,21 +135,24 @@
     function createBlocklyTheme(Blockly, themeName = 'light') {
         if (!Blockly || !Blockly.Theme) return null;
         const isDark = themeName === 'dark';
+        const parentRoot = window.parent?.document?.documentElement;
+        const parentStyles = parentRoot ? window.parent.getComputedStyle(parentRoot) : null;
+        const token = (name, fallback) => parentStyles?.getPropertyValue(name).trim() || fallback;
         return Blockly.Theme.defineTheme('hitbotActionEditorTheme', {
             base: Blockly.Themes.Classic,
             componentStyles: {
-                workspaceBackgroundColour: isDark ? '#1e1e1e' : '#f7f8fa',
-                toolboxBackgroundColour: isDark ? '#1e1e1e' : '#ffffff',
-                toolboxForegroundColour: isDark ? '#ffffff' : '#1f2329',
-                flyoutBackgroundColour: isDark ? '#232324' : '#ffffff',
-                flyoutForegroundColour: isDark ? '#ffffff' : '#1f2329',
+                workspaceBackgroundColour: token('--ui-surface-2', isDark ? '#2b2b2b' : '#f7f8fa'),
+                toolboxBackgroundColour: token('--ui-surface-1', isDark ? '#303030' : '#ffffff'),
+                toolboxForegroundColour: token('--ui-text', isDark ? '#dddddd' : '#1f2329'),
+                flyoutBackgroundColour: token('--ui-surface-1', isDark ? '#303030' : '#ffffff'),
+                flyoutForegroundColour: token('--ui-text', isDark ? '#dddddd' : '#1f2329'),
                 flyoutOpacity: 1,
-                scrollbarColour: isDark ? 'rgba(255,255,255,0.22)' : 'rgba(31,35,41,0.24)',
+                scrollbarColour: token('--ui-border-strong', isDark ? '#5a5a5a' : '#c2c9d1'),
                 scrollbarOpacity: 1,
-                insertionMarkerColour: isDark ? '#ffffff' : '#bd1c22',
+                insertionMarkerColour: token('--ui-brand', '#bd1c22'),
                 insertionMarkerOpacity: 0.3,
-                markerColour: isDark ? '#ffffff' : '#bd1c22',
-                cursorColour: isDark ? '#ffffff' : '#bd1c22'
+                markerColour: token('--ui-brand', '#bd1c22'),
+                cursorColour: token('--ui-brand', '#bd1c22')
             },
             fontStyle: {
                 family: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',

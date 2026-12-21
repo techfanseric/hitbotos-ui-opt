@@ -9,6 +9,24 @@ const COLOR = {
     jaw: [0.62, 0.65, 0.64]
 };
 
+function getScenePalette() {
+    const styles = getComputedStyle(document.documentElement);
+    const read = (name, fallback) => {
+        const value = styles.getPropertyValue(name).trim();
+        if (!value || !value.startsWith('#')) return fallback;
+        const hex = value.slice(1);
+        const full = hex.length === 3 ? hex.split('').map((part) => part + part).join('') : hex;
+        if (full.length !== 6) return fallback;
+        return [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16) / 255);
+    };
+    return {
+        body: read('--scene-body', COLOR.body),
+        bodyLight: read('--scene-body-light', COLOR.bodyLight),
+        bodyDark: read('--scene-body-dark', COLOR.bodyDark),
+        jaw: read('--scene-jaw', COLOR.jaw)
+    };
+}
+
 const DEFAULT_CAMERA = {
     eye: [4.35, 2.7, 4.05],
     target: [0.1, 0.18, 0.02],
@@ -97,7 +115,7 @@ export function initSimpleWebGLScene() {
         state.viewProjection = multiply(state.projection, state.view);
 
         updateAxisHelper(camera);
-        drawGripperScene(drawPart);
+        drawGripperScene(drawPart, getScenePalette());
         positionSceneLabels(width, height);
         if (viewport.classList.contains('binding-panel-open')) arrangeLabels(width, height);
         rangeEditor.update(state.viewProjection, width, height);
@@ -813,17 +831,17 @@ function setupCanvasViewInteractions(canvas, camera, render) {
     };
 }
 
-function drawGripperScene(drawPart) {
-    drawPart('box', [-1.03, 0.28, 0], [1.35, 0.6, 0.68], COLOR.body);
-    drawPart('box', [-1.03, 0.65, 0], [0.85, 0.12, 0.44], COLOR.bodyLight);
-    drawPart('box', [-0.28, 0.28, 0], [0.22, 0.64, 0.78], COLOR.bodyDark);
-    drawPart('cylinder', [-0.03, 0.28, 0], [0.36, 0.12, 0.36], COLOR.bodyLight, [0, 0, Math.PI / 2]);
-    drawPart('box', [0.42, 0.28, 0], [0.58, 0.42, 0.52], COLOR.bodyLight);
+function drawGripperScene(drawPart, palette = COLOR) {
+    drawPart('box', [-1.03, 0.28, 0], [1.35, 0.6, 0.68], palette.body);
+    drawPart('box', [-1.03, 0.65, 0], [0.85, 0.12, 0.44], palette.bodyLight);
+    drawPart('box', [-0.28, 0.28, 0], [0.22, 0.64, 0.78], palette.bodyDark);
+    drawPart('cylinder', [-0.03, 0.28, 0], [0.36, 0.12, 0.36], palette.bodyLight, [0, 0, Math.PI / 2]);
+    drawPart('box', [0.42, 0.28, 0], [0.58, 0.42, 0.52], palette.bodyLight);
 
-    drawPart('box', [0.78, 0.28, -0.48], [0.18, 0.2, 0.64], COLOR.jaw);
-    drawPart('box', [1.58, 0.28, -0.78], [1.32, 0.2, 0.22], COLOR.jaw);
-    drawPart('box', [0.78, 0.28, 0.48], [0.18, 0.2, 0.64], COLOR.jaw);
-    drawPart('box', [1.58, 0.28, 0.78], [1.32, 0.2, 0.22], COLOR.jaw);
+    drawPart('box', [0.78, 0.28, -0.48], [0.18, 0.2, 0.64], palette.jaw);
+    drawPart('box', [1.58, 0.28, -0.78], [1.32, 0.2, 0.22], palette.jaw);
+    drawPart('box', [0.78, 0.28, 0.48], [0.18, 0.2, 0.64], palette.jaw);
+    drawPart('box', [1.58, 0.28, 0.78], [1.32, 0.2, 0.22], palette.jaw);
 }
 
 function createProgram(gl) {

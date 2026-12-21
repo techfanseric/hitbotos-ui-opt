@@ -21,21 +21,21 @@
     </script>
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="css/vendor/bootstrap-icons-1.11.0/bootstrap-icons.css">
-    <link rel="stylesheet" href="css/main.css?v=1.7.3.3">
+    <link rel="stylesheet" href="css/main.css?v=1.7.3.13">
     <link rel="stylesheet" href="css/window.css?v=1.7.3.2">
     <link rel="stylesheet" href="css/simulator-toolbar.css?v=1.7.3.11">
     <link rel="stylesheet" href="css/panel-tabs.css?v=1.7.3.2">
     <link rel="stylesheet" href="css/panel-ui-components.css?v=1.7.3">
     <link rel="stylesheet" href="css/arm-property-panel.css?v=1.7.3.11">
     <link rel="stylesheet" href="css/device-library-panel.css?v=1.7.3.2">
-    <link rel="stylesheet" href="css/binding-panel.css?v=1.7.3.2">
+    <link rel="stylesheet" href="css/binding-panel.css?v=1.7.3.13">
     <link rel="stylesheet" href="css/design-system.css?v=1.7.3.2">
     <link rel="stylesheet" href="css/cart.css?v=1.7.3.2">
     <link rel="stylesheet" href="css/program-panel.css?v=1.7.3.2">
-    <link rel="stylesheet" href="css/variables-panel.css?v=1.7.3.2">
+    <link rel="stylesheet" href="css/variables-panel.css?v=1.7.3.13">
     <link rel="stylesheet" href="css/spacing.css?v=1.7.3.2">
     <link rel="stylesheet" href="css/borderless.css?v=1.7.3">
-    <link rel="stylesheet" href="css/theme.css?v=1.7.3.12">
+    <link rel="stylesheet" href="css/theme.css?v=1.7.3.14">
 </head>
 <body>
     <!-- 主容器 - 外层白色 -->
@@ -600,11 +600,41 @@
                                         </div>
                                     </div>
 
+                                    <div class="arm-reference-section">
+                                        <div class="arm-reference-row">
+                                            <span>工具坐标系</span>
+                                            <div class="arm-reference-control">
+                                                <select aria-label="工具坐标系">
+                                                    <option>Default</option>
+                                                    <option>Tool 1</option>
+                                                    <option>Tool 2</option>
+                                                </select>
+                                                <button type="button" class="arm-reference-edit" aria-label="编辑工具坐标系" title="编辑工具坐标系"><i class="bi bi-pencil-square"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="arm-reference-row">
+                                            <span>用户</span>
+                                            <div class="arm-reference-control">
+                                                <select aria-label="用户坐标系">
+                                                    <option>Default</option>
+                                                    <option>User 1</option>
+                                                    <option>User 2</option>
+                                                </select>
+                                                <button type="button" class="arm-reference-edit" aria-label="编辑用户坐标系" title="编辑用户坐标系"><i class="bi bi-pencil-square"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="arm-teach-row">
                                         <label class="arm-checkbox">
                                             <input type="checkbox">
                                             <span></span>
                                             拖拽示教
+                                        </label>
+                                        <label class="arm-checkbox">
+                                            <input type="checkbox">
+                                            <span></span>
+                                            捕捉示教
                                         </label>
                                         <button class="arm-secondary-btn" type="button">添加目标点</button>
                                     </div>
@@ -726,7 +756,7 @@
                     </div>
                 </div>
                 <div class="window-content">
-                    <div style="padding: 20px; text-align: center; color: #666;">
+                    <div class="window-empty-state">
                         电气拓扑编辑区域
                     </div>
                 </div>
@@ -818,13 +848,13 @@
     </div>
 
     <script src="js/layout-manager.js"></script>
-    <script src="js/action-editor.js"></script>
+    <script src="js/action-editor.js?v=1.7.3.13"></script>
     <script src="js/panel-position.js?v=1.7.3.1"></script>
     <script src="js/cart.js?v=1.7.3"></script>
     <script src="js/program-panel.js?v=1.6.0"></script>
-    <script src="js/variables-panel.js?v=1.7.3"></script>
-    <script src="js/theme-manager.js?v=1.7.3.4"></script>
+    <script src="js/variables-panel.js?v=1.7.3.13"></script>
+    <script src="js/theme-manager.js?v=1.7.3.14"></script>
     <script src="js/script.js?v=1.7.3.11"></script>
-    <script src="js/panel-loader.js?v=1.6.0"></script>
+    <script src="js/panel-loader.js?v=1.7.3.13"></script>
 </body>
 </html> 

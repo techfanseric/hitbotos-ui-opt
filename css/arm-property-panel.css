@@ -132,6 +132,60 @@
     gap: 6px;
 }
 
+.arm-reference-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.arm-reference-row {
+    min-height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--arm-field-muted);
+    font-size: 11px;
+}
+
+.arm-reference-control {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arm-reference-control select {
+    width: 132px;
+    height: 24px;
+    min-width: 0;
+    padding: 2px 22px 2px 8px;
+    color: var(--arm-field-text);
+    background: var(--arm-field-bg);
+    border: 1px solid var(--arm-field-border);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.arm-reference-edit {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 0;
+    color: var(--arm-field-muted);
+    background: var(--arm-field-bg);
+    border: 1px solid var(--arm-field-border);
+    border-radius: 4px;
+}
+
+.arm-reference-edit:hover {
+    color: var(--arm-field-text);
+    background: var(--ui-control-hover, var(--arm-field-bg));
+}
+
 .arm-section-head,
 .arm-joint-toolbar {
     display: flex;

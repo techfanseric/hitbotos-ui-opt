@@ -330,10 +330,10 @@ class PanelLoader {
         const errorHtml = `
             <div class="panel-content-wrapper">
                 <div class="panel-error">
-                    <div style="padding: 20px; text-align: center; color: #f44336;">
-                        <i class="bi bi-exclamation-triangle" style="font-size: 24px; margin-bottom: 8px;"></i>
+                    <div class="panel-error-content">
+                        <i class="bi bi-exclamation-triangle panel-error-icon"></i>
                         <div>加载面板内容失败</div>
-                        <div style="font-size: 10px; margin-top: 4px; color: #888;">
+                        <div class="panel-error-detail">
                             请检查 panel-tabs-content.html 文件是否存在
                         </div>
                     </div>
