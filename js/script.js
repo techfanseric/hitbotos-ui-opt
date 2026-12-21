@@ -819,13 +819,13 @@ function createEmbeddedRunControlStyles(doc) {
             font-size: 11px;
             line-height: 1;
         }
-        /* 动作编辑操作栏共用 28px 控件盒，图标只保留一档视觉重量。 */
+        /* 动作编辑操作栏共用 24px 控件盒，图标与标题栏保持同一视觉层级。 */
         .arco-layout-header .host-blockly-toolbar-group > .arco-space-item > .arco-btn,
         .arco-layout-header .host-run-inline-group > .arco-space-item > .arco-btn {
-            width: 28px;
-            min-width: 28px;
-            height: 28px;
-            padding: 0 6px;
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            padding: 0;
             gap: 4px;
             border-radius: 4px;
         }
@@ -923,7 +923,7 @@ function createEmbeddedRunControlStyles(doc) {
         @media (max-width: 535px) {
             .host-blockly-program-static-label { display: none; }
             .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon {
-                width: 26px;
+                width: 24px;
                 padding: 0;
             }
             .arco-layout-header .host-blockly-toolbar-group .arco-space-item {
