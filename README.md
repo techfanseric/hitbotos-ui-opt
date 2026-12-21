@@ -4,49 +4,51 @@
 
 ## 浅色与深色主题
 
-[查看全部 20 组主题对照](https://techfanseric.github.io/hitbotos-ui-opt/docs/themes.html) · [动作编辑](https://techfanseric.github.io/hitbotos-ui-opt/?layout=fs_act&v=1.7.3) · [3D 仿真](https://techfanseric.github.io/hitbotos-ui-opt/?layout=fs_sim&v=1.7.3) · [三窗工作区](https://techfanseric.github.io/hitbotos-ui-opt/?layout=2_ele-sim-act&v=1.7.3)
+以下 20 组截图按相同视角和操作状态并排展示，左侧为浅色，右侧为深色。点击截图可查看原图。
 
-右上角账号菜单中的「界面主题」可切换深浅模式。首次打开时跟随系统，浏览器会记住手动选择。切换主题保留窗口布局、当前程序和场景状态。
+[动作编辑](#动作编辑) · [仿真工作区](#仿真工作区) · [场景编程](#场景编程) · [场景购物车](#场景购物车) · [界面规范](#界面规范)
+
+在右上角账号菜单的「界面主题」中切换深浅模式。首次打开时跟随系统，浏览器会记住手动选择。切换主题时保留窗口布局、当前程序和场景状态。
 
 ### 动作编辑
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| ![浅色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-light.png) | ![深色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-dark.png) |
-| ![浅色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-light.png) | ![深色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-dark.png) |
-| ![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png) | ![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png) |
-| ![浅色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-light.png) | ![深色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-dark.png) |
-| ![浅色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-light.png) | ![深色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-dark.png) |
-| ![浅色 · 查看程序](docs/assets/themes-v1.7.3/code-light.png) | ![深色 · 查看程序](docs/assets/themes-v1.7.3/code-dark.png) |
+| [![浅色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-light.png)](docs/assets/themes-v1.7.3/program-light.png) | [![深色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-dark.png)](docs/assets/themes-v1.7.3/program-dark.png) |
+| [![浅色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-light.png)](docs/assets/themes-v1.7.3/log-light.png) | [![深色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-dark.png)](docs/assets/themes-v1.7.3/log-dark.png) |
+| [![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png)](docs/assets/themes-v1.7.3/editor-light.png) | [![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png)](docs/assets/themes-v1.7.3/editor-dark.png) |
+| [![浅色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-light.png)](docs/assets/themes-v1.7.3/switch-light.png) | [![深色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-dark.png)](docs/assets/themes-v1.7.3/switch-dark.png) |
+| [![浅色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-light.png)](docs/assets/themes-v1.7.3/action-devices-light.png) | [![深色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-dark.png)](docs/assets/themes-v1.7.3/action-devices-dark.png) |
+| [![浅色 · 查看程序](docs/assets/themes-v1.7.3/code-light.png)](docs/assets/themes-v1.7.3/code-light.png) | [![深色 · 查看程序](docs/assets/themes-v1.7.3/code-dark.png)](docs/assets/themes-v1.7.3/code-dark.png) |
 
 ### 仿真工作区
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| ![浅色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-light.png) | ![深色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-dark.png) |
-| ![浅色 · 切换方案](docs/assets/themes-v1.7.3/project-light.png) | ![深色 · 切换方案](docs/assets/themes-v1.7.3/project-dark.png) |
-| ![浅色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-light.png) | ![深色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-dark.png) |
-| ![浅色 · 设备详情](docs/assets/themes-v1.7.3/detail-light.png) | ![深色 · 设备详情](docs/assets/themes-v1.7.3/detail-dark.png) |
-| ![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png) | ![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png) |
-| ![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png) | ![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png) |
+| [![浅色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-light.png)](docs/assets/themes-v1.7.3/split-light.png) | [![深色 · 三窗布局中的仿真与动作分栏](docs/assets/themes-v1.7.3/split-dark.png)](docs/assets/themes-v1.7.3/split-dark.png) |
+| [![浅色 · 切换方案](docs/assets/themes-v1.7.3/project-light.png)](docs/assets/themes-v1.7.3/project-light.png) | [![深色 · 切换方案](docs/assets/themes-v1.7.3/project-dark.png)](docs/assets/themes-v1.7.3/project-dark.png) |
+| [![浅色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-light.png)](docs/assets/themes-v1.7.3/devices-light.png) | [![深色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-dark.png)](docs/assets/themes-v1.7.3/devices-dark.png) |
+| [![浅色 · 设备详情](docs/assets/themes-v1.7.3/detail-light.png)](docs/assets/themes-v1.7.3/detail-light.png) | [![深色 · 设备详情](docs/assets/themes-v1.7.3/detail-dark.png)](docs/assets/themes-v1.7.3/detail-dark.png) |
+| [![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png)](docs/assets/themes-v1.7.3/binding-light.png) | [![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png)](docs/assets/themes-v1.7.3/binding-dark.png) |
+| [![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png)](docs/assets/themes-v1.7.3/arms-light.png) | [![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png)](docs/assets/themes-v1.7.3/arms-dark.png) |
 
 ### 场景编程
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| ![浅色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-light.png) | ![深色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-dark.png) |
-| ![浅色 · 全局变量](docs/assets/themes-v1.7.3/variables-light.png) | ![深色 · 全局变量](docs/assets/themes-v1.7.3/variables-dark.png) |
-| ![浅色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-light.png) | ![深色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-dark.png) |
-| ![浅色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-light.png) | ![深色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-dark.png) |
-| ![浅色 · 添加指令](docs/assets/themes-v1.7.3/commands-light.png) | ![深色 · 添加指令](docs/assets/themes-v1.7.3/commands-dark.png) |
-| ![浅色 · 新建函数](docs/assets/themes-v1.7.3/new-function-light.png) | ![深色 · 新建函数](docs/assets/themes-v1.7.3/new-function-dark.png) |
+| [![浅色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-light.png)](docs/assets/themes-v1.7.3/structure-light.png) | [![深色 · 场景树与属性控件](docs/assets/themes-v1.7.3/structure-dark.png)](docs/assets/themes-v1.7.3/structure-dark.png) |
+| [![浅色 · 全局变量](docs/assets/themes-v1.7.3/variables-light.png)](docs/assets/themes-v1.7.3/variables-light.png) | [![深色 · 全局变量](docs/assets/themes-v1.7.3/variables-dark.png)](docs/assets/themes-v1.7.3/variables-dark.png) |
+| [![浅色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-light.png)](docs/assets/themes-v1.7.3/new-variable-light.png) | [![深色 · 新建变量](docs/assets/themes-v1.7.3/new-variable-dark.png)](docs/assets/themes-v1.7.3/new-variable-dark.png) |
+| [![浅色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-light.png)](docs/assets/themes-v1.7.3/inspector-light.png) | [![深色 · 关节运动参数](docs/assets/themes-v1.7.3/inspector-dark.png)](docs/assets/themes-v1.7.3/inspector-dark.png) |
+| [![浅色 · 添加指令](docs/assets/themes-v1.7.3/commands-light.png)](docs/assets/themes-v1.7.3/commands-light.png) | [![深色 · 添加指令](docs/assets/themes-v1.7.3/commands-dark.png)](docs/assets/themes-v1.7.3/commands-dark.png) |
+| [![浅色 · 新建函数](docs/assets/themes-v1.7.3/new-function-light.png)](docs/assets/themes-v1.7.3/new-function-light.png) | [![深色 · 新建函数](docs/assets/themes-v1.7.3/new-function-dark.png)](docs/assets/themes-v1.7.3/new-function-dark.png) |
 
 ### 场景购物车
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| ![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png) | ![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png) |
-| ![浅色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-light.png) | ![深色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-dark.png) |
+| [![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png)](docs/assets/themes-v1.7.3/cart-light.png) | [![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png)](docs/assets/themes-v1.7.3/cart-dark.png) |
+| [![浅色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-light.png)](docs/assets/themes-v1.7.3/mobile-light.png) | [![深色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-dark.png)](docs/assets/themes-v1.7.3/mobile-dark.png) |
 
 ### 界面规范
 
