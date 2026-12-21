@@ -13,14 +13,15 @@ function anchorScenePanel(panel, { workspace = false, preferredHeight = 220 } = 
         const scene = simulation.getBoundingClientRect();
         const bottom = (status?.getBoundingClientRect().top || innerHeight) - gap;
         const manual = panel.dataset.moved === 'true';
-        const local = !manual && !workspace && scene.width >= 280 && scene.height >= 200;
+        const available = scene.right - anchor.right - 2 * gap;
+        const local = !manual && !workspace && available >= 200 && scene.height >= 200;
         const left = local ? scene.left + gap : gap;
         const right = local ? scene.right - gap : innerWidth - gap;
         const limit = local ? Math.min(bottom, scene.bottom - gap) : bottom;
 
         // 窄栏可略收窄列表。跨窗浮层右侧放不下时，优先换到工具栏左侧。
         const space = right - anchor.right - gap;
-        const width = local && space >= 280 ? space : right - left;
+        const width = local ? space : right - left;
         panel.style.maxWidth = Math.floor(width) + 'px';
         let x = anchor.right + gap;
         if (space < panel.offsetWidth && anchor.left - gap - panel.offsetWidth >= left) {

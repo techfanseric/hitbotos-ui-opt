@@ -2,6 +2,7 @@
    结构、宽度、配色全面对齐设备库面板（css/device-library-panel.css）与设计系统令牌。 */
 
 .variables-panel {
+    container-type: inline-size;
     position: fixed;
     width: 320px;
     max-height: calc(100vh - 100px);
@@ -476,4 +477,15 @@
     top: 32px;
     left: var(--ds-panel-inset);
     max-width: calc(100% - 2 * var(--ds-panel-inset));
+}
+
+@container (max-width: 284px) {
+    .variable-row, .variables-create-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ds-row-gap);
+    }
+    .variable-row-side { justify-content: space-between; }
+    .variable-row { padding-inline: var(--ds-row-gap); }
+    .variable-row .variable-info-tip { max-width: calc(100% - 8px); }
+    .variables-create-row select { width: 100%; }
 }

@@ -3,6 +3,7 @@
 
 /* 面板容器 */
 .device-library-panel {
+    container-type: inline-size;
     position: fixed;
     width: 320px;
     max-height: calc(100vh - 100px);
@@ -187,8 +188,13 @@
 .device-library-panel .category-devices {
     padding: var(--ds-space-2) 0 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+}
+
+@container (max-width: 284px) {
+    .device-library-panel .category-devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .device-library-panel .device-card { padding: var(--ds-row-gap); }
 }
 
 .device-library-panel .category-header.collapsed + .category-devices {
