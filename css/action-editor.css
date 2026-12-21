@@ -182,7 +182,19 @@ body[arco-theme="dark"] .arco-btn-text:not(:hover, .arco-btn-primary) {
     background: transparent !important;
     border-color: transparent !important;
 }
-body[arco-theme] .blocklyZoom image { opacity: 1; }
+/* Blockly 缩放控件保持 32px 盒、24px 图标和紧凑纵向间隔。 */
+body[arco-theme] .blocklyZoom { opacity: 1; }
+body[arco-theme] .blocklyZoom image {
+    width: 24px !important;
+    height: 24px !important;
+    opacity: 1;
+}
+body[arco-theme] .blocklyZoom rect {
+    width: 32px !important;
+    height: 32px !important;
+    rx: 4px;
+    ry: 4px;
+}
 body[arco-theme="dark"] .blocklyZoom image { filter: brightness(1.65); }
 body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
 #nprogress .bar { background: #bd1c22; }
