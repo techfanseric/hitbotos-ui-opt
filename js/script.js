@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // 初始化 WebGL 3D 视口
-    import('./simple-webgl-scene.js?v=1.7.3.9').then(module => {
+    import('./simple-webgl-scene.js?v=1.7.3.10').then(module => {
         window.hitbotWebGLScene = module.initSimpleWebGLScene();
     }).catch(error => {
         console.warn('初始化 WebGL 视口失败，保留静态模型占位。', error);

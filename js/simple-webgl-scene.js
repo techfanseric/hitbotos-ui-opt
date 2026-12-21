@@ -1063,7 +1063,7 @@ function updateAxisHelper(camera) {
         return { key, endX, endY, depth };
     });
 
-    projected.sort((a, b) => a.depth - b.depth).forEach(({ key, endX, endY }) => {
+    projected.sort((a, b) => a.depth - b.depth).forEach(({ key, endX, endY, depth }) => {
         const axis = helper.querySelector(`[data-axis="${key}"]`);
         if (!axis) return;
         const line = axis.querySelector('line');
@@ -1088,6 +1088,12 @@ function updateAxisHelper(camera) {
         circle.setAttribute('cy', endY);
         text.setAttribute('x', endX);
         text.setAttribute('y', endY);
+        const depthAmount = clamp((depth + 1) / 2, 0, 1);
+        axis.style.opacity = `${0.52 + depthAmount * 0.48}`;
+        line.style.strokeWidth = `${1.6 + depthAmount * 1.2}`;
+        arrow.style.opacity = `${0.6 + depthAmount * 0.4}`;
+        circle.setAttribute('r', `${6.2 + depthAmount * 1.8}`);
+        axis.style.filter = depthAmount > 0.58 ? 'drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28))' : 'none';
         helper.querySelector('.axis-gizmo').appendChild(axis);
     });
 }

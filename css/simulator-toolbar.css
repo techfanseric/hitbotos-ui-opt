@@ -221,10 +221,10 @@
     height: 64px;
     padding: 0;
     display: flex;
-    background: color-mix(in srgb, var(--ui-surface-1) 82%, transparent);
-    border: 1px solid color-mix(in srgb, var(--ui-border-strong) 70%, transparent);
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(31, 35, 41, 0.14);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .axis-gizmo {
@@ -240,7 +240,6 @@
 
 .axis-gizmo-axis line {
     fill: none;
-    stroke-width: 2.5;
     stroke-linecap: round;
 }
 
@@ -261,16 +260,15 @@
     user-select: none;
 }
 
-.axis-gizmo-x line,
-.axis-gizmo-x polygon,
-.axis-gizmo-x circle { stroke: #d52f37; fill: #d52f37; }
-.axis-gizmo-y line,
-.axis-gizmo-y polygon,
-.axis-gizmo-y circle { stroke: #218c4d; fill: #218c4d; }
-.axis-gizmo-z line,
-.axis-gizmo-z polygon,
-.axis-gizmo-z circle { stroke: #315dcc; fill: #315dcc; }
-.axis-gizmo-axis circle { fill-opacity: 0.96; }
+.axis-gizmo-x { --axis-color: #d52f37; }
+.axis-gizmo-y { --axis-color: #218c4d; }
+.axis-gizmo-z { --axis-color: #315dcc; }
+.axis-gizmo-axis line,
+.axis-gizmo-axis polygon { stroke: var(--axis-color); fill: var(--axis-color); }
+.axis-gizmo-axis circle {
+    fill: color-mix(in srgb, var(--axis-color) 58%, var(--ui-surface-1));
+    stroke: color-mix(in srgb, var(--axis-color) 82%, var(--ui-text-strong));
+}
 .axis-gizmo-origin {
     fill: var(--ui-surface-1);
     stroke: var(--ui-text-muted);
