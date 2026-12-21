@@ -83,7 +83,11 @@ body {
 
 .project-dropdown:hover,
 .project-dropdown.open {
-    background: rgba(0, 0, 0, 0.04);
+    background: transparent;
+}
+.project-dropdown:hover .project-dropdown-btn,
+.project-dropdown.open .project-dropdown-btn {
+    background: var(--ui-control-hover);
 }
 
 .project-dropdown-btn {
@@ -92,8 +96,9 @@ body {
     gap: 0;
     background: transparent;
     border: none;
-    height: 100%;
-    padding: 0;
+    height: calc(100% - 8px);
+    margin-block: 4px;
+    padding-inline: 6px;
     cursor: pointer;
     transition: background-color 0.2s ease;
     color: #2b2b2f;
@@ -132,7 +137,7 @@ body {
 .project-icon {
     width: 16px;
     height: 24px;
-    margin: 0 10px;
+    margin: 0 8px;
     font-size: 16px;
     line-height: 24px;
     color: rgba(31, 31, 35, 0.6);
