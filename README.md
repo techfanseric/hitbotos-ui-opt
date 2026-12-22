@@ -6,11 +6,13 @@
 
 [双主题配色表](#界面规范) · [颜色配置 JSON](docs/theme-colors.json)
 
-下列四组展示无边框控件的最终效果，依次为动作编辑、变量与机械臂属性、模型绑定、购物车。点击可查看原图。
+下列六组展示动作编辑、Python 选区、动作流程、变量与机械臂属性、模型绑定和购物车的无边框控件。点击可查看原图。
 
 | 浅色 | 深色 |
 | :---: | :---: |
 | [![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png)](docs/assets/themes-v1.7.3/editor-light.png) | [![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png)](docs/assets/themes-v1.7.3/editor-dark.png) |
+| [![浅色 · Python 代码选区](docs/assets/themes-v1.7.3/python-light.png)](docs/assets/themes-v1.7.3/python-light.png) | [![深色 · Python 代码选区](docs/assets/themes-v1.7.3/python-dark.png)](docs/assets/themes-v1.7.3/python-dark.png) |
+| [![浅色 · 动作流程与节点选中](docs/assets/themes-v1.7.3/flow-light.png)](docs/assets/themes-v1.7.3/flow-light.png) | [![深色 · 动作流程与节点选中](docs/assets/themes-v1.7.3/flow-dark.png)](docs/assets/themes-v1.7.3/flow-dark.png) |
 | [![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png)](docs/assets/themes-v1.7.3/arms-light.png) | [![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png)](docs/assets/themes-v1.7.3/arms-dark.png) |
 | [![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png)](docs/assets/themes-v1.7.3/binding-light.png) | [![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png)](docs/assets/themes-v1.7.3/binding-dark.png) |
 | [![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png)](docs/assets/themes-v1.7.3/cart-light.png) | [![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png)](docs/assets/themes-v1.7.3/cart-dark.png) |
@@ -92,7 +94,7 @@
 - **边界**　每个窗口或浮动工具栏只由一层外壳绘制圆角和阴影。定位容器和内部控件组保持透明，滚动内容在外壳内裁切。
 - **间距**　宿主和动作编辑器共用 `css/spacing.css`。面板列表四边留 8 px，紧凑菜单和窄版动作侧栏四边留 4 px。以选中背景到容器内缘的距离为准，固定宽度的滚动条计入右侧留白。标题和搜索框沿列表外缘对齐。
 - **列表与控件**　列表外沿由容器统一设置，首尾行不叠加外边距。紧邻行间隔 4 px，卡片间隔 8 px，独立表单组间隔 12 px。树形缩进、展开箭头和浮动按钮保留各自的操作空间。
-- **动作编辑**　程序标题与编辑工具栏同高 36 px。侧栏与画布共用一条分界线，收起的日志栏高 40 px，标签高 24 px。常规标签使用 12 px 文字、14 px 图标和 8 px 左右内距，窄栏分别为 11、13 和 6 px。选中、悬停和键盘焦点分别标识，输入提示和下拉箭头跟随主题。
+- **动作编辑**　程序标题与编辑工具栏同高 36 px，使用二级背景，与窗口标题栏分层。积木首次加载、切换程序和复位时距画布上缘和左缘各 8 px。侧栏与画布共用一条分界线，收起的日志栏高 40 px，标签高 24 px。常规标签使用 12 px 文字、14 px 图标和 8 px 左右内距，窄栏分别为 11、13 和 6 px。选中、悬停和键盘焦点分别标识，输入提示和下拉箭头跟随主题。
 - **浮层与窄窗口**　默认浮层与工具栏顶端对齐，水平间隔 8 px。设备库与变量优先留在仿真窗口内，绑定与购物车可在空间受限时切换到左侧。窄栏的程序选择与执行操作分行，长表格在弹窗内滚动。
 
 ## v1.6.0 · 场景程序与全局变量

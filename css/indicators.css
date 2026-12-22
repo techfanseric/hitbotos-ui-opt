@@ -17,7 +17,6 @@
     margin: 0;
     padding: 0;
     border: 0 !important;
-    outline: none !important;
     box-shadow: none !important;
     border-radius: 3px;
     background: var(--check-fill, var(--ui-text-disabled)) !important;
@@ -28,10 +27,9 @@
 :is(.custom-checkbox, .arm-checkbox, .cart-dropdown-menu) input[type="checkbox"] {
     &:hover { --check-fill: var(--ui-text-muted); }
     &:is(:checked, :indeterminate) { --check-fill: var(--ui-brand-selected); }
-    &:is(:checked, :indeterminate):hover { --check-fill: var(--ui-brand-hover); }
     &:focus-visible {
-        --check-fill: var(--ui-brand);
-        transform: scale(1.15);
+        outline: 2px solid var(--ui-text-strong) !important;
+        outline-offset: 1px;
     }
     &:disabled {
         --check-fill: var(--ui-control-disabled);

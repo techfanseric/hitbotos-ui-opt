@@ -43,11 +43,12 @@
 
         if (!doc.getElementById('hitbot-frame-theme')) {
             const files = frame.id === 'action-editor-frame'
-                ? ['palette', 'spacing', 'action-editor'] : ['palette'];
+                ? ['palette', 'spacing', 'action-editor']
+                : doc.location.pathname.includes('/flow-path/') ? ['palette', 'flow-editor'] : ['palette'];
             for (const file of files) {
                 const link = doc.createElement('link');
                 link.rel = 'stylesheet';
-                link.href = new URL(`css/${file}.css?v=1.7.3.18`, document.baseURI).href;
+                link.href = new URL(`css/${file}.css?v=1.7.3.19`, document.baseURI).href;
                 doc.head.appendChild(link);
             }
             const style = doc.createElement('style');
@@ -83,14 +84,18 @@
                 body[arco-theme="light"] .ace_cursor {
                     color: #bd1c22 !important;
                 }
-                body[arco-theme="light"] .ace_marker-layer .ace_active-line,
-                body[arco-theme="light"] .ace_marker-layer .ace_selected-word {
+                body[arco-theme="light"] .ace_marker-layer .ace_active-line {
                     background: #fcebec !important;
                 }
-                body[arco-theme="light"] .ace_marker-layer .ace_selection,
-                body[arco-theme="light"] .ace_selection {
+                /* Ace 的文本与选区分层渲染，词法颜色需同时适用于普通底和选中底。 */
+                body[arco-theme] .ace_marker-layer :is(.ace_selection, .ace_selected-word) {
                     background: var(--ui-control-selected) !important;
-                    color: #1f2329 !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                }
+                body[arco-theme="light"] .ace_line :where(span) { color: inherit !important; }
+                body[arco-theme="light"] .ace_line :is(.ace_function, .ace_entity, .ace_support, .ace_variable) {
+                    color: #5c3a81 !important;
                 }
                 body[arco-theme="light"] .ace_print-margin,
                 body[arco-theme="light"] .ace_scrollbar-v,
@@ -109,7 +114,7 @@
                 }
                 body[arco-theme="light"] .ace_string,
                 body[arco-theme="light"] .ace_constant {
-                    color: #1b6b43 !important;
+                    color: #165d37 !important;
                 }
                 body[arco-theme="light"] .blocklyMainBackground {
                     fill: #ffffff !important;
@@ -159,8 +164,7 @@
                 body[arco-theme="dark"] .ace_cursor {
                     color: #ff9a9e !important;
                 }
-                body[arco-theme="dark"] .ace_marker-layer .ace_active-line,
-                body[arco-theme="dark"] .ace_marker-layer .ace_selected-word {
+                body[arco-theme="dark"] .ace_marker-layer .ace_active-line {
                     background: rgba(189, 28, 34, 0.22) !important;
                 }
                 body[arco-theme="dark"] .blocklyMainBackground {
@@ -182,7 +186,7 @@
                 body[arco-theme="dark"] .ace_string,
                 body[arco-theme="dark"] .ace_constant { color: #8be5ac !important; }
                 body[arco-theme="dark"] .ace_comment { color: #bcbcbc !important; }
-                body[arco-theme="light"] .ace_comment { color: #566173 !important; }
+                body[arco-theme="light"] .ace_comment { color: #4b5563 !important; }
             `;
             style.textContent += `
                 html[data-theme="light"], body[arco-theme="light"] { --hitbot-frame-canvas: #eef0f2; --hitbot-frame-border: #d7dce2; --hitbot-frame-muted: #566173; }
@@ -207,9 +211,14 @@
                 body[arco-theme] .ace_gutter,
                 body[arco-theme] .ace_content { background: var(--ui-surface-1) !important; color: var(--ui-text) !important; border-color: var(--hitbot-frame-border) !important; }
                 /* 动作编辑与流程编辑复用同一套状态色，积木、代码语法保留专用颜色。 */
-                body[arco-theme] :is(.arco-card-header, .arco-modal-header, .arco-drawer-header),
-                body[arco-theme] :is(.arco-card-header, .arco-layout-header) .arco-tabs-nav {
+                body[arco-theme] :is(.arco-modal-header, .arco-drawer-header) {
                     background: var(--ui-window-header) !important;
+                    border: 0 !important;
+                }
+                /* 窗内操作区独立于宿主窗口标题，左侧程序栏、工具栏、代码和日志同级。 */
+                body[arco-theme] :is(.arco-card-header, .arco-layout-header),
+                body[arco-theme] :is(.arco-card-header, .arco-layout-header, .arco-resizebox) .arco-tabs-nav {
+                    background: var(--ui-surface-2) !important;
                     border: 0 !important;
                 }
                 body[arco-theme] :is(.arco-btn, .arco-input-wrapper, .arco-select-view, .arco-textarea-wrapper,
@@ -239,13 +248,26 @@
                 }
                 body[arco-theme] .arco-tabs-tab-title { background: transparent !important; }
                 body[arco-theme] .arco-tabs-nav-ink { display: none !important; }
+                body[arco-theme] :is(button, [tabindex], .arco-switch):focus-visible {
+                    outline: 2px solid var(--ui-text-strong) !important;
+                    outline-offset: -2px;
+                }
                 body[arco-theme] .arco-checkbox-icon {
                     background: var(--ui-text-disabled) !important;
                     border: 0 !important;
                     box-shadow: none !important;
                 }
-                body[arco-theme] .arco-switch:not(.arco-switch-checked) { background: #747b85 !important; }
-                body[arco-theme] :is(.arco-switch-checked, .arco-btn-primary, .arco-checkbox-checked .arco-checkbox-icon) {
+                body[arco-theme] .arco-switch:not(.arco-switch-checked) { background: var(--ui-text-disabled) !important; }
+                body[arco-theme] :is(.arco-switch-checked, .arco-checkbox-checked .arco-checkbox-icon) {
+                    color: white !important;
+                    background: var(--ui-brand-selected) !important;
+                    border: 0 !important;
+                }
+                body[arco-theme] :is(.arco-switch-checked.arco-switch-disabled, .arco-checkbox-checked.arco-checkbox-disabled .arco-checkbox-icon) {
+                    background: var(--ui-brand-disabled) !important;
+                    opacity: 1;
+                }
+                body[arco-theme] .arco-btn.arco-btn-primary {
                     color: #fff !important;
                     background: var(--ui-brand) !important;
                     border: 0 !important;
@@ -278,6 +300,12 @@
                 body[arco-theme="dark"] .arco-tabs-content { background-color: var(--ui-surface-1) !important; }
             `;
             doc.head?.appendChild(style);
+            // 动作流程在切换侧栏后才挂载。首次加载即应用当前主题。
+            if (frame.id === 'action-editor-frame') {
+                doc.addEventListener('load', (event) => {
+                    if (event.target.tagName === 'IFRAME') bindFrameTree(event.target, getTheme());
+                }, true);
+            }
         }
     }
 

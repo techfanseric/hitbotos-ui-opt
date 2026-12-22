@@ -774,10 +774,11 @@ body {
     color: var(--ui-danger);
 }
 
-.scene-drop-active::after,
+.viewport-3d.scene-drop-active::after,
 .viewport-3d.binding-pick-mode::after {
-    border-color: transparent;
-    background: color-mix(in srgb, var(--ui-brand-soft) 75%, transparent);
+    border: none;
+    background: var(--ui-control-selected);
+    color: var(--ui-text-selected);
 }
 
 /* 机械臂面板有三套历史皮肤，统一收敛到当前主题的表面令牌。 */
@@ -1310,11 +1311,6 @@ body {
     color: var(--ui-text-muted) !important;
 }
 
-:root[data-theme="light"] .viewport-3d.binding-pick-mode::after,
-:root[data-theme="light"] .scene-drop-active::after {
-    color: var(--ui-text) !important;
-}
-
 /* 设备详情浮层内部仍有独立的图片占位层 */
 :root[data-theme="light"] .device-library-panel .panel-close-btn {
     color: var(--ui-text-muted) !important;
@@ -1381,13 +1377,6 @@ body {
 :root[data-theme="light"] .variable-type-badge {
     background: var(--ui-control) !important;
     color: var(--ui-text-muted) !important;
-}
-
-:root[data-theme="light"] .variable-action-btn:disabled,
-:root[data-theme="light"] .variable-row:hover .variable-action-btn:disabled {
-    opacity: 1 !important;
-    color: var(--ui-text-disabled) !important;
-    background: transparent !important;
 }
 
 :root[data-theme="light"] .variable-menu button.is-danger:hover {
@@ -1675,8 +1664,8 @@ body {
 .project-dropdown-item-more[aria-expanded="true"] { color: var(--ui-text-strong); }
 .project-item-menu-item { color: var(--ui-text); }
 .project-dropdown-item-tag {
-    color: var(--ui-danger);
-    background: var(--ui-brand-soft);
+    color: white;
+    background: var(--ui-brand);
 }
 
 .binding-panel .binding-selected-head small,
@@ -1847,6 +1836,12 @@ body {
     }
 }
 
+.tree-toggle,
+.upload-zone :is(i,span),
+.preview-placeholder { color: var(--ui-text-muted); }
+.tree-toggle:hover, .upload-zone:hover :is(i,span) { color: var(--ui-text-strong); }
+.collection-item:focus-within .item-actions { opacity: 1; }
+
 /* 交互状态由底色和前景表达。选中优先于悬停，禁用优先于选中。 */
 :root[data-theme] {
     & :is(.window-header, .panel-header, .arm-panel-header, .cart-dropdown-header,
@@ -1877,23 +1872,28 @@ body {
         .program-function-header, .program-instruction-row:where(:not(.is-running,.is-waiting)),
         .cart-preview-row, .variable-row, .window-option-item):hover,
     & :is(select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"])):is(:hover,:focus) {
+        --ui-text-muted: var(--ui-text);
         background-color: var(--ui-control-hover) !important;
         color: var(--ui-text-strong) !important;
     }
 
-    & .viewport-3d.webgl-ready .scene-object.is-selected .object-label,
-    & :is(.panel-tab.active, .panel-status-btn.active, .window-item.active,
-        .window-option-item.active, .layout-cell.selected:not(:has(> .window)) .window-option-item,
+    & .viewport-3d.webgl-ready .scene-object.is-selected .object-label {
+        background-color: var(--ui-control-selected) !important;
+        color: var(--ui-text-selected) !important;
+    }
+    & :is(.project-dropdown-item.active, .panel-tab.active, .panel-status-btn.active, .window-item.active,
+        .window-option-item.active, .layout-cell.selected:where(:not(:has(> .window))) .window-option-item,
         .left-toolbar-btn.active, .toolbar-btn.active, .execute-action-btn.active,
         .left-toolbar-btn[aria-expanded="true"], .theme-option[aria-checked="true"],
         .device-library-tab.is-active, .device-card.selected, .binding-option.active,
         .collection-item.selected, .program-function.is-expanded > .program-function-header,
-        .program-instruction-row.is-selected:not(.is-running,.is-waiting),
+        .program-instruction-row.is-selected:where(:not(.is-running,.is-waiting)),
         .variable-row.is-editing .variable-edit-form, .gripper-range-input-wrap.is-range-active,
-        .gripper-range-input-wrap.is-range-active input, .cart-preview-row:has(input:checked)) {
+        .gripper-range-input-wrap.is-range-active input, .cart-preview-row:has(input:checked)):where(:not(:disabled,.disabled,[aria-disabled="true"])) {
         background-color: var(--ui-control-selected) !important;
         color: var(--ui-text-selected) !important;
-        & :is(.item-name, .device-model, .binding-option-main strong, .binding-option-main small,
+        & :is(.project-dropdown-item-name, .project-dropdown-item-time, .project-dropdown-item-more,
+            .tree-toggle, .program-function-count, .item-name, .device-model, .binding-option-main strong, .binding-option-main small,
             .binding-option-arrow, .program-instruction-content strong, .program-function-name,
             .cart-preview-name, .cart-preview-meta, .cart-preview-extra, .cart-preview-price,
             .cart-preview-qty, .program-instruction-index, .theme-option-check, .toolbar-label, .window-item i,

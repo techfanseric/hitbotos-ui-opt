@@ -57,7 +57,7 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
     flex: none;
     height: var(--editor-header);
     padding: 0 var(--editor-inset);
-    background: var(--ui-window-header);
+    background: var(--ui-surface-2);
 }
 .program-tab-item .card-pos.arco-card {
     border: none !important;
@@ -126,7 +126,7 @@ body[arco-theme] .program-tab-item .card-pos:hover .arco-card-body {
     padding: 0 var(--editor-inset) !important;
     height: 40px;
     border: 0;
-    background: var(--ui-window-header);
+    background: var(--ui-surface-2);
 }
 .log-bar .arco-tabs-nav-tab-list { display: flex; align-items: center; }
 .log-bar .arco-tabs-nav .arco-tabs-tab {
@@ -212,21 +212,18 @@ body[arco-theme] .program-tab-item .card-pos:hover .arco-card-body {
 body[arco-theme] .arco-btn-text:not(:hover, :focus-visible, .arco-btn-primary) {
     background: transparent !important;
 }
-/* Blockly 缩放控件保持 32px 盒、24px 图标和紧凑纵向间隔。 */
-body[arco-theme] .blocklyZoom { opacity: 1; }
-body[arco-theme] .blocklyZoom image {
-    width: 24px !important;
-    height: 24px !important;
-    opacity: 1;
+body[arco-theme] .blocklyZoom { opacity: 1; cursor: pointer; }
+body[arco-theme] .blocklyZoom > rect { fill: var(--ui-control); }
+body[arco-theme] .blocklyZoom:hover > rect { fill: var(--ui-control-hover); }
+body[arco-theme] .blocklyZoom:active > rect { fill: var(--ui-control-selected); }
+body[arco-theme] .blocklyZoom > path {
+    fill: none;
+    stroke: var(--ui-text);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    pointer-events: none;
 }
-body[arco-theme] .blocklyZoom rect {
-    width: 32px !important;
-    height: 32px !important;
-    rx: 4px;
-    ry: 4px;
-}
-body[arco-theme="dark"] .blocklyZoom image { filter: brightness(1.65); }
-body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
+body[arco-theme] .blocklyZoom:active > path { stroke: var(--ui-text-selected); }
 #nprogress .bar { background: #bd1c22; }
 #nprogress .peg { box-shadow: none; }
 #nprogress .spinner-icon { border-top-color: #bd1c22; border-left-color: #bd1c22; }

@@ -616,7 +616,10 @@ function createEmbeddedRunControlStyles(doc) {
             background: var(--ui-text-disabled);
         }
         .host-run-target-item.is-active .host-run-target-check {
-            background: var(--ui-brand);
+            background: var(--ui-brand-selected);
+        }
+        .host-run-target-item:is(.is-locked, .is-disabled, :disabled).is-active .host-run-target-check {
+            background: var(--ui-brand-disabled);
         }
         .host-run-target-item.is-active .host-run-target-check::after {
             content: '✓';
@@ -716,8 +719,8 @@ function createEmbeddedRunControlStyles(doc) {
             height: 16px;
             padding: 0 5px;
             border-radius: 4px;
-            color: #ff9a9a;
-            background: rgba(255, 77, 79, 0.14);
+            color: var(--ui-text);
+            background: var(--ui-surface-1);
             font-size: 10px;
             line-height: 1;
             white-space: nowrap;
@@ -780,8 +783,8 @@ function createEmbeddedRunControlStyles(doc) {
             height: 16px;
             padding: 0 5px;
             border-radius: 4px;
-            color: rgba(255,255,255,0.62);
-            background: rgba(255,255,255,0.06);
+            color: var(--ui-text);
+            background: var(--ui-control);
             font-size: 10px;
             line-height: 1;
             white-space: nowrap;
@@ -1089,6 +1092,7 @@ function createRunTargetMenu(doc, api, kind) {
             item.disabled = false;
             item.classList.toggle('is-disabled', false);
             item.classList.toggle('is-locked', isLocked);
+            item.setAttribute('aria-disabled', String(isLocked));
             item.classList.toggle('is-active', isActive);
             item.setAttribute('aria-checked', String(isActive));
             const baseTitle = item.querySelector('.host-run-target-title').textContent;

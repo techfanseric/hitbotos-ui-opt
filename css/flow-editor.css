@@ -1,0 +1,75 @@
+/* 动作流程使用独立文档。保留 X6 的画布坐标、网格缩放与节点几何。 */
+body[arco-theme] {
+    --flow-line: #566173;
+    --flow-system: #326963;
+    --flow-user: #416489;
+    --flow-message: #805832;
+}
+body[arco-theme="dark"] { --flow-line: #bcbcbc; }
+.x6-widget-stencil-group-title::after { color: currentColor !important; }
+#stencil + div,
+.x6-widget-stencil-search,
+.x6-widget-stencil-content {
+    background: var(--ui-surface-1) !important;
+    color: var(--ui-text);
+}
+#stencil + div > div:first-child,
+.x6-widget-stencil-title {
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text) !important;
+}
+.x6-widget-stencil .x6-widget-stencil-group-title,
+.x6-widget-stencil-search .x6-widget-stencil-search-text {
+    color: var(--ui-text) !important;
+    background: var(--ui-control) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.x6-widget-stencil-search .x6-widget-stencil-search-text:focus,
+.x6-widget-stencil .x6-widget-stencil-group-title:hover {
+    color: var(--ui-text-strong) !important;
+    background: var(--ui-control-hover) !important;
+}
+body[arco-theme] input::placeholder { color: var(--flow-line) !important; opacity: 1; }
+body[arco-theme] .arco-card { border: none; }
+.x6-graph-pannable .x6-graph-background { background: var(--hitbot-frame-canvas) !important; }
+body[arco-theme="light"] .x6-graph-pannable .x6-graph-grid { filter: invert(1); opacity: .38; }
+.x6-edge path[stroke="white"], .x6-graph marker path[stroke="white"] { stroke: var(--flow-line); }
+.x6-graph marker path[fill="white"] { fill: var(--flow-line); }
+
+/* 同时覆盖矩形、菱形和三角形。选中后显式替换填充色，保留连线和操作手柄。 */
+.x6-node {
+    --node-fill: #5b67a5;
+    --node-text: #fff;
+    &[data-shape^="system-"] { --node-fill: var(--flow-system); }
+    &[data-shape^="user-"] { --node-fill: var(--flow-user); }
+    &[data-shape="user-message"] { --node-fill: var(--flow-message); }
+    &[data-shape="system-pause"] { --node-fill: #ffa500; --node-text: #232020; }
+    &[data-shape="system-group"] { --node-fill: var(--ui-control); --node-text: var(--ui-text); }
+    &:is([data-shape="lock"],[data-shape="unlock"]) { --node-fill: #286970; }
+    &:is(:hover, :has(.search-highlight)) { --node-fill: var(--ui-control-hover); --node-text: var(--ui-text-strong); }
+    &.x6-node-selected { --node-fill: var(--ui-control-selected); --node-text: var(--ui-text-selected); }
+    /* 运行与报错由流程组件在 HTML 背景或 SVG 填充上标识，优先于交互色。 */
+    &:has(.node-content[style*="rgb(0, 180, 42)"], [fill="#00B42A" i]) {
+        --node-fill: #167342;
+        --node-text: #fff;
+    }
+    &:has(.node-content[style*="rgb(245, 63, 63)"], [fill="#F53F3F" i]) {
+        --node-fill: #b4232b;
+        --node-text: #fff;
+    }
+}
+.x6-node .node-container > .node-content[style*="background"] {
+    background-color: var(--node-fill) !important;
+    border: none !important;
+}
+.x6-node .node-container > svg > :is(polygon,path,ellipse)[fill]:not([fill="none"]) {
+    fill: var(--node-fill);
+}
+.x6-node[data-shape="system-branch"] circle:not([port]) { fill: var(--node-fill); stroke: none; }
+.x6-node[data-shape="system-branch"] text { fill: var(--node-text); }
+.x6-node .node-container.search-highlight { border: none !important; }
+.x6-node .node-content :is(.text,.text-title) { color: var(--node-text) !important; }
+.x6-widget-selection-box-node { border: 0 !important; box-shadow: none !important; }
+body[arco-theme] .x6-port circle { stroke: none; fill: var(--ui-text-strong); }
+body[arco-theme] .x6-node-selected .x6-port circle { fill: var(--ui-text-selected); }
