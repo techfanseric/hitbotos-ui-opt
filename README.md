@@ -4,7 +4,7 @@
 
 ## 浅色与深色主题
 
-[双主题配色表](#界面规范) · [颜色配置 JSON](docs/theme-colors.json)
+[颜色与组件规范](https://techfanseric.github.io/hitbotos-ui-opt/docs/design-elements.html) · [双主题配色表](#界面规范) · [颜色配置 JSON](docs/theme-colors.json)
 
 下列六组展示动作编辑、Python 选区、动作流程、变量与机械臂属性、模型绑定和购物车的无边框控件。点击可查看原图。
 
@@ -65,7 +65,7 @@
 
 ### 界面规范
 
-[下载两套颜色配置（JSON）](docs/theme-colors.json)。所有色值均为不透明 sRGB HEX，直接按状态取色，不叠加透明度。
+[在线查看色板和组件状态](https://techfanseric.github.io/hitbotos-ui-opt/docs/design-elements.html#colors) · [下载两套颜色配置（JSON）](docs/theme-colors.json)。所有色值均为不透明 sRGB HEX，直接按状态取色，不叠加透明度。
 
 | 类别 | 状态 | 浅色 | 深色 |
 | --- | --- | --- | --- |
