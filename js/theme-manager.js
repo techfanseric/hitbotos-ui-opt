@@ -42,13 +42,13 @@
         doc.body?.setAttribute('arco-theme', theme);
 
         if (!doc.getElementById('hitbot-frame-theme')) {
-            if (frame.id === 'action-editor-frame') {
-                for (const file of ['spacing', 'action-editor']) {
-                    const link = doc.createElement('link');
-                    link.rel = 'stylesheet';
-                    link.href = new URL(`css/${file}.css?v=1.7.3.17`, document.baseURI).href;
-                    doc.head.appendChild(link);
-                }
+            const files = frame.id === 'action-editor-frame'
+                ? ['palette', 'spacing', 'action-editor'] : ['palette'];
+            for (const file of files) {
+                const link = doc.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = new URL(`css/${file}.css?v=1.7.3.18`, document.baseURI).href;
+                doc.head.appendChild(link);
             }
             const style = doc.createElement('style');
             style.id = 'hitbot-frame-theme';
@@ -89,7 +89,7 @@
                 }
                 body[arco-theme="light"] .ace_marker-layer .ace_selection,
                 body[arco-theme="light"] .ace_selection {
-                    background: #dce8f7 !important;
+                    background: var(--ui-control-selected) !important;
                     color: #1f2329 !important;
                 }
                 body[arco-theme="light"] .ace_print-margin,
@@ -141,34 +141,6 @@
                     color: #dddddd !important;
                     border-color: #474747 !important;
                 }
-                body[arco-theme="dark"] .arco-menu-item,
-                body[arco-theme="dark"] .arco-tabs-tab,
-                body[arco-theme="dark"] .arco-tabs-tab-title {
-                    color: #bcbcbc !important;
-                }
-                body[arco-theme="dark"] .arco-menu-item:hover,
-                body[arco-theme="dark"] .arco-tabs-tab:hover {
-                    background-color: #454545 !important;
-                    color: #ffffff !important;
-                }
-                body[arco-theme="dark"] .arco-menu-item.arco-menu-selected,
-                body[arco-theme="dark"] .arco-tabs-tab-active {
-                    background-color: rgba(189, 28, 34, 0.22) !important;
-                    color: #ffb6b9 !important;
-                }
-                body[arco-theme="dark"] .arco-menu-item.arco-menu-selected *,
-                body[arco-theme="dark"] .arco-tabs-tab-active * {
-                    color: #ffb6b9 !important;
-                }
-                body[arco-theme="dark"] .arco-btn {
-                    color: #dddddd !important;
-                    background-color: #3a3a3a !important;
-                    border-color: #474747 !important;
-                }
-                body[arco-theme="dark"] .arco-btn:hover {
-                    background-color: #454545 !important;
-                    color: #ffffff !important;
-                }
                 body[arco-theme="dark"] .ace_editor,
                 body[arco-theme="dark"] .ace_scroller,
                 body[arco-theme="dark"] .ace_gutter,
@@ -200,34 +172,6 @@
                     background: #2b2b2b !important;
                 }
 
-                body[arco-theme="light"] .arco-btn-text {
-                    color: #343b46 !important;
-                }
-                body[arco-theme="light"] .arco-btn-disabled {
-                    color: #596578 !important;
-                }
-                body[arco-theme="dark"] .arco-btn-disabled {
-                    color: #bcbcbc !important;
-                }
-                body[arco-theme] .arco-switch:not(.arco-switch-checked) {
-                    background: #747b85 !important;
-                }
-                body[arco-theme] .arco-switch-checked,
-                body[arco-theme] .arco-btn-primary:not(.arco-btn-disabled) {
-                    color: #fff !important;
-                    background: #bd1c22 !important;
-                }
-                /* 选中菜单沿用品牌红；保留积木分类色与输入框本身的文字颜色。 */
-                body[arco-theme="light"] .arco-menu-item.arco-menu-selected,
-                body[arco-theme="light"] .arco-tabs-tab-active {
-                    background-color: #fcebec !important;
-                    color: #9b252b !important;
-                }
-                body[arco-theme="light"] .arco-menu-item.arco-menu-selected *,
-                body[arco-theme="light"] .arco-tabs-tab-active * {
-                    color: #9b252b !important;
-                }
-                body[arco-theme] .arco-tabs-nav-ink { background-color: #bd1c22 !important; }
                 body[arco-theme] .blocklyPath:is([fill="#5ba5a5" i], [fill="#a5805b" i], [fill="#5ba55b" i])
                     ~ g:not([data-id]):not(.blocklyEditableText):not(.blocklyNonEditableText) > .blocklyText {
                     fill: #101215 !important;
@@ -241,9 +185,9 @@
                 body[arco-theme="light"] .ace_comment { color: #566173 !important; }
             `;
             style.textContent += `
-                html[data-theme="light"], body[arco-theme="light"] { --hitbot-frame-canvas: #eef0f2; --hitbot-frame-surface-1: #ffffff; --hitbot-frame-surface-2: #f7f8fa; --hitbot-frame-border: #d7dce2; --hitbot-frame-text: #1f2329; --hitbot-frame-muted: #566173; --hitbot-frame-control: #eef1f4; }
-                html[data-theme="dark"], body[arco-theme="dark"] { --hitbot-frame-canvas: #242424; --hitbot-frame-surface-1: #303030; --hitbot-frame-surface-2: #2b2b2b; --hitbot-frame-border: #474747; --hitbot-frame-text: #dddddd; --hitbot-frame-muted: #bcbcbc; --hitbot-frame-control: #3a3a3a; }
-                html[data-theme="light"], body[arco-theme="light"], html[data-theme="dark"], body[arco-theme="dark"] { background: var(--hitbot-frame-canvas) !important; color: var(--hitbot-frame-text) !important; }
+                html[data-theme="light"], body[arco-theme="light"] { --hitbot-frame-canvas: #eef0f2; --hitbot-frame-border: #d7dce2; --hitbot-frame-muted: #566173; }
+                html[data-theme="dark"], body[arco-theme="dark"] { --hitbot-frame-canvas: #242424; --hitbot-frame-border: #474747; --hitbot-frame-muted: #bcbcbc; }
+                html[data-theme="light"], body[arco-theme="light"], html[data-theme="dark"], body[arco-theme="dark"] { background: var(--hitbot-frame-canvas) !important; color: var(--ui-text) !important; }
                 body[arco-theme] #app,
                 body[arco-theme] .top-bar,
                 body[arco-theme] .menu-bar,
@@ -252,7 +196,7 @@
                 body[arco-theme] .arco-layout,
                 body[arco-theme] .arco-layout-content,
                 body[arco-theme] .arco-layout-sider,
-                body[arco-theme] .arco-layout-footer { background-color: var(--hitbot-frame-surface-2) !important; color: var(--hitbot-frame-text) !important; border-color: var(--hitbot-frame-border) !important; }
+                body[arco-theme] .arco-layout-footer { background-color: var(--ui-surface-2) !important; color: var(--ui-text) !important; border-color: var(--hitbot-frame-border) !important; }
                 body[arco-theme] .arco-menu,
                 body[arco-theme] .arco-card,
                 body[arco-theme] .arco-resizebox,
@@ -261,14 +205,67 @@
                 body[arco-theme] .ace_editor,
                 body[arco-theme] .ace_scroller,
                 body[arco-theme] .ace_gutter,
-                body[arco-theme] .ace_content { background: var(--hitbot-frame-surface-1) !important; color: var(--hitbot-frame-text) !important; border-color: var(--hitbot-frame-border) !important; }
-                body[arco-theme] .arco-btn { background-color: var(--hitbot-frame-control) !important; color: var(--hitbot-frame-text) !important; border-color: var(--hitbot-frame-border) !important; }
-                body[arco-theme] .arco-menu-item,
-                body[arco-theme] .arco-tabs-tab,
-                body[arco-theme] .arco-tabs-tab-title,
+                body[arco-theme] .ace_content { background: var(--ui-surface-1) !important; color: var(--ui-text) !important; border-color: var(--hitbot-frame-border) !important; }
+                /* 动作编辑与流程编辑复用同一套状态色，积木、代码语法保留专用颜色。 */
+                body[arco-theme] :is(.arco-card-header, .arco-modal-header, .arco-drawer-header),
+                body[arco-theme] :is(.arco-card-header, .arco-layout-header) .arco-tabs-nav {
+                    background: var(--ui-window-header) !important;
+                    border: 0 !important;
+                }
+                body[arco-theme] :is(.arco-btn, .arco-input-wrapper, .arco-select-view, .arco-textarea-wrapper,
+                    .arco-menu-item, .arco-menu-inline-header, .arco-tabs-tab, .arco-dropdown-option, .arco-select-option) {
+                    border: 0 !important;
+                    box-shadow: none !important;
+                    color: var(--ui-text) !important;
+                }
+                body[arco-theme] :is(.arco-btn, .arco-input-wrapper, .arco-select-view, .arco-textarea-wrapper) {
+                    background-color: var(--ui-control) !important;
+                }
+                body[arco-theme] :is(.arco-btn, .arco-menu-item, .arco-menu-inline-header, .arco-tabs-tab,
+                    .arco-dropdown-option, .arco-select-option):is(:hover, :focus-visible),
+                body[arco-theme] :is(.arco-input-wrapper, .arco-select-view, .arco-textarea-wrapper):focus-within {
+                    background-color: var(--ui-control-hover) !important;
+                    color: var(--ui-text-strong) !important;
+                }
+                body[arco-theme] :is(.arco-menu-item, .arco-menu-inline-header, .arco-tabs-tab, .arco-dropdown-option,
+                    .arco-select-option):is(.arco-menu-selected, .arco-tabs-tab-active, .arco-dropdown-option-selected, .arco-select-option-selected) {
+                    background-color: var(--ui-control-selected) !important;
+                    color: var(--ui-text-selected) !important;
+                    font-weight: 600;
+                }
+                body[arco-theme] .arco-menu-item .arco-menu-icon .arco-icon,
+                body[arco-theme] :is(.arco-tabs-tab-title, .arco-menu-icon, .arco-menu-item-inner, .arco-input, .arco-select-view-value) {
+                    color: inherit !important;
+                }
+                body[arco-theme] .arco-tabs-tab-title { background: transparent !important; }
+                body[arco-theme] .arco-tabs-nav-ink { display: none !important; }
+                body[arco-theme] .arco-checkbox-icon {
+                    background: var(--ui-text-disabled) !important;
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+                body[arco-theme] .arco-switch:not(.arco-switch-checked) { background: #747b85 !important; }
+                body[arco-theme] :is(.arco-switch-checked, .arco-btn-primary, .arco-checkbox-checked .arco-checkbox-icon) {
+                    color: #fff !important;
+                    background: var(--ui-brand) !important;
+                    border: 0 !important;
+                }
+                body[arco-theme] .arco-btn-primary:is(:hover, :focus-visible) { background: var(--ui-brand-hover) !important; }
+                body[arco-theme] .arco-btn-primary:active { background: var(--ui-brand-selected) !important; }
+                body[arco-theme] :is(.arco-btn, .arco-menu-item, .arco-select-option, .arco-input-wrapper, .arco-select-view,
+                    .arco-tabs-tab):is(:disabled, .arco-btn-disabled, .arco-menu-disabled, .arco-select-option-disabled,
+                    .arco-input-disabled, .arco-select-view-disabled, .arco-tabs-tab-disabled) {
+                    background-color: var(--ui-control-disabled) !important;
+                    color: var(--ui-text-disabled) !important;
+                    opacity: 1;
+                }
+                body[arco-theme] .arco-btn-primary:is(.arco-btn-disabled, :disabled) {
+                    background: var(--ui-brand-disabled) !important;
+                    color: #fff !important;
+                }
                 body[arco-theme] .ace_gutter { color: var(--hitbot-frame-muted) !important; }
-                body[arco-theme] .blocklyMainBackground { fill: var(--hitbot-frame-surface-1) !important; }
-                body[arco-theme="dark"] .blocklyFlyoutBackground { fill: var(--hitbot-frame-surface-2) !important; }
+                body[arco-theme] .blocklyMainBackground { fill: var(--ui-surface-1) !important; }
+                body[arco-theme="dark"] .blocklyFlyoutBackground { fill: var(--ui-surface-2) !important; }
                 body[arco-theme="light"] .arco-menu,
                 body[arco-theme="light"] .arco-card,
                 body[arco-theme="light"] .arco-resizebox,
@@ -278,7 +275,7 @@
                 body[arco-theme="dark"] .arco-card,
                 body[arco-theme="dark"] .arco-resizebox,
                 body[arco-theme="dark"] .arco-tabs-nav,
-                body[arco-theme="dark"] .arco-tabs-content { background-color: var(--hitbot-frame-surface-1) !important; }
+                body[arco-theme="dark"] .arco-tabs-content { background-color: var(--ui-surface-1) !important; }
             `;
             doc.head?.appendChild(style);
         }

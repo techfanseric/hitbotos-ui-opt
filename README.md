@@ -4,7 +4,18 @@
 
 ## 浅色与深色主题
 
-以下 24 组截图按相同视角和操作状态并排展示，左侧为浅色，右侧为深色。点击截图可查看原图。
+[双主题配色表](#界面规范) · [颜色配置 JSON](docs/theme-colors.json)
+
+下列四组展示无边框控件的最终效果，依次为动作编辑、变量与机械臂属性、模型绑定、购物车。点击可查看原图。
+
+| 浅色 | 深色 |
+| :---: | :---: |
+| [![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png)](docs/assets/themes-v1.7.3/editor-light.png) | [![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png)](docs/assets/themes-v1.7.3/editor-dark.png) |
+| [![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png)](docs/assets/themes-v1.7.3/arms-light.png) | [![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png)](docs/assets/themes-v1.7.3/arms-dark.png) |
+| [![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png)](docs/assets/themes-v1.7.3/binding-light.png) | [![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png)](docs/assets/themes-v1.7.3/binding-dark.png) |
+| [![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png)](docs/assets/themes-v1.7.3/cart-light.png) | [![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png)](docs/assets/themes-v1.7.3/cart-dark.png) |
+
+其余截图用于说明布局和功能位置，控件颜色以配色表和上方实图为准。
 
 [动作编辑](#动作编辑) · [仿真工作区](#仿真工作区) · [场景编程](#场景编程) · [场景购物车](#场景购物车) · [界面规范](#界面规范)
 
@@ -16,7 +27,6 @@
 | :---: | :---: |
 | [![浅色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-light.png)](docs/assets/themes-v1.7.3/program-light.png) | [![深色 · 程序栏与编辑工具](docs/assets/themes-v1.7.3/program-dark.png)](docs/assets/themes-v1.7.3/program-dark.png) |
 | [![浅色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-light.png)](docs/assets/themes-v1.7.3/log-light.png) | [![深色 · 运行日志与状态栏](docs/assets/themes-v1.7.3/log-dark.png)](docs/assets/themes-v1.7.3/log-dark.png) |
-| [![浅色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-light.png)](docs/assets/themes-v1.7.3/editor-light.png) | [![深色 · 积木编辑器全景](docs/assets/themes-v1.7.3/editor-dark.png)](docs/assets/themes-v1.7.3/editor-dark.png) |
 | [![浅色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-light.png)](docs/assets/themes-v1.7.3/switch-light.png) | [![深色 · 切换当前程序](docs/assets/themes-v1.7.3/switch-dark.png)](docs/assets/themes-v1.7.3/switch-dark.png) |
 | [![浅色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-light.png)](docs/assets/themes-v1.7.3/action-devices-light.png) | [![深色 · 设备筛选与列表](docs/assets/themes-v1.7.3/action-devices-dark.png)](docs/assets/themes-v1.7.3/action-devices-dark.png) |
 | [![浅色 · 变量列表末行与收起按钮](docs/assets/themes-v1.7.3/action-variables-light.png)](docs/assets/themes-v1.7.3/action-variables-light.png) | [![深色 · 变量列表末行与收起按钮](docs/assets/themes-v1.7.3/action-variables-dark.png)](docs/assets/themes-v1.7.3/action-variables-dark.png) |
@@ -33,8 +43,6 @@
 | [![浅色 · 执行工具栏与参数](docs/assets/themes-v1.7.3/execution-light.png)](docs/assets/themes-v1.7.3/execution-light.png) | [![深色 · 执行工具栏与参数](docs/assets/themes-v1.7.3/execution-dark.png)](docs/assets/themes-v1.7.3/execution-dark.png) |
 | [![浅色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-light.png)](docs/assets/themes-v1.7.3/devices-light.png) | [![深色 · 设备库与三维场景](docs/assets/themes-v1.7.3/devices-dark.png)](docs/assets/themes-v1.7.3/devices-dark.png) |
 | [![浅色 · 设备详情](docs/assets/themes-v1.7.3/detail-light.png)](docs/assets/themes-v1.7.3/detail-light.png) | [![深色 · 设备详情](docs/assets/themes-v1.7.3/detail-dark.png)](docs/assets/themes-v1.7.3/detail-dark.png) |
-| [![浅色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-light.png)](docs/assets/themes-v1.7.3/binding-light.png) | [![深色 · 拓扑模型绑定](docs/assets/themes-v1.7.3/binding-dark.png)](docs/assets/themes-v1.7.3/binding-dark.png) |
-| [![浅色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-light.png)](docs/assets/themes-v1.7.3/arms-light.png) | [![深色 · 机械臂属性与关节控制](docs/assets/themes-v1.7.3/arms-dark.png)](docs/assets/themes-v1.7.3/arms-dark.png) |
 
 ### 场景编程
 
@@ -51,24 +59,37 @@
 
 | 浅色 | 深色 |
 | :---: | :---: |
-| [![浅色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-light.png)](docs/assets/themes-v1.7.3/cart-light.png) | [![深色 · 物料与价格明细](docs/assets/themes-v1.7.3/cart-dark.png)](docs/assets/themes-v1.7.3/cart-dark.png) |
 | [![浅色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-light.png)](docs/assets/themes-v1.7.3/mobile-light.png) | [![深色 · 窄屏全选与结算栏](docs/assets/themes-v1.7.3/mobile-dark.png)](docs/assets/themes-v1.7.3/mobile-dark.png) |
 
 ### 界面规范
 
-| 用途 | 浅色 | 深色 |
-| --- | --- | --- |
-| 工作区底板 | `#C6CCD3` | `#242424` |
-| 场景画布 | `#EEF0F2` | `#242424` |
-| 面板 / 弹出菜单 | `#FFFFFF` / `#FFFFFF` | `#303030` / `#3B3B3B` |
-| 正文 / 辅助文字 | `#1F2329` / `#566173` | `#DDDDDD` / `#BCBCBC` |
-| 禁用文字 | `#596578` | `#A5A5A5` |
-| 主操作 | `#BD1C22` | `#BD1C22` |
+[下载两套颜色配置（JSON）](docs/theme-colors.json)。所有色值均为不透明 sRGB HEX，直接按状态取色，不叠加透明度。
 
-- **颜色与状态**　主操作和菜单选中态沿用品牌红。坐标轴、程序状态和积木类别保留各自含义，蓝色不作为通用选中色。面板、菜单、提示和嵌入编辑器的文字与底色同步切换。
+| 类别 | 状态 | 浅色 | 深色 |
+| --- | --- | --- | --- |
+| 控件背景 | 常显 | `#E6EBF0` | `#414141` |
+| 控件背景 | 高亮 | `#D4DCE5` | `#535353` |
+| 控件背景 | 选中 | `#F6CDD0` | `#71363B` |
+| 控件背景 | 禁用 | `#F0F2F4` | `#353535` |
+| 控件文本与图标 | 常显 | `#1F2329` | `#E4E4E4` |
+| 控件文本与图标 | 高亮 | `#15181D` | `#FFFFFF` |
+| 控件文本与图标 | 选中 | `#83151D` | `#FFEDEF` |
+| 控件文本与图标 | 禁用 | `#626B78` | `#A5A5A5` |
+| 面板 | 标题栏 | `#E0E5EB` | `#272727` |
+| 面板 | 背景 | `#FFFFFF` | `#303030` |
+| 面板 | 二级背景 | `#F5F7F9` | `#383838` |
+| 重点色 | 常显 | `#BD1C22` | `#BD1C22` |
+| 重点色 | 高亮 | `#A5161B` | `#D22A30` |
+| 重点色 | 选中 | `#89151C` | `#9E181E` |
+| 重点色 | 禁用 | `#776166` | `#755E62` |
+
+- **控件**　背景和文本按同一主题、同一状态配对。悬停使用中性高亮，标签、列表、树节点和工具按钮选中后使用红色系底色与选中文字。已选项悬停时保留选中色，禁用优先。图标工具默认透明。
+- **重点色**　主操作、勾选标记使用实色填充，文字和勾号用 `#FFFFFF`。主按钮按下时使用选中档。状态识别不依赖描边、外发光或阴影。
+- **面板**　标题栏比主背景深一档，二级背景区分分组。工作区底板为浅色 `#C6CCD3`、深色 `#242424`。网页保留键盘焦点提示。
+- **颜色与状态**　主操作沿用品牌红。坐标轴、程序状态和积木类别保留各自含义，蓝色不作为通用选中色。面板、菜单、提示和嵌入编辑器的文字与底色同步切换。
 - **可读性**　普通文字对比度目标为 4.5∶1，必要图标和控件边界为 3∶1。按实际叠加后的底色判断，禁用控件采用独立文字色，避免整组降低透明度。
 - **层级**　桌面主导航高 42 px，项目名 14 px，功能图标 18 px，统一线宽与端点。窗口标题栏高 28 px，标题 12 px。工作区底板与场景画布独立设色，窗口之间保留 2 px 间隔。
-- **边界**　每个窗口或浮动工具栏只由一层外壳绘制圆角、描边和阴影。定位容器和内部控件组保持透明，滚动内容在外壳内裁切。
+- **边界**　每个窗口或浮动工具栏只由一层外壳绘制圆角和阴影。定位容器和内部控件组保持透明，滚动内容在外壳内裁切。
 - **间距**　宿主和动作编辑器共用 `css/spacing.css`。面板列表四边留 8 px，紧凑菜单和窄版动作侧栏四边留 4 px。以选中背景到容器内缘的距离为准，固定宽度的滚动条计入右侧留白。标题和搜索框沿列表外缘对齐。
 - **列表与控件**　列表外沿由容器统一设置，首尾行不叠加外边距。紧邻行间隔 4 px，卡片间隔 8 px，独立表单组间隔 12 px。树形缩进、展开箭头和浮动按钮保留各自的操作空间。
 - **动作编辑**　程序标题与编辑工具栏同高 36 px。侧栏与画布共用一条分界线，收起的日志栏高 40 px，标签高 24 px。常规标签使用 12 px 文字、14 px 图标和 8 px 左右内距，窄栏分别为 11、13 和 6 px。选中、悬停和键盘焦点分别标识，输入提示和下拉箭头跟随主题。

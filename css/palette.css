@@ -1,0 +1,37 @@
+/* 主界面与内嵌编辑器共用的不透明状态色。 */
+:root,
+:root[data-theme="light"] {
+    --ui-control: #e6ebf0;
+    --ui-control-hover: #d4dce5;
+    --ui-control-selected: #f6cdd0;
+    --ui-control-disabled: #f0f2f4;
+    --ui-text: #1f2329;
+    --ui-text-strong: #15181d;
+    --ui-text-selected: #83151d;
+    --ui-text-disabled: #626b78;
+    --ui-window-header: #e0e5eb;
+    --ui-surface-1: #ffffff;
+    --ui-surface-2: #f5f7f9;
+    --ui-brand: #bd1c22;
+    --ui-brand-hover: #a5161b;
+    --ui-brand-selected: #89151c;
+    --ui-brand-disabled: #776166;
+}
+
+:root[data-theme="dark"] {
+    --ui-control: #414141;
+    --ui-control-hover: #535353;
+    --ui-control-selected: #71363b;
+    --ui-control-disabled: #353535;
+    --ui-text: #e4e4e4;
+    --ui-text-strong: #ffffff;
+    --ui-text-selected: #ffedef;
+    --ui-text-disabled: #a5a5a5;
+    --ui-window-header: #272727;
+    --ui-surface-1: #303030;
+    --ui-surface-2: #383838;
+    --ui-brand: #bd1c22;
+    --ui-brand-hover: #d22a30;
+    --ui-brand-selected: #9e181e;
+    --ui-brand-disabled: #755e62;
+}

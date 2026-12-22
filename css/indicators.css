@@ -1,0 +1,78 @@
+/* 让真实输入框承接焦点和点击。旧版装饰占位不参与布局。 */
+.custom-checkbox .checkmark,
+.arm-checkbox input + span { display: none; }
+.custom-checkbox { column-gap: 8px; }
+.arm-checkbox { --check-size: 18px; }
+.arm-panel-variant-compact .arm-checkbox { --check-size: 16px; }
+
+:root[data-theme] :is(.custom-checkbox, .arm-checkbox, .cart-dropdown-menu) input[type="checkbox"] {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--check-size, 14px);
+    height: var(--check-size, 14px);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 3px;
+    background: var(--check-fill, var(--ui-text-disabled)) !important;
+    opacity: 1;
+    cursor: pointer;
+}
+
+:is(.custom-checkbox, .arm-checkbox, .cart-dropdown-menu) input[type="checkbox"] {
+    &:hover { --check-fill: var(--ui-text-muted); }
+    &:is(:checked, :indeterminate) { --check-fill: var(--ui-brand-selected); }
+    &:is(:checked, :indeterminate):hover { --check-fill: var(--ui-brand-hover); }
+    &:focus-visible {
+        --check-fill: var(--ui-brand);
+        transform: scale(1.15);
+    }
+    &:disabled {
+        --check-fill: var(--ui-control-disabled);
+        cursor: not-allowed !important;
+    }
+    &:disabled:is(:checked, :indeterminate) { --check-fill: var(--ui-brand-disabled); }
+    &:is(:checked, :indeterminate)::before {
+        content: "";
+        width: 75%;
+        height: 75%;
+        background: white;
+        clip-path: polygon(0 50%, 14% 36%, 39% 61%, 86% 10%, 100% 24%, 39% 90%);
+    }
+    &:indeterminate::before { clip-path: inset(40% 0); }
+}
+
+/* 滑块按实际数值填充；用实心圆点标记位置。 */
+:root[data-theme] :is(.panel-custom-slider, .arm-joint-row input[type="range"]) {
+    --thumb-fill: var(--ui-text-strong);
+    --track-fill: var(--ui-brand);
+    background: linear-gradient(to right, var(--track-fill) var(--range-fill, 50%),
+        var(--ui-text-disabled) var(--range-fill, 50%)) !important;
+    border: none !important;
+    box-shadow: none !important;
+    &:is(:hover, :focus-visible) { --thumb-scale: 1.2; }
+    &:active { --track-fill: var(--ui-brand-selected); }
+    &:disabled {
+        --thumb-fill: var(--ui-text-disabled);
+        --track-fill: var(--ui-brand-disabled);
+        --thumb-scale: 1;
+    }
+    &::-webkit-slider-thumb {
+        border: none !important;
+        box-shadow: none !important;
+        background: var(--thumb-fill) !important;
+        transform: scale(var(--thumb-scale, 1));
+    }
+    &::-moz-range-thumb {
+        border: none !important;
+        box-shadow: none !important;
+        background: var(--thumb-fill) !important;
+        transform: scale(var(--thumb-scale, 1));
+    }
+}

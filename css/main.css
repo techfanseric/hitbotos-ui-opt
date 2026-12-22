@@ -1270,13 +1270,11 @@ body {
     height: 8px;
     border-radius: 50%;
     background: rgba(234, 236, 222, 0.82);
-    box-shadow: 0 0 0 3px rgba(43, 43, 43, 0.72);
     opacity: 0;
 }
 
 .viewport-3d.webgl-ready .scene-object.is-selected::before {
     background: var(--scene-selection, #BD1C22);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-surface-1) 82%, transparent), 0 0 0 5px color-mix(in srgb, var(--scene-selection, #BD1C22) 32%, transparent);
     opacity: 1;
 }
 
@@ -1296,7 +1294,7 @@ body {
     padding: 3px 6px;
     color: #deded8;
     background: rgba(35, 35, 35, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: none;
     border-radius: 3px;
     opacity: 0;
     pointer-events: none;

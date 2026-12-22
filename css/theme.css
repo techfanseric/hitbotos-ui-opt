@@ -8,29 +8,18 @@
     --ui-workspace: #c6ccd3;
     --ui-canvas-grid: rgba(99, 114, 130, 0.16);
     --ui-shell: #ffffff;
-    --ui-surface-1: #ffffff;
-    --ui-surface-2: #f7f8fa;
     --ui-surface-3: #eef1f4;
-    --ui-window-header: #e8edf1;
     --scene-body: #6f7b86;
     --scene-body-light: #8e99a3;
     --scene-body-dark: #4e5963;
     --scene-jaw: #71808b;
     --scene-selection: #d97706;
-    --ui-control: #eef1f4;
-    --ui-control-hover: #e4e8ed;
     --ui-control-active: #d8dee6;
-    --ui-control-disabled: #f0f2f4;
     --ui-border: #d7dce2;
     --ui-border-strong: #c2c9d1;
-    --ui-text: #1f2329;
-    --ui-text-strong: #15181d;
     --ui-text-muted: #566173;
-    --ui-text-disabled: #596578;
     --ui-overlay: rgba(255, 255, 255, 0.96);
     --ui-popover: #ffffff;
-    --ui-brand: #bd1c22;
-    --ui-brand-hover: #a5161b;
     --ui-brand-soft: #fcebec;
     --ui-blue: #245ca8;
     --ui-blue-soft: #e9f1ff;
@@ -77,29 +66,18 @@
     --ui-workspace: var(--ui-canvas);
     --ui-canvas-grid: rgba(255, 255, 255, 0.06);
     --ui-shell: #2f2f2f;
-    --ui-surface-1: #303030;
-    --ui-surface-2: #2b2b2b;
     --ui-surface-3: #383838;
-    --ui-window-header: #292929;
     --scene-body: #56616a;
     --scene-body-light: #707b84;
     --scene-body-dark: #3d474f;
     --scene-jaw: #64727c;
     --scene-selection: #f59e0b;
-    --ui-control: #3a3a3a;
-    --ui-control-hover: #454545;
     --ui-control-active: #505050;
-    --ui-control-disabled: #343434;
     --ui-border: #474747;
     --ui-border-strong: #5a5a5a;
-    --ui-text: #dddddd;
-    --ui-text-strong: #ffffff;
     --ui-text-muted: #bcbcbc;
-    --ui-text-disabled: #a5a5a5;
     --ui-overlay: rgba(48, 48, 48, 0.96);
     --ui-popover: #3b3b3b;
-    --ui-brand: #bd1c22;
-    --ui-brand-hover: #d22a30;
     --ui-brand-soft: rgba(189, 28, 34, 0.22);
     --ui-blue: #8fb8ff;
     --ui-blue-soft: rgba(60, 126, 255, 0.22);
@@ -372,7 +350,7 @@ body {
 }
 
 .arm-taskbar-item {
-    border: 1px solid var(--ui-border);
+    border: 0;
 }
 
 .arm-taskbar-item:hover {
@@ -386,7 +364,7 @@ body {
 .execute-toolbar {
     background: var(--ui-overlay);
     color: var(--ui-text);
-    border: 1px solid var(--ui-border);
+    border: 0;
     box-shadow: var(--ui-shadow-floating);
 }
 
@@ -403,13 +381,6 @@ body {
 .execute-action-btn:hover {
     background: var(--ui-control-hover);
     color: var(--ui-text-strong);
-}
-
-.left-toolbar-btn.active,
-.toolbar-btn.active,
-.execute-action-btn.active {
-    background: var(--ui-brand);
-    color: #ffffff;
 }
 
 .left-toolbar-btn.disabled,
@@ -445,11 +416,6 @@ body {
 .panel-tab:hover {
     background: var(--ui-control-hover);
     color: var(--ui-text-strong);
-}
-
-.panel-tab.active {
-    background: var(--ui-brand);
-    color: #ffffff;
 }
 
 .panel-section {
@@ -494,13 +460,6 @@ body {
     color: var(--ui-text-strong);
 }
 
-.collection-item.selected,
-.device-card.selected,
-.binding-option.active {
-    background: var(--ui-brand-soft);
-    color: var(--ui-text-strong);
-}
-
 .device-library-panel,
 .binding-panel,
 .variables-panel,
@@ -510,7 +469,7 @@ body {
 .gripper-range-panel {
     background: var(--ui-surface-1);
     color: var(--ui-text);
-    border: 1px solid var(--ui-border);
+    border: 0;
     box-shadow: var(--ui-shadow-floating);
 }
 
@@ -560,11 +519,6 @@ body {
 .device-library-panel .category-header:hover,
 .device-library-panel .device-card:hover {
     background: var(--ui-control-hover) !important;
-    color: var(--ui-text-strong) !important;
-}
-
-.device-library-panel .device-card.selected {
-    background: var(--ui-brand-soft) !important;
     color: var(--ui-text-strong) !important;
 }
 
@@ -629,11 +583,6 @@ body {
     background: var(--ui-control-hover) !important;
 }
 
-.binding-panel .binding-option.active {
-    background: var(--ui-brand-soft) !important;
-    border-color: var(--ui-brand) !important;
-}
-
 .binding-panel .binding-option-main strong,
 .binding-panel .binding-selected-head strong,
 .binding-panel .binding-selected-row strong,
@@ -688,8 +637,8 @@ body {
 .variable-row-value input:focus,
 .variables-create-row input:focus,
 .variables-create-row select:focus {
-    border-color: var(--ui-brand);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-brand) 20%, transparent);
+    border-color: transparent;
+    box-shadow: none;
 }
 
 .panel-primary-btn,
@@ -827,7 +776,7 @@ body {
 
 .scene-drop-active::after,
 .viewport-3d.binding-pick-mode::after {
-    border-color: var(--ui-brand);
+    border-color: transparent;
     background: color-mix(in srgb, var(--ui-brand-soft) 75%, transparent);
 }
 
@@ -851,7 +800,7 @@ body {
 .arm-panel-variant-readout .arm-panel-header,
 .arm-panel-variant-compact .arm-panel-header {
     background: var(--ui-surface-3) !important;
-    border-bottom: 1px solid var(--ui-border) !important;
+    border-bottom: 0 !important;
 }
 
 .arm-panel-title,
@@ -866,14 +815,14 @@ body {
 .arm-panel-variant-compact .arm-panel-status span:last-child {
     color: var(--ui-text-muted) !important;
     background: var(--ui-control) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
 }
 
 .arm-panel-status span:last-child,
 .arm-panel-variant-flow .arm-panel-status span:last-child {
     color: #ffffff !important;
     background: var(--ui-brand) !important;
-    border-color: var(--ui-brand) !important;
+    border-color: transparent !important;
 }
 
 .arm-panel-close {
@@ -986,11 +935,6 @@ body {
     background: var(--ui-control-hover) !important;
 }
 
-.binding-panel .binding-option.active {
-    background: var(--ui-brand-soft) !important;
-    color: var(--ui-text-strong) !important;
-}
-
 .binding-panel .binding-option-main strong,
 .binding-panel .binding-selected-head strong,
 .binding-panel .binding-selected-row strong,
@@ -1064,7 +1008,7 @@ body {
 :root[data-theme="light"] .stop-btn,
 :root[data-theme="light"] .record-btn {
     background: var(--ui-control) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
 }
 
 :root[data-theme="light"] .play-btn:hover,
@@ -1150,17 +1094,10 @@ body {
     color: var(--ui-text-strong) !important;
 }
 
-:root[data-theme="light"] .left-toolbar-btn.active,
-:root[data-theme="light"] .toolbar-btn.active,
-:root[data-theme="light"] .execute-action-btn.active {
-    background: var(--ui-brand) !important;
-    color: #ffffff !important;
-}
-
 :root[data-theme="light"] .dropdown-menu,
 :root[data-theme="light"] .swap-dropdown-menu {
     background: var(--ui-popover) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
     box-shadow: var(--ui-shadow-popover) !important;
 }
 
@@ -1182,7 +1119,7 @@ body {
 :root[data-theme="light"] .execute-select {
     color: var(--ui-text) !important;
     background-color: var(--ui-control) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
     background-image: none !important;
 }
 
@@ -1206,7 +1143,7 @@ body {
 
 :root[data-theme="light"] .panel-header {
     background: var(--ui-surface-3) !important;
-    border-bottom: 1px solid var(--ui-border) !important;
+    border-bottom: 0 !important;
 }
 
 :root[data-theme="light"] .panel-header:hover {
@@ -1221,11 +1158,6 @@ body {
 :root[data-theme="light"] .panel-tab:hover {
     background: var(--ui-control-hover) !important;
     color: var(--ui-text-strong) !important;
-}
-
-:root[data-theme="light"] .panel-tab.active {
-    background: var(--ui-brand) !important;
-    color: #ffffff !important;
 }
 
 :root[data-theme="light"] .panel-content::-webkit-scrollbar-track,
@@ -1265,7 +1197,7 @@ body {
 :root[data-theme="light"] .checkmark {
     background-color: var(--ui-surface-1) !important;
     color: var(--ui-text) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
 }
 
 :root[data-theme="light"] .upload-zone:hover,
@@ -1277,8 +1209,8 @@ body {
 :root[data-theme="light"] .panel-custom-select select:focus,
 :root[data-theme="light"] .counter-input input:focus {
     background-color: var(--ui-control-hover) !important;
-    border-color: var(--ui-brand) !important;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-brand) 18%, transparent) !important;
+    border-color: transparent !important;
+    box-shadow: none;
 }
 
 :root[data-theme="light"] .panel-secondary-btn,
@@ -1288,7 +1220,7 @@ body {
 :root[data-theme="light"] .panel-status-btn {
     background: var(--ui-control) !important;
     color: var(--ui-text) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
 }
 
 :root[data-theme="light"] .panel-secondary-btn:hover,
@@ -1301,7 +1233,6 @@ body {
 }
 
 /* 绑定面板剩余的列、确认层和选中卡片 */
-:root[data-theme="light"] .binding-panel .panel-header,
 :root[data-theme="light"] .binding-solution-bar,
 :root[data-theme="light"] .binding-column-title,
 :root[data-theme="light"] .binding-columns,
@@ -1312,10 +1243,6 @@ body {
     background: var(--ui-surface-2) !important;
     color: var(--ui-text) !important;
     border-color: var(--ui-border) !important;
-}
-
-:root[data-theme="light"] .binding-panel .panel-header {
-    background: var(--ui-surface-3) !important;
 }
 
 :root[data-theme="light"] .binding-secondary-btn {
@@ -1333,11 +1260,6 @@ body {
 
 :root[data-theme="light"] .binding-option:hover {
     background: var(--ui-control-hover) !important;
-}
-
-:root[data-theme="light"] .binding-option.active {
-    background: var(--ui-brand-soft) !important;
-    border-color: var(--ui-brand) !important;
 }
 
 :root[data-theme="light"] .binding-model-thumb,
@@ -1434,10 +1356,6 @@ body {
     border-color: var(--ui-border) !important;
 }
 
-:root[data-theme="light"] .variables-panel .panel-header {
-    background: var(--ui-surface-3) !important;
-}
-
 :root[data-theme="light"] .variables-panel .panel-title,
 :root[data-theme="light"] .variables-panel .panel-title > i {
     color: var(--ui-text-strong) !important;
@@ -1456,7 +1374,7 @@ body {
 :root[data-theme="light"] .variable-menu {
     background: var(--ui-popover) !important;
     color: var(--ui-text) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
     box-shadow: var(--ui-shadow-popover) !important;
 }
 
@@ -1536,17 +1454,12 @@ body {
     color: var(--ui-text-muted);
     opacity: 1;
 }
-:root[data-theme] :is(input:not([type="range"]), select, textarea, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--ui-danger) !important;
-    outline-offset: -2px;
-}
-
 /* 夹爪右键菜单和范围编辑浮层 */
 :root[data-theme="light"] .gripper-context-menu,
 :root[data-theme="light"] .gripper-range-panel {
     background: var(--ui-popover) !important;
     color: var(--ui-text) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
     box-shadow: var(--ui-shadow-popover) !important;
 }
 
@@ -1574,7 +1487,7 @@ body {
 :root[data-theme="light"] .gripper-range-unit-head,
 :root[data-theme="light"] .gripper-range-input-wrap {
     background: var(--ui-control) !important;
-    border: 1px solid var(--ui-border) !important;
+    border: 0 !important;
 }
 
 :root[data-theme="light"] .gripper-range-input-wrap input {
@@ -1588,10 +1501,15 @@ body {
 .hitbot-cart-toast {
     background: var(--ui-popover);
     color: var(--ui-text);
-    border: 1px solid var(--ui-border);
+    border: 0;
     box-shadow: var(--ui-shadow-popover);
 }
 
+.cart-dropdown-header {
+    margin: calc(-1 * var(--ds-panel-inset)) calc(-1 * var(--ds-panel-inset)) 0;
+    padding: var(--ds-panel-inset) calc(2 * var(--ds-panel-inset));
+}
+.cart-dropdown-header + .cart-dropdown-divider { display: none; }
 .cart-sync-tooltip::before { background: var(--ui-popover); }
 .cart-checkout-tooltip::after { border-top-color: var(--ui-popover); }
 .hitbot-cart-toast i { color: var(--ui-green); }
@@ -1668,11 +1586,6 @@ body {
     color: var(--ui-text-muted);
     background: var(--ui-control-disabled);
     opacity: 1;
-}
-
-.cart-dropdown-menu :focus-visible {
-    outline: 2px solid var(--ui-danger);
-    outline-offset: 2px;
 }
 
 /* 深色壳层中仍有少量旧的浅色页面字色，统一回深色令牌。 */
@@ -1789,7 +1702,7 @@ body {
     translate: var(--label-x, 0px) var(--label-y, 0px);
 }
 .viewport-3d.webgl-ready.binding-panel-open .scene-object:hover .object-label {
-    border-color: var(--ui-danger) !important;
+    background: var(--ui-control-hover) !important;
     color: var(--ui-text-strong);
 }
 
@@ -1827,38 +1740,6 @@ body {
 
 :root[data-theme="light"] .collection-item.group .item-icon i { color: var(--ui-yellow) !important; }
 :root[data-theme="light"] .collection-item.leaf .item-icon i { color: var(--ui-blue) !important; }
-
-.custom-checkbox .checkmark,
-.arm-checkbox span {
-    outline: 1px solid var(--ui-text-muted);
-    outline-offset: -1px;
-    background: var(--ui-surface-1);
-}
-:root[data-theme] .custom-checkbox input:checked ~ .checkmark,
-.arm-checkbox input:checked + span {
-    background: var(--ui-brand) !important;
-    border-color: var(--ui-brand) !important;
-    outline-color: var(--ui-danger);
-}
-
-/* 两个浏览器的滑块伪元素分开声明，否则不支持的选择器会让整组失效。 */
-.panel-custom-slider {
-    background: var(--ui-text-disabled) !important;
-}
-.arm-joint-row input[type="range"] {
-    background: linear-gradient(to right, var(--ui-danger) var(--range-fill, 50%),
-        var(--ui-text-disabled) var(--range-fill, 50%)) !important;
-}
-.panel-custom-slider::-webkit-slider-thumb,
-.arm-joint-row input[type="range"]::-webkit-slider-thumb {
-    background: var(--ui-text-strong) !important;
-    border: 2px solid var(--ui-surface-1) !important;
-}
-.panel-custom-slider::-moz-range-thumb,
-.arm-joint-row input[type="range"]::-moz-range-thumb {
-    background: var(--ui-text-strong) !important;
-    border: 2px solid var(--ui-surface-1) !important;
-}
 
 /* 紧凑分栏仍需能访问购物车和停靠面板。 */
 .left-toolbar .left-toolbar-btn,
@@ -1928,16 +1809,6 @@ body {
 .cart-preview-select.is-disabled,
 .cart-select-all.is-disabled { opacity: 1; }
 
-.cart-dropdown-menu input[type="checkbox"]:not(:checked):not(:indeterminate) {
-    outline: 1px solid var(--ui-text-muted);
-    outline-offset: -1px;
-    border-radius: 3px;
-}
-.cart-dropdown-menu input:disabled { opacity: .7; }
-.cart-dropdown-menu input[type="checkbox"]:focus-visible {
-    box-shadow: 0 0 0 2px var(--ui-popover), 0 0 0 4px var(--ui-danger);
-}
-
 @media (max-width: 760px) {
     .top-menu-bar { --top-bar-height: 74px; height: var(--top-bar-height); flex: none; flex-direction: column; align-items: stretch; }
     .menu-left { height: 40px; }
@@ -1973,5 +1844,80 @@ body {
     *::after {
         transition-duration: 0.001ms !important;
         animation-duration: 0.001ms !important;
+    }
+}
+
+/* 交互状态由底色和前景表达。选中优先于悬停，禁用优先于选中。 */
+:root[data-theme] {
+    & :is(.window-header, .panel-header, .arm-panel-header, .cart-dropdown-header,
+        .gripper-range-panel-header, .device-detail-header) {
+        background-color: var(--ui-window-header) !important;
+        color: var(--ui-text) !important;
+        border: none !important;
+    }
+    & :is(button, select, textarea, input:not([type="range"]), .device-card, .collection-item,
+        .program-instruction-row, .binding-selected-card, .arm-panel-status span,
+        .upload-zone, .model-preview, .input-with-label, .gripper-range-input-wrap) {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    & :is(.panel-secondary-btn, .panel-secondary-btn-outline, .panel-action-btn-large,
+        .panel-action-btn-icon, .panel-status-btn, .arm-secondary-btn, .arm-reference-edit,
+        .binding-secondary-btn, .binding-option, .panel-tab, .device-library-tab, .device-card,
+        .cart-dropdown-action, select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"], [type="hidden"])) {
+        background-color: var(--ui-control) !important;
+        color: var(--ui-text) !important;
+    }
+    & :is(.menu-btn, .left-toolbar-btn, .toolbar-btn, .execute-action-btn, .panel-tab,
+        .panel-secondary-btn, .panel-secondary-btn-outline, .panel-action-btn-large,
+        .panel-action-btn-icon, .panel-status-btn, .arm-secondary-btn, .arm-reference-edit,
+        .binding-secondary-btn, .binding-option, .device-library-tab, .device-card,
+        .cart-dropdown-action, .collection-item, .window-item, .theme-option,
+        .program-function-header, .program-instruction-row:where(:not(.is-running,.is-waiting)),
+        .cart-preview-row, .variable-row, .window-option-item):hover,
+    & :is(select, textarea, input:not([type="range"], [type="checkbox"], [type="radio"])):is(:hover,:focus) {
+        background-color: var(--ui-control-hover) !important;
+        color: var(--ui-text-strong) !important;
+    }
+
+    & .viewport-3d.webgl-ready .scene-object.is-selected .object-label,
+    & :is(.panel-tab.active, .panel-status-btn.active, .window-item.active,
+        .window-option-item.active, .layout-cell.selected:not(:has(> .window)) .window-option-item,
+        .left-toolbar-btn.active, .toolbar-btn.active, .execute-action-btn.active,
+        .left-toolbar-btn[aria-expanded="true"], .theme-option[aria-checked="true"],
+        .device-library-tab.is-active, .device-card.selected, .binding-option.active,
+        .collection-item.selected, .program-function.is-expanded > .program-function-header,
+        .program-instruction-row.is-selected:not(.is-running,.is-waiting),
+        .variable-row.is-editing .variable-edit-form, .gripper-range-input-wrap.is-range-active,
+        .gripper-range-input-wrap.is-range-active input, .cart-preview-row:has(input:checked)) {
+        background-color: var(--ui-control-selected) !important;
+        color: var(--ui-text-selected) !important;
+        & :is(.item-name, .device-model, .binding-option-main strong, .binding-option-main small,
+            .binding-option-arrow, .program-instruction-content strong, .program-function-name,
+            .cart-preview-name, .cart-preview-meta, .cart-preview-extra, .cart-preview-price,
+            .cart-preview-qty, .program-instruction-index, .theme-option-check, .toolbar-label, .window-item i,
+            .window-option-item span, .window-option-item i, .left-toolbar-btn i, .toolbar-btn i) {
+            color: var(--ui-text-selected) !important;
+        }
+    }
+
+    & :is(button, input, select, textarea, .toolbar-btn, .left-toolbar-btn):is(:disabled, .disabled, [aria-disabled="true"]):not([type="checkbox"],[type="range"]) {
+        background-color: var(--ui-control-disabled) !important;
+        color: var(--ui-text-disabled) !important;
+        opacity: 1 !important;
+    }
+    & :is(.panel-primary-btn, .arm-mount-btn, .binding-primary-btn, .cart-dropdown-action.primary):not([hidden]) {
+        color: white !important;
+        background-color: var(--ui-brand) !important;
+        &:hover { background-color: var(--ui-brand-hover) !important; }
+        &:is(:active, .waiting, [aria-pressed="true"]) { background-color: var(--ui-brand-selected) !important; }
+        &:is(:disabled,.disabled,[aria-disabled="true"]) { background-color: var(--ui-brand-disabled) !important; }
+    }
+
+    /* 焦点独立于持久选中。键盘导航保留可见提示。 */
+    & :is(button, [tabindex], select, textarea, input):focus-visible {
+        outline: 2px solid var(--ui-text-strong) !important;
+        outline-offset: 1px;
     }
 }

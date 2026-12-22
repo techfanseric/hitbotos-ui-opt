@@ -57,7 +57,17 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
     flex: none;
     height: var(--editor-header);
     padding: 0 var(--editor-inset);
-    border-bottom-color: var(--editor-line);
+    background: var(--ui-window-header);
+}
+.program-tab-item .card-pos.arco-card {
+    border: none !important;
+    box-shadow: none;
+}
+body[arco-theme] .program-tab-item .card-pos .arco-card-body {
+    background: var(--ui-control) !important;
+}
+body[arco-theme] .program-tab-item .card-pos:hover .arco-card-body {
+    background: var(--ui-control-hover) !important;
 }
 .menu-bar .arco-card-header-title { font-size: 13px; }
 /* 让标题和搜索框占实际高度，剩余空间交给滚动区。 */
@@ -116,7 +126,7 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
     padding: 0 var(--editor-inset) !important;
     height: 40px;
     border: 0;
-    box-shadow: inset 0 1px var(--editor-line);
+    background: var(--ui-window-header);
 }
 .log-bar .arco-tabs-nav-tab-list { display: flex; align-items: center; }
 .log-bar .arco-tabs-nav .arco-tabs-tab {
@@ -158,7 +168,17 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
         --editor-inset: var(--ds-menu-inset);
         --editor-item-font: 11px;
     }
-    .menu-bar .arco-card-header-title { font-size: 12px; }
+    .program-tab-item .card-pos.arco-card {
+    border: none !important;
+    box-shadow: none;
+}
+body[arco-theme] .program-tab-item .card-pos .arco-card-body {
+    background: var(--ui-control) !important;
+}
+body[arco-theme] .program-tab-item .card-pos:hover .arco-card-body {
+    background: var(--ui-control-hover) !important;
+}
+.menu-bar .arco-card-header-title { font-size: 12px; }
     .program-tab-item .card-pos .arco-card-body { padding: 6px; }
     .menu-flex .arco-menu-inner .arco-menu-item {
         height: 32px;
@@ -189,14 +209,8 @@ body[arco-theme] .menu-bar :is(.arco-menu-item, .arco-menu-inline-header):not(:h
 .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon .arco-icon {
     font-size: 16px !important;
 }
-.arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon:hover,
-.arco-layout-header .host-run-inline-group .arco-btn-only-icon:hover {
-    border: 0 !important;
-    background: var(--ui-surface-3) !important;
-}
-body[arco-theme="dark"] .arco-btn-text:not(:hover, .arco-btn-primary) {
+body[arco-theme] .arco-btn-text:not(:hover, :focus-visible, .arco-btn-primary) {
     background: transparent !important;
-    border-color: transparent !important;
 }
 /* Blockly 缩放控件保持 32px 盒、24px 图标和紧凑纵向间隔。 */
 body[arco-theme] .blocklyZoom { opacity: 1; }
@@ -217,13 +231,11 @@ body[arco-theme="light"] .blocklyZoom image { filter: brightness(.78); }
 #nprogress .peg { box-shadow: none; }
 #nprogress .spinner-icon { border-top-color: #bd1c22; border-left-color: #bd1c22; }
 @media (max-width: 535px) {
-    .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { min-width: 24px; }
     .arco-layout-header .host-blockly-program-trigger { padding-inline: 4px; gap: 4px; }
 }
 @media (max-width: 360px) {
     .arco-layout-header .host-blockly-program-state { display: none; }
     .arco-layout-header .host-blockly-edit-state { display: none; }
-    .arco-layout-header .host-blockly-toolbar-group .arco-btn-only-icon { width: 24px; }
 }
 @container (max-width: 320px) {
     .log-bar .arco-tabs-nav .arco-tabs-tab { font-size: 11px; }

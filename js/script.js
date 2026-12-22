@@ -515,7 +515,7 @@ function createEmbeddedRunControlStyles(doc) {
             box-shadow: none;
             height: 22px;
             padding: 0;
-            color: #3C7EFF;
+            color: var(--ui-text);
             font-size: 11px;
         }
         .host-run-inline-group > .arco-space-item > button[data-host-run-bound="true"]:hover,
@@ -535,10 +535,6 @@ function createEmbeddedRunControlStyles(doc) {
         .host-run-target-item {
             white-space: nowrap;
             flex: none;
-        }
-        .host-run-target-check {
-            outline: 1px solid currentColor;
-            outline-offset: -1px;
         }
         .arco-modal .arco-table-td-content > .arco-space:has(.host-run-inline-group) {
             flex-wrap: wrap;
@@ -577,9 +573,6 @@ function createEmbeddedRunControlStyles(doc) {
             background: #fcebec;
             color: #9b252b;
         }
-        html[data-theme="light"] .host-run-target-item.is-active .host-run-target-check::after {
-            background: #bd1c22;
-        }
         .host-run-target-group {
             display: inline-flex;
             align-items: center;
@@ -594,49 +587,41 @@ function createEmbeddedRunControlStyles(doc) {
             display: flex;
             align-items: center;
             gap: 5px;
-            color: rgba(255,255,255,0.82);
+            color: var(--ui-text);
             cursor: pointer;
             font-size: 10px;
             line-height: 1;
             transition: background-color 0.16s ease, color 0.16s ease;
         }
-        .host-run-target-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .host-run-target-item.is-disabled,
-        .host-run-target-item:disabled,
-        .host-run-target-item.is-locked {
-            cursor: not-allowed;
-        }
-        .host-run-target-item.is-disabled:hover,
-        .host-run-target-item:disabled:hover,
-        .host-run-target-item.is-locked:hover {
-            background: transparent;
+        .host-run-target-item:is(:hover, :focus-visible) {
+            background: var(--ui-control-hover);
+            color: var(--ui-text-strong);
         }
         .host-run-target-item.is-active {
-            background: transparent;
-            color: rgba(255,255,255,0.82);
+            background: var(--ui-control-selected);
+            color: var(--ui-text-selected);
+        }
+        .host-run-target-item:is(.is-disabled, :disabled, .is-locked) {
+            cursor: not-allowed;
+            background: var(--ui-control-disabled);
+            color: var(--ui-text-disabled);
         }
         .host-run-target-check {
             width: 12px;
             height: 12px;
-            border: 0;
             border-radius: 3px;
             flex: 0 0 auto;
-            background: rgba(255,255,255,0.12);
-            transition: all 0.16s ease;
-            position: relative;
+            display: grid;
+            place-items: center;
+            background: var(--ui-text-disabled);
+        }
+        .host-run-target-item.is-active .host-run-target-check {
+            background: var(--ui-brand);
         }
         .host-run-target-item.is-active .host-run-target-check::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 6px;
-            height: 6px;
-            background: #3C7EFF;
-            border-radius: 2px;
-            transform: translate(-50%, -50%);
+            content: '✓';
+            font: bold 11px/1 sans-serif;
+            color: white;
         }
         .host-run-target-title {
             font-size: 10px;
@@ -697,16 +682,17 @@ function createEmbeddedRunControlStyles(doc) {
             padding: 0 8px;
             border: 0;
             border-radius: 4px;
-            color: rgba(255,255,255,0.9);
-            background: rgba(255,255,255,0.07);
+            color: var(--ui-text);
+            background: var(--ui-control);
             cursor: pointer;
             font-size: 12px;
             line-height: 1;
             transition: background-color 0.16s ease;
         }
-        .host-blockly-program-trigger:hover,
+        .host-blockly-program-trigger:is(:hover, :focus-visible),
         .host-blockly-program-switcher.is-open .host-blockly-program-trigger {
-            background: rgba(189, 28, 34, 0.18);
+            background: var(--ui-control-hover);
+            color: var(--ui-text-strong);
         }
         .host-blockly-program-name {
             min-width: 0;
@@ -776,7 +762,7 @@ function createEmbeddedRunControlStyles(doc) {
             padding: 0 8px;
             border: none;
             border-radius: 4px;
-            color: rgba(255,255,255,0.82);
+            color: var(--ui-text);
             background: transparent;
             cursor: pointer;
             font-size: 12px;
@@ -801,12 +787,13 @@ function createEmbeddedRunControlStyles(doc) {
             white-space: nowrap;
             flex: 0 0 auto;
         }
-        .host-blockly-program-option:hover {
-            background: rgba(255,255,255,0.08);
+        .host-blockly-program-option:is(:hover, :focus-visible) {
+            color: var(--ui-text-strong);
+            background: var(--ui-control-hover);
         }
         .host-blockly-program-option.is-active {
-            color: #fff;
-            background: rgba(189, 28, 34, 0.22);
+            color: var(--ui-text-selected);
+            background: var(--ui-control-selected);
         }
         .host-blockly-left-edit {
             display: inline-flex;
@@ -836,10 +823,9 @@ function createEmbeddedRunControlStyles(doc) {
         .arco-layout-header .host-run-inline-group .arco-btn .arco-icon {
             font-size: 16px;
         }
-        .arco-layout-header .host-blockly-toolbar-group > .arco-space-item > .arco-btn:hover,
-        .arco-layout-header .host-run-inline-group > .arco-space-item > .arco-btn:hover {
-            border: 0 !important;
-            background: var(--ui-surface-3) !important;
+        .arco-layout-header :is(.host-blockly-toolbar-group, .host-run-inline-group) > .arco-space-item > .arco-btn:enabled:is(:hover, :focus-visible) {
+            background: var(--ui-control-hover) !important;
+            color: var(--ui-text-strong) !important;
         }
         .arco-layout-header .host-run-target-item {
             height: 24px;
@@ -891,8 +877,8 @@ function createEmbeddedRunControlStyles(doc) {
             margin-right: 4px;
             padding: 0 7px;
             border-radius: 4px;
-            color: rgba(255,255,255,0.72);
-            background: rgba(255,255,255,0.06);
+            color: var(--ui-text);
+            background: var(--ui-control);
             font-size: 11px;
             line-height: 1;
         }
@@ -947,29 +933,10 @@ function createEmbeddedRunControlStyles(doc) {
         }
 
         /* 宿主浅色主题下，嵌入式 Blockly/Ace 工具栏也跟随浅色表面。 */
-        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-run-bound="true"],
-        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-stop-bound="true"],
-        html[data-theme="light"] .host-run-target-item,
         html[data-theme="light"] .host-blockly-program-static-label,
         html[data-theme="light"] .host-blockly-left-edit,
         html[data-theme="light"] .host-blockly-edit-toggle {
             color: #566173 !important;
-        }
-        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-run-bound="true"]:hover,
-        html[data-theme="light"] .host-run-inline-group > .arco-space-item > button[data-host-stop-bound="true"]:hover,
-        html[data-theme="light"] .host-run-target-item:hover {
-            background: #e4e8ed !important;
-            color: #15181d !important;
-        }
-        html[data-theme="light"] .host-run-target-check,
-        html[data-theme="light"] .host-blockly-program-trigger,
-        html[data-theme="light"] .host-blockly-edit-state {
-            background: #eef1f4 !important;
-            color: #1f2329 !important;
-        }
-        html[data-theme="light"] .host-blockly-program-trigger:hover,
-        html[data-theme="light"] .host-blockly-program-switcher.is-open .host-blockly-program-trigger {
-            background: #e4e8ed !important;
         }
         html[data-theme="light"] .host-blockly-program-caret {
             background: #566173 !important;
@@ -990,22 +957,13 @@ function createEmbeddedRunControlStyles(doc) {
         }
         html[data-theme="light"] .host-blockly-program-menu {
             background: #ffffff !important;
-            border: 1px solid #d7dce2 !important;
+            border: 0;
             box-shadow: 0 18px 42px rgba(31, 35, 41, 0.2) !important;
         }
-        html[data-theme="light"] .host-blockly-program-option {
-            color: #1f2329 !important;
-        }
+
         html[data-theme="light"] .host-blockly-program-option-state {
             color: #566173 !important;
-            background: #eef1f4 !important;
-        }
-        html[data-theme="light"] .host-blockly-program-option:hover {
-            background: #e4e8ed !important;
-        }
-        html[data-theme="light"] .host-blockly-program-option.is-active {
-            color: #15181d !important;
-            background: #fcebec !important;
+            background: var(--ui-control) !important;
         }
     `;
     doc.head?.appendChild(style);
